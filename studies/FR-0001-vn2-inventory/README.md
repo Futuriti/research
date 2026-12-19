@@ -6,6 +6,8 @@
 
 [Paper](paper/VN2-Lepiarz.pdf) · [LaTeX source](paper/main.tex) · [Code and instructions](code/README.md) · [Results](results/summary.csv) · [DOI 10.5281/zenodo.25429311](https://doi.org/10.5281/zenodo.25429311) · [Licenses](LICENSE.md)
 
+Hexagon assigned submission ID **2612.04469** on 2026-12-19. The paper is awaiting moderation. The DOI above links to the public preprint and code.
+
 ## How much should you order today if the delivery takes two weeks?
 
 Start by estimating what will still be on the shelf when the truck arrives. A sale missed today may be gone for good. If you count it as demand that tomorrow’s delivery must cover, you can order too much.
