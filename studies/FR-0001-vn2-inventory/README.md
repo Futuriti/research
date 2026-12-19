@@ -1,3 +1,5 @@
+**English** · [Polski](README.pl.md) · [All studies](../../README.md)
+
 # Forecasting and lost-sales projection in the VN2 inventory challenge
 
 ## Can a store spend less on inventory and missed sales?

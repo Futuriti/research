@@ -1,3 +1,5 @@
+**English** · [Polski](README.pl.md)
+
 # Futuriti Research
 
 Futuriti Research is the applied research team within Futuriti, the company behind xSale and Futuriti WMS. We combine operations research, combinatorial optimization and AI to solve real-world challenges in warehousing and e-commerce.

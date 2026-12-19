@@ -1,3 +1,5 @@
+**English** · [Polski](README.pl.md) · [Study overview](../README.md)
+
 # Reproduce the FreshRetailNet-50K study
 
 Code and reference reports for *Daily WAPE with unpaired sales and totals: Regret for one series and evidence from a retail panel*, by Przemysław Lepiarz (Futuriti Research). Contact [research@futuriti.pl](mailto:research@futuriti.pl).

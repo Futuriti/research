@@ -1,3 +1,5 @@
+**English** · [Polski](README.pl.md) · [All studies](../../README.md)
+
 # Daily WAPE with unpaired sales and totals
 *Regret for one series and evidence from a retail panel*
 
