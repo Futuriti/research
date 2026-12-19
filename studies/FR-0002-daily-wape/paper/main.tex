@@ -1,0 +1,1002 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=28mm,top=27mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage{xcolor,microtype,fancyhdr}
+\definecolor{ink}{HTML}{183B51}
+\definecolor{accent}{HTML}{006964}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Daily WAPE with unpaired sales and totals: Regret for one series and evidence from a retail panel},
+  pdfauthor={Przemys\l aw Lepiarz}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Daily WAPE and forecast regret}
+\fancyhead[R]{\small\sffamily\color{ink}P. Lepiarz}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\reg}{\mathcal R}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\linespread{1.075}\selectfont
+\thispagestyle{plain}
+\noindent{\color{ink}\huge\bfseries Daily WAPE with unpaired\\[2pt]sales and totals\par}
+\vspace{6pt}
+\noindent{\Large\color{accent}Regret for one series and evidence from a retail panel\par}
+\vspace{15pt}
+\noindent\textbf{Przemys\l aw Lepiarz}\quad Futuriti Research\\[2pt]
+{\small\href{mailto:research@futuriti.pl}{research@futuriti.pl}
+\quad\href{https://orcid.org/0009-0005-2458-2994}{ORCID 0009-0005-2458-2994}\\[2pt]
+\href{https://github.com/Futuriti/research/tree/main/studies/FR-0002-daily-wape}{FR-0002}\quad
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\quad
+\doi{10.5281/zenodo.25429509}}
+\par\vspace{8pt}
+\noindent{\color{accent}\rule{\linewidth}{0.8pt}}
+\par\smallskip
+\noindent\textbf{Abstract.}
+When weighted absolute percentage error (WAPE) is averaged over days,
+a unit of error costs more on a low-volume day. How much does a constant
+forecast lose if an auditor knows the sales and totals for the same dates
+but cannot pair them? For one series, two feasible assignments determine
+the worst-case regret at every decision. We give a finite exchange proof
+and a sorting-time minimax rule. When all assignments are feasible,
+the rule interpolates between sales ranks and can coincide with the
+midpoint of the median interval. On FreshRetailNet-50K, the ordinary
+lower median is suboptimal in 26.5\% of eligible series, yet its
+in-sample cost is only 0.13 percentage points. Minimizing each series'
+worst-case regret raises the observed cost to 0.28 points. Separate worst
+cases need not be jointly attainable. In exploratory forward tests,
+differences between minimax and the ordinary midpoint were small and
+changed sign with the choice of history. Synthetic totals matched or
+improved on the observed totals, so we find no clear predictive benefit
+from the actual list. The score excludes records with stockouts.
+
+\smallskip
+\noindent{\small\textbf{Keywords.} Weighted medians, forecast evaluation, minimax regret, censored sales.}
+
+\section{A change of denominator}
+Suppose a product sells one unit on a day with ten units of total sales,
+and three units on each of two days with one hundred units of total sales.
+A constant forecast of three minimizes total absolute error. A forecast of
+one minimizes the sum of the three daily error ratios. The first day alone
+carries five times the combined weight of the last two.
+
+Choosing three costs $100(2/10-4/100)/3\approx5.33$ percentage points
+of mean daily WAPE, holding other forecasts fixed. If the low-volume day
+instead had three sales, choosing three would cost nothing relative to
+the optimum. What can we infer if we lose the dates?
+
+\par\medskip\noindent{\color{accent}\rule{\linewidth}{0.5pt}}
+\par\smallskip
+{\small\noindent\textbf{AI assistance and responsibility.}
+OpenAI Codex developed the mathematical arguments, searched the literature,
+wrote and ran the experiments and verification checks, and drafted the
+manuscript. The named author is responsible for the arguments, results,
+references and final text. The computational checks described in
+Appendix~\ref{sec:rep} were AI-assisted.\par}
+
+\newpage
+\subsection*{What is observable?}
+Consider a stylized audit of a constant sales forecast used for
+replenishment. The retailer can compute the exact loss from its dated
+panel. An external auditor has no access to that panel.
+For one store--product pair the retailer filters to the days on which the item was
+available for the whole scoring period. It exports two separately sorted
+lists for those \emph{same days}. One contains that item's sales. The other
+contains the chain's total sales across all eligible items on each selected
+day. The auditor receives neither dates nor a common row key.
+The bound assumes that the retailer supplies two accurate, complete
+lists for exactly the same eligible days.
+
+The auditor can independently bound the loss of using the ordinary
+median and check whether a reported cost exceeds that bound. A value
+within the bound does not certify the retailer's claim. If only a minimum and maximum total may be
+released, a looser calculation is possible. A list of totals for the whole
+quarter, without the eligibility filter, would not suffice for the
+two-list calculation. Separate lists are an assumption about data access,
+not a guarantee of anonymity.
+
+FreshRetailNet-50K has dates. We deliberately suppress the link and then
+restore it to measure the cost of this precaution. This is a retrospective
+sensitivity analysis. For a future week neither list is available. We
+therefore test the historical decision rules on subsequent weeks
+separately, without presuming that future totals equal past totals.
+
+\subsection*{Relation to previous work}
+The weighted-median argument follows Gneiting \cite{gneiting}. In the
+special case of positive sales and a denominator equal to the outcome,
+the MAPE optimum is the $(-1)$-median discussed by Kolassa \cite{kolassa}.
+Here the denominator includes other series and depends on eligibility.
+
+With only interval information, place a vertex at each distinct sale $y$
+on a path with ordinary distance. Its uncertain weight is the probability
+of $y$ times an interval of reciprocal totals. This is a special case of
+additive minmax regret median location \cite{ab}. Linear-time algorithms
+already exist for trees \cite{tree}. Theorem~\ref{th:interval} records the
+fixed-decision formula and a stability test in the notation of daily WAPE.
+
+Our focus is the restriction to two fixed empirical lists. The gain $\delta_v(y)/d$ defined below is submodular for $v\ge m$
+and supermodular for $v<m$. The directional and comonotone couplings
+\cite{arnold,nutz} therefore give the two orders in Theorem~\ref{th:match}. Regret under partial information also arises in
+the newsvendor problem \cite{perakis}. Guo et al.\ \cite[Prop.~3, Eq.~(45)
+and Appendix~E]{guo} use monotone profit differences to reduce worst-case
+regret to two endpoint distributions and balance their regrets. In their
+model, mass in each demand interval can move to an endpoint independently.
+
+Here each sale must fit a distinct total, so moving one may displace
+another. We specialize these ideas to daily WAPE by constructing the
+two feasible matchings via exchanges. We then derive a formula in terms
+of gaps between ordered sales. This gives a sufficient condition for the ordinary midpoint to be minimax and motivates a test with artificial totals.
+
+\newpage
+\section{A focal series and its daily weight}\label{sec:bounds}
+Index series by $i$ and dates by $t$. Write $A_{it}=1$ if a row is scored
+and zero otherwise, $Y_{it}\geq0$ for sales, and $f_{it}$ for a forecast.
+Throughout, $D_t=\sum_i A_{it}Y_{it}>0$. The mean daily weighted absolute
+percentage error (WAPE), expressed as a percentage over $H$ dates, is
+\begin{equation}\label{eq:wape}
+ \frac{100}{H}\sum_{t=1}^H\frac{\sum_i A_{it}|f_{it}-Y_{it}|}{D_t}.
+\end{equation}
+Pooling numerators and denominators before division weights days in
+proportion to $D_t$. Equation~\eqref{eq:wape} weights days equally.
+
+Fix a series and draw a uniform date. Assume $\Prob(A=1)>0$ and condition on $A=1$. One may further
+condition on information available at forecast time. Denote the resulting
+joint law of sales and total by $P$, and assume $Y$ has nonempty finite
+support $S$. For a constant decision $x$ in this stratum define
+\[
+ R_P(x)=\E_P\frac{|x-Y|}{D},\qquad
+ \reg_P(m)=R_P(m)-\min_x R_P(x).
+\]
+The series contributes $100\Prob(A=1)R_P(x)$ to the expected score when
+conditioning only on availability. Both decisions in the regret use the
+same law. We assume that the forecast does not change the scored rows.
+
+Put $W=1/D$ and assume $0<\E_P W<\infty$. The probability measure $Q(B)=\E_P[W\ind_{\{Y\in B\}}]/\E_P W$
+turns $R_P(x)$ into $\E_P W$ times the ordinary absolute loss under $Q$.
+The left and right slopes of the latter loss are $2Q(Y<x)-1$ and
+$1-2Q(Y>x)$. Thus its minimizers are the medians of $Q$, and at least one
+minimizer belongs to $S$. This is the absolute-loss instance of the
+weighted-score principle in \cite{gneiting}.
+
+\subsection*{Only an interval for the total is known}
+Fix the marginal law of $Y$, and let $\mathcal P$ contain all joint laws
+with that marginal and $\max(L,Y)\le D\le U$, where $0<L\le U$ and
+$S\subseteq[0,U]$. Set $a=1/U$ and $b(y)=1/\max(L,y)$. For a fixed $m$
+and competitor $v$, define $\delta_v(y)=|m-y|-|v-y|$ and
+$z^+=\max(z,0)$, $z^-=\max(-z,0)$.
+
+\begin{theorem}[Exact regret under interval information]\label{th:interval}
+For any reference decision $m$,
+\begin{equation}\label{eq:box}
+ \sup_{P\in\mathcal P}\reg_P(m)
+ =\max_{v\in S}\E\big[b(Y)\delta_v(Y)^+-a\delta_v(Y)^-\big].
+\end{equation}
+The decision $m$ is optimal for every such law precisely when both strict
+tails $B=\{Y<m\}$ and $B=\{Y>m\}$ satisfy
+\begin{equation}\label{eq:test}
+ \E[b(Y)\ind_B]\le a\Prob(B^c).
+\end{equation}
+\end{theorem}
+
+\newpage
+\begin{proof}
+A weighted median can be chosen in $S$, so $\reg_P(m)$ is the maximum of
+$\E_P[W\delta_v(Y)]$ over $v\in S$. The supremum over $P$ commutes with
+this finite maximum. For each fixed $v$, the conditional mean of $W$
+given $Y=y$ belongs to $[a,b(y)]$. The objective is linear in that mean.
+Choose $D=\max(L,Y)$ where $\delta_v(Y)>0$ and $D=U$ elsewhere. This
+attains the corresponding term of~\eqref{eq:box}. Choosing a maximizing
+$v$ proves the equality and attainment.
+
+The median condition says that neither strict tail has more weight than
+its complement. For either tail, the largest possible difference is
+$\E[b(Y)\ind_B]-a\Prob(B^c)$, attained by assigning the upper weight
+on $B$ and the lower weight elsewhere. Testing the two tails separately
+therefore gives~\eqref{eq:test}.
+\end{proof}
+
+When $Y\le L$ almost surely, the test reduces to
+$\max\{\Prob(Y<m),\Prob(Y>m)\}\le L/(L+U)$. An atom at $m$ can protect
+the decision from a substantial change of weights. A median in a gap
+between two equally probable groups loses that protection as soon as $U>L$.
+
+\begin{corollary}[Sharp displacement bound]\label{cor:sharp}
+Let $m$ be any ordinary median of $Y$ and $q$ any median under $Q$. Then
+\begin{equation}\label{eq:sharp}
+ 0\le \frac{\reg_P(m)}{\E_P W}
+ \le \frac{U-L}{U+L}|m-q|.
+\end{equation}
+The coefficient cannot be decreased uniformly over $\mathcal P$ and the
+admissible marginal laws.
+\end{corollary}
+\begin{proof}
+For $q>m$ put $B=\{Y>m\}$ and $h=q-m$. On $B^c$ one has
+$\delta_q=-h$, and on $B$ the triangle inequality gives $\delta_q\le h$.
+As $\Prob(B)\le1/2$,
+\[
+ Q(B)\le
+ \frac{\Prob(B)/L}{\Prob(B)/L+\Prob(B^c)/U}\le\frac{U}{U+L}.
+\]
+It follows that $\E_Q\delta_q\le h(2Q(B)-1)$, as required. For $q<m$
+use $B=\{Y<m\}$ and $h=m-q$. Equality is immediate if $q=m$.
+
+For $U>L$, give $(Y,D)=(0,U)$ and $(L,L)$ equal probability.
+Then $m=0$ is an ordinary median and $q=L$ is the unique weighted
+median. Direct substitution gives equality. Increasing the probability
+of $(0,U)$ slightly makes $m$ unique while the ratio approaches the
+same bound. For $U=L$ the weights are constant.
+\end{proof}
+
+\noindent\textbf{Scope of sharpness.}
+The construction describes one focal series. A second series can supply
+the nonnegative balance $D-Y$. If all series' marginals are fixed, their
+extremal assignments need not coexist. The next section gives a tighter
+calculation when the focal series' list of totals is also fixed.
+
+\newpage
+\section{Keeping the observed totals}\label{sec:matching}
+For $n\ge1$, suppose the scored sales $y_1,\dots,y_n$ and the positive daily totals
+$d_1\le\cdots\le d_n$ are known as multisets. A feasible permutation
+$\pi$ pairs $y_{\pi(j)}\le d_j$ with each $d_j$. Assume at least one such
+permutation exists. Equivalently, the $j$th smallest sale is at most
+$d_j$ for every $j$, since the first $j$ totals need $j$ such sales and
+sorted order then works. Give each pair mass $1/n$ under $P_\pi$.
+
+\begin{theorem}[Two assignments suffice]\label{th:match}
+Visit the totals in increasing order. For $\pi_+$, assign to each $d_j$
+the largest unused sale no greater than $d_j$. For $\pi_-$, assign the
+smallest eligible unused sale. Both permutations are feasible, and
+simultaneously for all $m\in\mathbb R$,
+\begin{equation}\label{eq:matching}
+ \max_{\pi\ \mathrm{feasible}}\reg_{P_\pi}(m)
+ =\max\{\reg_{P_{\pi_-}}(m),\reg_{P_{\pi_+}}(m)\}.
+\end{equation}
+The two assignments, and their regrets at any one decision, can be
+computed in $O(n\log(n+1))$ time and $O(n)$ working memory.
+\end{theorem}
+\begin{proof}
+Fix a reference $m$ and a competitor $v$. Write
+$g_i=|m-y_i|-|v-y_i|$. If $v\ge m$, the gain as a function of $y$
+is constant to the left of $m$, increases with slope two between $m$
+and $v$, and is constant to the right of $v$. For $v<m$ it is
+nonincreasing. Thus the largest eligible gain is achieved by choosing
+the largest eligible sale in the first case and the smallest in the
+second. This choice is independent of the distance from $m$ to $v$.
+
+Take a feasible assignment maximizing $\sum_j g_{\pi(j)}/d_j$ and
+agreeing with the specified choices before position $j$. Write $k$ for
+its observation at $j$, and $i$ for the greedy choice. There is an
+eligible unused observation because $k$ is one. If $i$ is at a later
+position $\ell$, swap $i$ and $k$. Feasibility follows from $y_i\le d_j$
+and $y_k\le d_j\le d_\ell$. The change in the sum is
+\[
+ (g_i-g_k)(d_j^{-1}-d_\ell^{-1})\ge0.
+\]
+Induction yields an optimal greedy assignment. Ties between equal sales
+are immaterial. Maximizing over $v$ gives at most the right side of
+\eqref{eq:matching}, since either greedy assignment can use its own
+best competitor. Feasibility gives the reverse inequality.
+
+Sort the sales once. For $\pi_+$, push newly eligible sales onto a
+stack in increasing order and pop its top at each total. For $\pi_-$,
+take the next sale in sorted order. After sorting, both passes and
+the accumulation of reciprocal weights in sales order take linear
+time. A scan then finds each weighted median and its loss.
+\end{proof}
+
+If $\max_i y_i\le d_1$, the two assignments simply pair the sorted totals
+with the sales in opposite and equal order, respectively. This is the
+rearrangement inequality \cite{hlp} applied to gains and reciprocal
+totals. Without this condition, unrestricted sorting can be infeasible.
+For sales $(0,2,4)$, totals $(1,3,5)$, $m=0$ and $v=4$, the gains
+$(-4,0,4)$ would assign sale $4$ to total $1$. Only the same-order
+assignment is feasible.
+
+\newpage
+\subsection*{Choosing a decision before the pairing is known}
+Write $r_-$ and $r_+$ for the two regrets on the right of
+\eqref{eq:matching}. The permutations in the theorem do not depend on
+the reference forecast. This permits optimization of the reference
+itself using only two piecewise linear functions. The crossing argument
+parallels that of Guo et al.\ \cite[Appendix~E.2]{guo}.
+
+\begin{corollary}[Minimax decision]\label{cor:minimax}
+Let $q_-$ and $q_+$ be the lower weighted medians of the two assignments.
+Then $q_-\le q_+$. There exists $x^*\in[q_-,q_+]$ satisfying
+\[
+ r_-(x^*)=r_+(x^*).
+\]
+Every such point minimizes the maximum regret over feasible assignments.
+A minimizing decision and its value can be found in linear time once
+the two assignments and sales order are available.
+\end{corollary}
+\begin{proof}
+For each threshold $z$, use the exchange argument with gain
+$\ind_{\{y\le z\}}$. The smallest-sale rule maximizes weighted mass
+below or at $z$ and the largest-sale rule minimizes it. The two
+normalizing sums $\sum_j 1/d_j$ coincide, so the lower medians are
+ordered as claimed.
+
+Each regret is a convex, continuous function with minimum zero at its
+respective median. On $[q_-,q_+]$, $r_-$ is nondecreasing and $r_+$
+is nonincreasing. Their difference is nonpositive at the left endpoint
+and nonnegative at the right. At any crossing, moving left cannot
+reduce $r_+$ and moving right cannot reduce $r_-$. This argument also
+covers coincident medians and a whole interval of crossings.
+
+For the computational claim, initialize the two losses and right slopes
+at the smallest sale. At each subsequent distinct sale $y$, each slope increases by twice
+the sum of its assigned reciprocal weights at $y$, divided by $n$.
+Integrating the constant slopes between consecutive sales gives all
+breakpoint values. Subtract the respective minimum losses and locate
+a zero of the difference by linear interpolation, taking either end
+of a zero segment.
+\end{proof}
+
+\paragraph{Example.}
+Take sales $(0,0,1)$, totals $(1,1,4)$ and $m=0$. Even when the sale
+of one receives weight one, the two zeros receive total weight at least
+$1+1/4$. Thus both assignments have the same unique median zero.
+With only the bounds $[1,4]$, weights $(1/4,1/4,1)$ are allowed and
+the regret of zero can reach $1/6$. Knowing the multiset removes this
+possibility because the large denominator occurs only once.
+
+For a case where balancing is necessary, take sales $(0,1)$ and totals
+$(1,3)$. On $[0,1]$ the two regrets are $x/3$ and $(1-x)/3$.
+The minimax forecast is $1/2$ with regret $1/6$, although neither
+assignment has a median at $1/2$. This is a decision against unknown
+pairing, distinct from estimating either weighted median.
+
+\paragraph{Returning to the retail example.}
+For the two lists $(1,3,3)$ and $(10,100,100)$ in Section~1, the
+two regret curves on $[1,3]$ are $0.08(x-1)/3$ and $0.10(3-x)/3$.
+They cross at $x=19/9$. An analyst who cannot link dates can therefore
+limit the contribution to excess daily WAPE to 2.96 percentage points
+(rounded), compared with a worst case of 5.33 points for the ordinary
+median of three. If the pairing is known, the appropriate weighted
+median achieves zero regret.
+
+\newpage
+\subsection*{How the minimax decision interpolates sales ranks}
+Suppose every sale fits every total. Write $x_1\le\cdots\le x_n$
+for sorted sales, $w_j=1/d_j$ for nonincreasing reciprocal totals and
+$W_{\rm tot}=\sum_j w_j$. Define
+\[
+ c_j=2\sum_{i=1}^{j}w_i-W_{\rm tot},\qquad
+ k=\min\{j:c_j\ge0\}.
+\]
+Thus $x_k$ is the lower median under $\pi_-$ and $x_{n+1-k}$ is the
+\emph{upper} median under $\pi_+$. Since the first $\lceil n/2\rceil$ weights
+carry at least half the mass,
+$k\le\lceil n/2\rceil$.
+
+\begin{proposition}[Interpolation between ranks]\label{prop:rank}
+For $x_k\le z\le x_{n+1-k}$, put $h_j=x_{j+1}-x_j$ and
+$u_j(z)=\min\{h_j,\max(0,z-x_j)\}$. Then
+\begin{align*}
+ n r_-(z)&=\sum_{j=k}^{n-k} c_j u_j(z),\\
+ n r_+(z)&=\sum_{j=k}^{n-k} c_{n-j}\big(h_j-u_j(z)\big).
+\end{align*}
+An empty sum is zero. Any crossing in this interval is minimax.
+If $k=\lceil n/2\rceil$, the midpoint of the ordinary median interval
+is a minimax decision. For even $n$ and nonconstant weights in this
+case, the midpoint is the unique minimax decision.
+\end{proposition}
+\begin{proof}
+With nonincreasing weights in sales order, the slope of $n r_-$ on a
+nonempty gap $(x_j,x_{j+1})$ is $c_j$. With reversed weights the
+corresponding slope of $n r_+$ is $-c_{n-j}$. Integrate the first
+from $x_k$ and the second backwards from $x_{n+1-k}$. Both starting
+regrets vanish and tied sales give zero-length gaps. The monotonicity
+argument in Corollary~\ref{cor:minimax} applies with the upper median
+as the right endpoint.
+
+For $n=2s+1$ and $k=s+1$ the endpoints coincide. For $n=2s$ and
+$k=s$ only the central gap remains. Both coefficients are $c_s$.
+If weights are constant, the whole median interval minimizes both
+losses. Otherwise $c_s>0$, since the first $s$ weights sum to more
+than the last $s$. Equal regret then requires equal distances to the
+endpoints, and moving beyond either side of the midpoint strictly
+increases the larger regret by convexity. If the central sales coincide,
+both weighted medians are unique there.
+\end{proof}
+
+Multiplying all totals by a common factor leaves the crossing unchanged
+as long as feasibility stays unrestricted. The rule can therefore
+smooth a lower median even with a fabricated weight profile. Shuffling
+the same list cannot test the value of its shape. Section~\ref{sec:forward}
+uses both an ordinary midpoint and entirely synthetic lists as controls.
+
+\paragraph{How often do the decisions coincide?}
+In the training panel described next, the first crossing agreed with
+the midpoint to $10^{-9}$ in 5,405 of 49,912 nonempty histories (10.8\%).
+After splitting by weekday, agreement rose to 258,251 of 347,391
+nonempty strata (74.3\%). The sufficient rank condition held in 471
+and 240,843 cases, respectively. Equal aggregate scores need not imply
+equal decisions. Even for odd samples, the rule can move away from
+the median when more than one gap enters the formula.
+
+\newpage
+\section{Sensitivity in 90 days of retail data}\label{sec:panel}
+FreshRetailNet-50K \cite{wang,data} records daily sales and hourly stock
+status. In the training split, 50,000 store--product series run from
+28 March to 25 June 2024. We score an observation when the released
+stockout count for hours 06 through 21 is zero. This yields 2,507,994
+training observations. The daily scored sales totals range from
+9,898.06 to 39,730.41 in dataset units.
+The minimum (8 April) includes 13,088 rows and the maximum (2 June) includes 33,017. Write $D_t=N_t\bar Y_t$ for eligible count times mean eligible sale.
+The ratio of totals is $4.01$, comprising a count ratio of $2.52$ and
+a mean-sale ratio of $1.59$. Counts account for
+$\log(33017/13088)/\log(39730.41/9898.06)\approx 67\%$ of this log
+difference. This is an accounting identity for two dates. It cannot
+separate changes in demand from changes in availability.
+
+For each series with $n_i>0$ scored dates, let $m_i$ denote the sale
+at rank $\lceil n_i/2\rceil$ in ascending order. Compute its regret
+under the actual pairing, under all permutations of its own list of
+totals and under the interval from the smallest to the largest such
+total. Every sale is below the smallest total, so the order constraint
+never binds at panel level.
+
+\begin{center}
+\begin{minipage}{.99\linewidth}
+\small
+\noindent\textbf{Table 1.} Sensitivity of ordinary lower medians. A series is stable
+when its regret is zero for every allowed assignment. The last column
+sums the individual regrets with weights $100n_i/90$.
+\par\medskip
+\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Information retained & Stable & Positive regret possible & Sum (pp)\\
+\midrule
+Actual pairing & 36,709 & 13,203 & 0.13\\
+Multiset of totals & 2,912 & 47,000 & 1.38\\
+Range of totals & 153 & 49,759 & 9.58\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{center}
+
+Among 49,912 eligible series, 9,359 have a lower weighted median below
+$m_i$ and 3,844 have one above it. The other 88 series in the panel
+have no eligible dates. The observed cost compares two constant
+decisions on the same training data.
+
+The multiset restriction reduces the sum of separate bounds by 86\%.
+Replacing each lower median by the first crossing in
+Corollary~\ref{cor:minimax} reduces the multiset bound further, from
+1.38 to 0.99 points. On the observed pairing, that precaution raises
+regret from 0.13 to 0.28 points.
+
+All three bounds sum individual worst cases. Each regret uses the
+optimum for its own pairing. One panel need not attain these sums.
+Consider three series with two scored days each, all with sales
+multiset $\{0,1\}$, and shared totals $(1,2)$. A feasible panel has sales
+$(1,0)$ for one series and $(0,1)$ for the others. Each ordinary lower
+median is zero. Its largest individual regret, $1/4$, occurs when the
+one is paired with total one. Under the fixed totals, exactly one series
+can do this and the others have zero regret. The feasible sum is
+$1/4$, whereas either collection of separate maxima sums to $3/4$.
+\paragraph{When the constraint matters.}
+Recompute totals within each store for the same training period. Omit
+the 123 store-days with zero totals among 80,820 store-days, leaving 49,901 series
+with a positive total on at least one eligible date. For 922 series in
+364 stores the largest sale exceeds the smallest eligible store total.
+The reverse pairing is infeasible. Enforcing the constraint strictly
+lowers the lower median's worst-case regret in 89 of 49,901 series
+($0.18\%$, tolerance $10^{-12}$). Among those 89, the median decrease
+in the mean error ratio over eligible days is 0.37 percentage points
+(quartiles 0.10 and 1.12). These are series-level changes with store
+totals. Table~1 uses chain-wide totals.
+
+\newpage
+\section{Do historical totals improve forecasts?}\label{sec:forward}
+We forecast seven days at a time for all 50,000 series. The windows
+begin on 12, 19 and 26 June 2024. The first two informed model selection.
+The third is the public evaluation week. Histories end the day before
+each window. We designed these diagnostics after seeing the original
+evaluation, so none of the weeks is a fresh test of these hypotheses.
+
+\paragraph{Median controls.}
+Use all eligible observations, those matching the target weekday, or
+those in the previous 28 calendar days. Within each sample compare the
+lower median, midpoint of the median interval, lower median weighted
+by the actual $1/D_t$, and minimax decision from the unpaired lists.
+Use the first crossing for minimax. For the synthetic controls replace the $n$ totals by a geometric sequence
+from $C$ to $2C$ or $4C$, where $C$ exceeds every sale in the batch.
+Use $C$ alone for $n=1$. The common scale cancels. Only the sample size
+determines each artificial weight profile. For an empty restricted sample
+use the corresponding full-history rule. With no eligible history use
+the lower median of all prior recorded sales for every rule.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\small
+\noindent\textbf{Table 2.} Mean daily WAPE (\%) by week start and over
+all dates. Differences $\Delta$ in percentage points are relative to the
+first row of each block. Negative values favor the indicated method.
+Intervals are paired store bootstrap percentiles. Differences use
+unrounded scores.
+\par\medskip\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+History & Rule & 12 Jun & 19 Jun & 26 Jun & Mean & $\Delta$ & 95\% interval\\
+\midrule
+All & Lower & 39.15 & 39.05 & 38.75 & 38.98 & -- & --\\
+ & Midpoint & 39.07 & 38.88 & 38.60 & 38.85 & $-0.13$ & $[-0.15, -0.12]$\\
+ & Weighted & 40.17 & 39.91 & 39.72 & 39.93 & $0.95$ & $[0.91, 0.99]$\\
+ & Minimax & 39.09 & 38.90 & 38.62 & 38.87 & $-0.11$ & $[-0.13, -0.09]$\\
+ & Synthetic 2 & 39.08 & 38.90 & 38.62 & 38.87 & $-0.11$ & $[-0.13, -0.10]$\\
+ & Synthetic 4 & 39.04 & 38.85 & 38.58 & 38.83 & $-0.16$ & $[-0.18, -0.13]$\\
+\midrule
+Weekday & Lower & 40.65 & 41.09 & 40.27 & 40.67 & -- & --\\
+ & Midpoint & 40.02 & 40.16 & 39.36 & 39.85 & $-0.82$ & $[-0.87, -0.78]$\\
+ & Weighted & 41.70 & 41.49 & 40.80 & 41.33 & $0.66$ & $[0.61, 0.71]$\\
+ & Minimax & 39.97 & 40.13 & 39.33 & 39.81 & $-0.86$ & $[-0.91, -0.82]$\\
+ & Synthetic 2 & 39.95 & 40.11 & 39.30 & 39.79 & $-0.89$ & $[-0.93, -0.84]$\\
+ & Synthetic 4 & 39.68 & 39.94 & 39.13 & 39.58 & $-1.09$ & $[-1.14, -1.04]$\\
+\midrule
+28 days & Lower & 35.19 & 35.15 & 34.83 & 35.06 & -- & --\\
+ & Midpoint & 35.14 & 34.84 & 34.52 & 34.83 & $-0.22$ & $[-0.24, -0.20]$\\
+ & Weighted & 35.10 & 34.94 & 34.82 & 34.95 & $-0.11$ & $[-0.13, -0.09]$\\
+ & Minimax & 35.13 & 34.84 & 34.50 & 34.82 & $-0.24$ & $[-0.26, -0.22]$\\
+ & Synthetic 2 & 35.12 & 34.82 & 34.47 & 34.81 & $-0.25$ & $[-0.27, -0.23]$\\
+ & Synthetic 4 & 35.06 & 34.76 & 34.38 & 34.74 & $-0.32$ & $[-0.35, -0.30]$\\
+\midrule
+Tree & Equal cost & 30.62 & 31.01 & 28.98 & 30.20 & -- & --\\
+ & Weighted & 30.54 & 31.05 & 29.03 & 30.21 & $0.004$ & $[-0.009, 0.018]$\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{center}
+
+\noindent\textbf{Paired uncertainty.}
+Draw 898 stores with replacement 2,000 times (seed 20261220), keeping
+each store's 21 days together. For each draw use the same multiplicities
+for every method, recompute daily ratios, then difference their means.
+The forecasts stay fixed. These pointwise intervals describe variation
+across stores conditional on these dates and fits. They omit dependence
+between stores, week and seed variation, and selection uncertainty.
+
+\newpage
+\subsection*{Does the observed list add predictive information?}
+The choice of history mattered more than the choice of rule. Restricting
+the lower median to 28 days cut WAPE from 38.98\% to 35.06\% (3.92 points).
+Within each history the spread across the lower median, midpoint, minimax
+and synthetic rules was at most 1.09 points.
+
+With all history, the minimax rule improves on the lower median by
+0.11 points but loses to the midpoint by 0.02 points (paired 95\%
+interval $[0.01,0.03]$). For weekday histories the midpoint alone
+recovers 0.82 of the 0.86 points gained over the lower median. Minimax
+beats the midpoint by 0.04 points there (paired interval $[-0.04,-0.03]$).
+
+Neither comparison isolates the value of the actual list. A synthetic
+twofold range gives almost the same all-history score as the observed
+list. The fourfold synthetic range scores better in every block of
+median rules, by 0.05, 0.23 and 0.09 points on average, respectively.
+The tested geometric profiles can reproduce the aggregate gain without
+the observed totals. The mechanism may differ across series. These checks do not select a profile for future use.
+
+\subsection*{Why might historical weighting hurt?}
+With all history, weighting raises error by 0.95 points versus the
+lower median. Earlier dates receive disproportionate weight. For each
+series with eligible observations, compute the mean age of its labels
+in days before the origin, first uniformly and then with normalized
+inverse totals. Average these ages equally across series. At the final
+origin the results are 43.68 and 47.50 days. Across all three origins
+weighting shifts the mean back by 3.27 to 3.83 days. This concerns
+label weights, not the age of the selected observation.
+
+With only the preceding 28 days, the absolute age shift is below 0.16
+days at each origin. The weighted median now beats the lower median
+by 0.11 points but still loses to the midpoint by 0.12. The change in
+the weighted-minus-lower contrast is $-1.06$ points (paired interval
+$[-1.10,-1.01]$). The short window required full-history fallback for
+275, 238 and 159 series, respectively.
+
+As a further diagnostic, we independently shuffle the observed reciprocal
+totals among eligible dates within each series and origin, preserving
+the weights but breaking their link to sales. Average the scores of
+32 random weighted-median forecasts (seed 20261221), keeping fallback
+forecasts fixed. The resulting WAPE is 38.89\% for all history and
+34.90\% for the short window, versus 39.93\% and 34.95\% with the real
+pairing. This pattern is consistent with drift. Changing the window
+also changes sample size, eligibility and composition. The shuffle
+does not identify the cause or represent a coherent alternative panel.
+
+\paragraph{Paired tree fits.}
+Both LightGBM fits \cite{ke} in Table~2 use history and calendar flags
+with the same training rows, seed, tree budget and target scaling.
+One gives absolute errors equal unit cost. The other multiplies that
+cost by $\bar D/D_t$, with $D_t$ computed over all eligible series on
+the training label date and $\bar D$ the pre-origin daily mean. No
+future total enters a predictor. The difference changes sign across
+weeks and its store interval includes zero.
+
+\newpage
+\section{What changes when future inputs are supplied?}\label{sec:model}
+To put the weighting effects in context, we compare them with changes
+in the information available to the forecaster. The original three-model
+ensemble assumes advance knowledge of calendar flags, promotions,
+discounts and weather \cite[Sec.~4.2]{wang}. We take the released values
+as supplied. No archived forecast or planning timestamp establishes
+that these values were available at the origin.
+
+Training uses eligible labels only. Historical features retain days with
+stockouts. Stockout timing can inform demand estimation \cite{jain},
+and the value of stockout history depends on label selection \cite{zhang}.
+Because eligibility can depend on demand, the score measures performance
+conditional on availability. We do not extrapolate it to excluded rows.
+
+\subsection*{A scale based on available hours}
+For a series at a given origin, let $s_t$ be its historical stockout
+count, $e_t=1-s_t/16$, and $I_k$ the $k$ days immediately before the
+origin. Define
+\begin{equation}\label{eq:scale}
+ z=\frac{1+\sum_{t\in I_{42}}Y_t}{1+\sum_{t\in I_{42}}e_t},
+ \qquad
+ c=\operatorname{clip}_{[0.12,30]}
+ \left(\frac{4z+\sum_{t\in I_{21}}Y_t}{4+\sum_{t\in I_{21}}e_t}\right).
+\end{equation}
+A tree predicts $Y/c$ and each row has weight $c$. For absolute loss,
+$c|Y/c-u|=|Y-cu|$ restores the original unit of error. The reweighted
+control in Table~2 alone multiplies $c$ by $\bar D/D_t$. Models B and C
+use Fair loss $\rho_\lambda(r)=\lambda^2(|r|/\lambda-\log(1+|r|/\lambda))$
+on the scaled residual $r$. This smooth alternative downweights large
+residuals relative to squared loss. Its derivative is $r/(1+|r|/\lambda)$.
+The resulting fit need not target a median. B uses the default $\lambda=1$,
+while C uses 0.16 for a quicker transition toward linear growth. These
+are empirical choices, with no optimality claim for daily WAPE.
+
+\subsection*{Direct predictors}
+All models use a shared fit across series and horizons. Inputs include
+horizon, weekday, holiday flag, numeric product, city and category IDs,
+lags, exposure, sales dispersion and historical discounts. Windows span
+3, 7, 14, 28 and 42 days. The six previous occurrences of the target
+weekday supply aligned history. A, B and C add future weather, promotion
+flags and discount ratios rounded to three decimal places. Predictions
+are clipped below at zero.
+
+\paragraph{Model A.}
+For a future discount ratio $d_*$ and historical ratio $d_t$, use
+$k_t=(1+((d_t-d_*)/\tau)^2)^{-1}$ for $\tau=0.015$ and $0.07$.
+Features include kernel-weighted sales on fully available days,
+kernel-weighted exposure and the difference between local and mean
+discounts for the product across stores and within its city.
+
+\newpage
+\noindent\textbf{Model B.}
+Extend A with a profile of sales by hour. Over fully available days of the past
+42 days, let $u_{ih}$ be sales in hour $h$ and $M_i$ total daily sales
+summed over those days for series $i$. Use the group ratio
+$r_{gh}=\overline u_{gh}/(\overline M_g+0.01)$, with bars denoting
+means across series in group $g$. Put $r_h=\sum_i u_{ih}/\sum_i M_i$.
+The smoothed profile and exposure are
+\[
+ p_{ih}=\frac{u_{ih}+20\,r_{\mathrm{product}(i),h}
+ r_{\mathrm{store}(i),h}/(r_h+10^{-6})}{M_i+20},
+ \qquad
+ \widetilde e_{it}=
+ \frac{\sum_{h=6}^{21}p_{ih}B_{ith}}{10^{-6}+\sum_{h=6}^{21}p_{ih}},
+\]
+where $B_{ith}=1$ marks an available hour. The profile supplies additional
+rolling features alongside~\eqref{eq:scale}. Store and product statistics
+summarize changes in recent sales, holiday sales and discount response.
+
+\paragraph{Model C.}
+Extend B with promotion shares, local deviations from mean discount, mean absolute
+discount deviations and full-price shares by product, city--product,
+store and store--category. These aggregates use the supplied promotional
+calendar only. Historical slope features relate scaled sales to discounts
+over available days, both globally within a series and locally within
+0.04 of the target discount ratio.
+
+\subsection*{Selection on two development weeks}
+The original comparison included A, B, C and the equal means BC and
+ABC. ABC had the lowest unscaled mean error among these candidates.
+Its advantage over BC came from the first week. AB and AC are additional
+comparisons computed after review, without changing the model.
+
+\begin{center}\small
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\textbf{Table 3.} Validation WAPE (\%) & 12--18 June & 19--25 June & Mean\\
+\midrule
+A & 29.26 & 30.03 & 29.65\\
+B & 29.03 & 29.64 & 29.33\\
+C & 29.08 & 29.64 & 29.36\\
+BC & 28.95 & 29.56 & 29.26\\
+ABC & 28.89 & 29.57 & 29.23\\
+ABC scaled by 1.02 & 28.94 & 29.14 & 29.04\\
+Scaled, selective rounding & 28.88 & 29.08 & 28.98\\
+Scaled, all series rounded & 28.84 & 29.05 & 28.94\\
+\midrule
+AB (post hoc) & 28.95 & 29.65 & 29.30\\
+AC (post hoc) & 28.96 & 29.64 & 29.30\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\noindent Dropping B from ABC raised mean validation error by 0.07 points
+(AC versus ABC). This comparison changes the averaging weights too.
+With 8,000 validation series and a smaller common training budget,
+the B-style model scored 29.83\% with both hourly and group features,
+29.68\% without hours, 29.74\% without groups and 29.65\% without
+either. These results give no evidence for a separate benefit from the
+hourly profile. B was retained as part of the selected average.
+
+\newpage
+\subsection*{Calibration and rounding}
+For each original candidate the scale grid was $0.97,1,1.02,1.04,1.06,1.08$.
+A correction had to improve mean WAPE by at least 0.05 percentage points
+without worsening either week by more than 0.05 points. For ABC the
+factor 1.02 passed narrowly. It cost 0.047 points in the first week,
+only 0.003 inside the limit. The entire net gain came from a 0.433-point
+improvement in the second week. Larger increases failed the first-week
+check. We reused both weeks throughout development, so this choice may
+be sensitive to the particular dates.
+
+The dataset card \cite{data} describes sales rescaled by an undisclosed
+factor. A grid of tenths may be an artifact of that transformation.
+We rounded the scaled average to the nearest tenth (ties to even) only
+when every earlier sale satisfied
+$|10Y_t-\operatorname{round}(10Y_t)|<10^{-4}$. This applied to 25,447
+series at the final origin. Rounding all series worked better on both
+validation weeks (Table~3). The selective rule limits rounding to series
+with observed support on that grid. It has no interpretation in physical
+units and makes no assumption that the grid persists.
+
+\subsection*{Removing discount and weather inputs}
+In the training split, 0.38\% of discount ratios differed from their three-decimal rounding by more than $10^{-6}$. The share of zero sales was 63.4\% in these rows and 4.5\% overall.
+Rounding the future discount ratio removes a direct precision signal.
+It cannot rule out a price computed from realized transactions.
+
+We refit A, B and C for each window and each removal, holding training
+rows, seed, hyperparameters, averaging, scaling and rounding fixed.
+Removing future discounts also removes price interactions and peer
+discount summaries. Removing weather drops the four supplied values and
+their contrasts with history. All variants retain historical discounts
+and the future activity flag, which may itself reveal promotions. Removing
+both inputs therefore differs from the calendar control in Table~2.
+For each of the nine feature masks, changing the omitted fields on a
+sample at the first origin left the retained inputs unchanged.
+
+\begin{center}\small
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\textbf{Table 4.} Daily WAPE (\%) & 12 Jun & 19 Jun & 26 Jun & Mean\\
+\midrule
+Full ensemble & 28.88 & 29.08 & 27.06 & 28.34\\
+Without future discount & 29.80 & 29.83 & 27.74 & 29.13\\
+Without future weather & 28.77 & 29.14 & 26.98 & 28.30\\
+Without both & 29.82 & 30.04 & 27.66 & 29.17\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\noindent Removing discount raised error in each week, by 0.78 points on average
+from unrounded scores. Removing weather alone lowered the mean by
+0.04 points, with the sign changing across weeks. Omitting both raised
+the mean by 0.83 points. The weather-free fit scored 26.98\% in the
+last week. It was examined after the evaluation and does not replace
+the original forecast. Omitting both fields still leaves a 1.32-point
+gap to the calendar control in that week. The two fits differ in model
+design, features and calibration. These comparisons show input sensitivity. They cannot establish whether the discount was known
+in advance or whether it contains information about realized sales.
+
+\newpage
+\section{Reading the benchmark result}
+\paragraph{Two aggregations.}
+Wang et al.\ \cite[Sec.~5.1]{wang} write WAPE and WPE as ratios of
+sums in Eqs.~(4)--(5). They also use these metrics for forecasting
+but do not specify the across-day aggregation for Table~3. The public
+forecasting script \cite{code} averages daily ratios on rows with zero
+stockout counts. We follow that convention in~\eqref{eq:wape}.
+
+Of 350,000 forecasts, 206,562 enter the score. Daily WAPE is
+\textbf{27.06\% with the supplied discount and 27.74\% without it}.
+Pooling all dates gives 27.09\% and 27.79\%, respectively. Replacing
+$|f-Y|$ by $f-Y$ gives daily signed WPE of $-1.53\%$ and $-1.34\%$,
+indicating net underprediction.
+
+\begin{center}\small
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+\textbf{Table 5.} & Jun 26 & Jun 27 & Jun 28 & Jun 29 & Jun 30 & Jul 1 & Jul 2\\
+\midrule
+Scored rows & 29,914 & 31,430 & 33,810 & 32,625 & 25,190 & 27,304 & 26,289\\
+Total $D_t$ & 34,384 & 35,836 & 38,460 & 44,539 & 38,859 & 32,058 & 31,406\\
+Full (\%) & 25.96 & 26.53 & 27.36 & 27.80 & 27.44 & 26.79 & 27.53\\
+No disc. (\%) & 26.78 & 27.26 & 27.94 & 28.80 & 28.05 & 27.44 & 27.94\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\noindent On the same rows, repeating sales from one week earlier gives
+38.95\% daily WAPE and averaging the last four matching weekdays gives
+36.54\%. Resampling 898 stores with replacement 2,000 times and retaining
+each store's whole week gives a 95\% percentile interval of
+26.73--27.39\% for the full ensemble. This describes store variation conditional
+on one week and one fitted forecast. Common shocks are fixed. The resampling
+does not capture dependence across stores or variation across weeks
+and training seeds.
+
+\paragraph{Published scores.}
+Wang et al.\ \cite[Table~3]{wang} report 29.02\% for a Temporal Fusion
+Transformer trained with TimesNet recovery. We did not refit that model,
+obtain its row predictions or verify the exact scoring revision and seed
+aggregation used in the table. Our locked forecast scores 27.06\%,
+1.96 points (6.76\% relative) below that reference. Removing future
+discounts gives 27.74\%. This descriptive comparison cannot establish
+a paired improvement or an independently verified record.
+
+Azar \cite[Tables~4--5]{azar} reports 32.79\% on all rows and 29.36\% pooled
+on rows without stockouts in a recursive pipeline. Chen and Jin
+\cite[pp.~336--337]{chen} report 29.27\% pooled across seven rolling
+one-day forecasts, updating histories after each completed day. Neither design matches our fixed seven-day origin. The
+27.62\% in \cite[Table~2]{wang} concerns reconstruction on simulated masks.
+
+\subsection*{Conclusion}
+On this panel many median decisions changed at little cost. Minimax
+regret protects against missing historical links. The forward comparisons
+do not show that the observed list of totals improves forecasts over
+simple interpolation controls. The effect of inverse weighting depends
+on the history window. Prospective evaluation needs fresh dates,
+timestamped promotion plans and archived weather forecasts. Accuracy on
+eligible sales cannot establish accuracy for demand lost to stockouts.
+
+\newpage
+\linespread{1.00}\selectfont
+\appendix
+\section{Replication details}\label{sec:rep}
+\paragraph{Data and indexing.}
+Use the two Parquet files of Dingdong-Inc's FreshRetailNet-50K
+\cite{data}, revision \texttt{c374e85975c82816c495acfa904cc55ab14a47d3}.
+Sort by store, product and date. The training dates are indexed $0$
+through $89$. The three origins are $a=76,83,90$. A label is eligible
+exactly when \texttt{stock\_hour6\_22\_cnt} equals zero. The primary
+forecast reads only identifiers, dates, \texttt{holiday\_flag},
+\texttt{activity\_flag}, \texttt{discount}, \texttt{precpt},
+\texttt{avg\_temperature}, \texttt{avg\_humidity} and
+\texttt{avg\_wind\_level} from the forecast horizon. Future sales and
+availability enter scoring only.
+
+\paragraph{Training rows.}
+For each fit, initialize NumPy's default generator with seed 321. Visit
+origins $b=a-7,a-7-s,\ldots$ while $b\ge42$, with stride $s$ as below.
+At each $b$ draw one independent uniform $h\in\{0,\ldots,6\}$ per
+series in sorted order. Keep rows eligible at $b+h$. Evaluate historical
+features strictly before $b$. At prediction time evaluate all seven
+horizons without updating history.
+
+\begin{center}\small
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lrrrrl@{}}
+\toprule
+\textbf{Table 6.} Fit & Features & Stride & Trees & Rate & Objective\\
+\midrule
+Calendar (both) & 59 & 3 & 125 & 0.075 & Absolute\\
+A & 92 & 3 & 125 & 0.075 & Absolute\\
+B & 125 & 5 & 90 & 0.075 & Fair, $\lambda=1$\\
+C & 156 & 5 & 120 & 0.085 & Fair, $\lambda=0.16$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Table~6 uses a maximum of 31 leaves, a minimum leaf-size parameter of 120, 95 bins,
+feature fraction 0.83, seed 321 and column-wise training. The 8,000-series
+ablation uses seed 216, every third retained training row at stride five,
+60 trees, 23 leaves, 63 bins, minimum leaf size 90 and rate 0.09.
+All four diagnostic fits use the same sampled rows.
+
+\paragraph{Data and numerical checks.}
+Dingdong-Inc released the data under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+We reordered, filtered and aggregated records and constructed features.
+Training sales were converted to single precision, then accumulated in
+double precision for the sensitivity calculations. For each $n=1,\ldots,4$, enumerate sorted sales
+from $\{0,1,2,4\}$ and totals from $\{1,2,3,5\}$, allowing repeats.
+For 1,037 feasible list pairs, including 478 with infeasible reverse
+order, exact rational enumeration checked Theorem~\ref{th:match} at
+all sales, $-1,1.5,5$ and the crossing. At the crossing, select all maximizing permutations. Their smallest
+left slope and largest right slope bracketed zero. In unrestricted cases we also checked
+Proposition~\ref{prop:rank} at sales and gap midpoints in its domain
+and at the crossing. Table~1 uses a regret tolerance of $10^{-14}$.
+
+\paragraph{Reproducibility.}
+We used Python 3.14.3, NumPy 2.5.3, SciPy 1.18.1, LightGBM 4.7.0 and
+DuckDB 2.0.1. For the original evaluation we saved local hashes of the
+plan, code and forecasts before scoring. They provide no external
+timestamp. A separate SQL join by store, product and date agreed to
+eight decimals in percentage units. Rebuilding the four original forecast
+arrays in a fresh environment on the same host reproduced them byte
+for byte. This check excludes selection and the later diagnostics.
+The single-week store bootstrap used seed 20261219.
+The \href{https://github.com/Futuriti/research/tree/main/studies/FR-0002-daily-wape}{FR-0002 repository}
+provides the code, input checksums, comparison table and reference results.
+
+\newpage
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{gneiting}
+T. Gneiting. Making and evaluating point forecasts.
+\emph{Journal of the American Statistical Association} 106 (2011), 746--762.
+\doi{10.1198/jasa.2011.r10138}.
+\bibitem{kolassa}
+S. Kolassa. Why the “best” point forecast depends on the error or accuracy
+measure. \emph{International Journal of Forecasting} 36 (2020), 208--211.
+\doi{10.1016/j.ijforecast.2019.02.017}.
+\bibitem{ab}
+I. Averbakh and O. Berman. Minmax regret median location on a network
+under uncertainty. \emph{INFORMS Journal on Computing} 12 (2000),
+104--110. \doi{10.1287/ijoc.12.2.104.11897}.
+\bibitem{tree}
+B. Bhattacharya, T. Kameda and Z. Song. A linear time algorithm for computing
+minmax regret 1-median on a tree network. \emph{Algorithmica} 70 (2014),
+2--21. \doi{10.1007/s00453-013-9851-7}.
+\bibitem{arnold}
+S. Arnold, I. Molchanov and J. F. Ziegel. Bivariate distributions with
+ordered marginals. \emph{Journal of Multivariate Analysis} 177 (2020),
+104585. \doi{10.1016/j.jmva.2019.104585}.
+\bibitem{nutz}
+M. Nutz and R. Wang. The directional optimal transport.
+\emph{Annals of Applied Probability} 32 (2022), 1400--1420.
+\doi{10.1214/21-AAP1712}.
+\bibitem{perakis}
+G. Perakis and G. Roels. Regret in the newsvendor model with partial
+information. \emph{Operations Research} 56 (2008), 188--203.
+\doi{10.1287/opre.1070.0486}.
+\bibitem{guo}
+M. Guo, Y.-W. Chen, H. Wang, J.-B. Yang and K. Zhang. The single-period
+(newsvendor) problem under interval grade uncertainties.
+\emph{European Journal of Operational Research} 273 (2019), 198--216.
+\doi{10.1016/j.ejor.2018.07.048}.
+\bibitem{hlp}
+G. H. Hardy, J. E. Littlewood and G. P\'olya. \emph{Inequalities}.
+2nd ed., Cambridge University Press, 1952, Theorem 368.
+\bibitem{wang}
+Y. Wang, J. Gu, L. Long, X. Li, L. Shen, Z. Fu, X. Zhou and X. Jiang.
+FreshRetailNet-50K: A stockout-annotated censored demand dataset for latent
+demand recovery and forecasting in fresh retail.
+\href{https://arxiv.org/abs/2505.16319v6}{arXiv:2505.16319v6}, 2026.
+\bibitem{data}
+Dingdong-Inc. \href{https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K/tree/c374e85975c82816c495acfa904cc55ab14a47d3}{FreshRetailNet-50K}.
+Hugging Face, train and eval splits, accessed 19 December 2026.
+\bibitem{jain}
+A. Jain, N. Rudi and T. Wang. Demand estimation and ordering under censoring:
+Stock-out timing is (almost) all you need. \emph{Operations Research} 63
+(2015), 134--150. \doi{10.1287/opre.2014.1326}.
+\bibitem{zhang}
+J. Zhang, Y. Chang, X. Chang, H. Kong, S. Y. Lee and Y. Wang. Training-label selection shapes the value of stockout
+history in probabilistic retail sales forecasting.
+\emph{Scientific Reports} 16 (2026), 42659. \doi{10.1038/s41598-026-81756-8}.
+\bibitem{ke}
+G. Ke et al. \href{https://proceedings.neurips.cc/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html}{LightGBM: A highly efficient gradient boosting decision tree}.
+\emph{Advances in Neural Information Processing Systems} 30 (2017).
+\bibitem{code}
+Dingdong-Inc. \href{https://github.com/Dingdong-Inc/frn-50k-baseline/blob/8af694a09a5a427d1d50648d348c022565a781f2/demand_forecasting/TFT/predictTFT.py}{FreshRetailNet-50K reference evaluation, \texttt{predictTFT.py}}.
+GitHub, revision \texttt{8af694a09a5a}, accessed 19 December 2026.
+\bibitem{azar}
+J. Azar. A reproducible, leakage-free pipeline for censored demand forecasting
+and inventory optimization on FreshRetailNet-50K. \emph{Inventions} 11
+(2026), 89. \doi{10.3390/inventions11050089}.
+\bibitem{chen}
+M. Chen and J. Jin. Stockout-aware relational demand forecasting and
+cross-dataset error trade-offs. \emph{Journal of Technology Informatics
+and Engineering} 4(1) (issue dated April 2025), 325--346. \doi{10.51903/jtie.v4i1.594}.
+\end{thebibliography}
+\endgroup
+\end{document}

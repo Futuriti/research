@@ -1,0 +1,18 @@
+{
+  "positive_days": 80697,
+  "zero_days": 123,
+  "omitted_rows": 613,
+  "series": 49901,
+  "binding": 922,
+  "stores": 364,
+  "tighter": 89,
+  "checked": 100,
+  "affected_percent": 0.178353139215647,
+  "decrease_pp_quartiles": [
+    0.09668067464115929,
+    0.3678946973383567,
+    1.1181752523435617
+  ],
+  "seconds": 0.7199551999947289,
+  "peak_MB": 189.251584
+}

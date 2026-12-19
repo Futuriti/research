@@ -1,0 +1,17 @@
+{
+  "small_checks": 140,
+  "eligible": 49912,
+  "stable": 153,
+  "positive": 13203,
+  "down": 9359,
+  "up": 3844,
+  "daily_min": 9898.056042976677,
+  "daily_max": 39730.40907270089,
+  "observed_gain_pp": 0.1312346497733786,
+  "sum_row_envelopes_pp": 9.579286811604662,
+  "fully_available": 2507994,
+  "matched_stable": 2912,
+  "matched_pp": 1.3833097758783655,
+  "minimax_sum_pp": 0.9853522946563836,
+  "minimax_observed_pp": 0.27555819431403633
+}

@@ -1,0 +1,9 @@
+{
+ "round":true,
+ "strict":[{"job":0,"factor":1,"model":{"mode":"strict"}}],
+ "primary":[
+  {"job":0,"factor":0.34,"model":{"mode":"price"}},
+  {"job":1,"factor":0.34,"model":{"mode":"price_hour_group","stride":5,"rounds":90,"loss":"fair"}},
+  {"job":1,"factor":0.34,"model":{"mode":"price_hour_group_market","stride":5,"rounds":120,"loss":"fair"}}
+ ]
+}

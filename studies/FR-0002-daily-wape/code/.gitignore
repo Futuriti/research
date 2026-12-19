@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.npy
+*.parquet
+/data/*
+!/data/manifest.json
+/00[1-9]-*/*.json
+/010-test/*.json
+!/010-test/plan.json
+/hexagon/*.json
+/hexagon/revision/*.json
+/hexagon/round2/*.json

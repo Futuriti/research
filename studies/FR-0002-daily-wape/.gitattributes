@@ -1,0 +1,3 @@
+# Preserve the release checksums across checkouts.
+* -text
+**/* -text

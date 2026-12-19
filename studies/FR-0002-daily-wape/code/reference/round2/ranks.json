@@ -1,0 +1,22 @@
+{
+  "all": {
+    "nonempty": 49912,
+    "certificate": 471,
+    "midpoint": 5405,
+    "away_lower": 46339,
+    "odd_away": 23053,
+    "odd": 24904,
+    "max_residual": 5.3221903519145207e-20
+  },
+  "weekday": {
+    "nonempty": 347391,
+    "certificate": 240843,
+    "midpoint": 258251,
+    "away_lower": 203507,
+    "odd_away": 77659,
+    "odd": 174278,
+    "max_residual": 5.759824041329242e-20
+  },
+  "seconds": 1.43281039998692,
+  "peak_MB": 156.000256
+}

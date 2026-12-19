@@ -1,0 +1,3 @@
+# The holdout lock records SHA-256 digests of the source and plan bytes.
+*.py text eol=lf
+/010-test/plan.json text eol=lf
