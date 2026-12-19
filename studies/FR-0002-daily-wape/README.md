@@ -5,7 +5,9 @@
 
 [Przemysław Lepiarz](https://orcid.org/0009-0005-2458-2994) · Futuriti Research · [research@futuriti.pl](mailto:research@futuriti.pl)
 
-[Paper](paper/F3-daily-WAPE.pdf) · [LaTeX](paper/main.tex) · [DOI 10.5281/zenodo.25429509](https://doi.org/10.5281/zenodo.25429509) · [Results](results/) · [Code](code/) · Hexagon —
+[Paper](paper/F3-daily-WAPE.pdf) · [LaTeX](paper/main.tex) · [DOI 10.5281/zenodo.25429509](https://doi.org/10.5281/zenodo.25429509) · [Results](results/) · [Code](code/) · Hexagon 2612.04471 (in moderation)
+
+[Browse the published version](https://github.com/Futuriti/research/tree/FR-0002-v1.0.0/studies/FR-0002-daily-wape) · [File checksums](SHA256SUMS)
 
 ## How much fresh food should a store order when yesterday’s shelf was empty?
 
