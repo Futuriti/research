@@ -6,7 +6,9 @@
 
 [Paper](paper/VN2-Lepiarz.pdf) · [LaTeX source](paper/main.tex) · [Code and instructions](code/README.md) · [Results](results/summary.csv) · [DOI 10.5281/zenodo.25429311](https://doi.org/10.5281/zenodo.25429311) · [Licenses](LICENSE.md)
 
-Hexagon assigned submission ID **2612.04469** on 2026-12-19. The paper is awaiting moderation. The DOI above links to the public preprint and code.
+For the exact files used in the paper, [download the version 1.0.0 ZIP](https://zenodo.org/records/25429311/files/FR-0001-v1.0.0.zip?download=1) or [browse the tagged study](https://github.com/Futuriti/research/tree/FR-0001-v1.0.0/studies/FR-0001-vn2-inventory). The ZIP includes the paper, source code, aggregate results and checksums.
+
+Hexagon submission **2612.04469** is awaiting moderation.
 
 ## How much should you order today if the delivery takes two weeks?
 
