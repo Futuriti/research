@@ -1,0 +1,4 @@
+H55 minus H86, development mean and replay (EUR): +33.65, -69.60
+Benchmark above H86 at all 23 joint knots from 834 to 1917
+At 1329 lost units, interpolated benchmark EUR 4057.53
+At 3.675 weeks, replay EUR 4041.4, gap EUR 372.40

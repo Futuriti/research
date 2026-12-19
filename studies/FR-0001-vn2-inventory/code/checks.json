@@ -1,0 +1,50 @@
+{
+  "archive": "582fb9a3849ae3a9250c2108a65562ef9d45abd653cc3e79d28f8b8f9cfdba81",
+  "policy": {
+    "policy86.py": "47e9ce2ab94d08f8ce462356a29ebc3f6ba3bdca58850d0f93ddaf23650eb99b",
+    "bellman.py": "4ead08895b21626be3e16e156e509fbb678437a50ae7d1ee6b1cf9d859cb524d",
+    "combined.py": "b5066231519f4c3088932898f3c333469429b27e39457a6b6b9c1e1722c8652a",
+    "event.py": "c9bfe50ed6d6d15250cbae5214be89f8b7b1bda701ef5048cef6144316e8d8f9",
+    "exactloss.py": "d0d039c071ec2b152c887e4c485d87890c7504c49b7e9baea53264b710073b16",
+    "features.py": "6dd6f972ab216ead5b3fb48db7cbc34417edb3e1a6f3050390168227e2330033",
+    "mix.py": "a0b23e9d9e5c02d73d2089cd90c92cbe62a330d45f2b7a2b152bfbee9f549b13",
+    "project.py": "e0c791ecbd7781d040b5048cac4f98f7e9035d459163c3b11cb0c9af7a978c4a",
+    "rules.py": "3c8974e1ba5a57157ae11a7cc0f5e843f7a6e94623cbd34c9ef17a272960d8f8",
+    "season.py": "250cfc96e23db99bc0385f24530fe3318115b32dab9e0fcc1fef1215e7d4188c",
+    "shares.py": "a30500804a4ab5521fb2d848e3e583c73587e548c4ecf1b050137712dd75f6b2",
+    "volatile.py": "70661e8bc47f3be31e323fef514375ba17bff7ac10b459602cdf83a593c12250",
+    "volume.py": "17d497ff1f410fb304b836e2dbb8c640be76dc7dc7c4f6b0268d349abd9279d2"
+  },
+  "orders": [
+    {
+      "file": "Week 1 - 2024-04-15 - Order.csv",
+      "lf": "465d1fc87dc0750f09e82fddbff5f086c1d8f5631bf8d76fda9a683aca2e8364",
+      "crlf": "e334279f40ee1b21a282b6f30955ff98580be05adbfe2f681babb3c703c03c4a"
+    },
+    {
+      "file": "Week 2 - 2024-04-22 - Order.csv",
+      "lf": "484d0f7bbc23cfd1c0e311146ebbd0b00e71a82d5282081fc55a8202b99bd9d2",
+      "crlf": "7eac0fb5069782ef6699c455d3c16414d977db506e90f774ad98bec6a21dedbb"
+    },
+    {
+      "file": "Week 3 - 2024-04-29 - Order.csv",
+      "lf": "eda1a34ef1bca6c2965ccfa100f7400382791e831516ed912087a2d42c465dfb",
+      "crlf": "e03a12b4e0dbe6f1fd125530a9b1115b64b74d8ce8873d0e98eb29aeb885d3d2"
+    },
+    {
+      "file": "Week 4 - 2024-05-06 - Order.csv",
+      "lf": "aca0c1ac8a9db5acb0ec53fb23ba844c049d6337da7ee2f0319ea984e3a81db8",
+      "crlf": "198b9a2e5c27696016bd349b01e256c9b4ae900dc79c2ea6cac1ca0adcf81c39"
+    },
+    {
+      "file": "Week 5 - 2024-05-13 - Order.csv",
+      "lf": "7414842744b17900b9e1a47bb4e51a7f993dba5a5b4542ae8d71668905a83892",
+      "crlf": "fc06ec8f6ba7511300c86269f572f9580ce92a5de558580028178521d73eff60"
+    },
+    {
+      "file": "Week 6 - 2024-05-20 - Order.csv",
+      "lf": "86e3f26f1b5147ce86b2599abd090a7720c6672a00031322b5a4804f3aec4a44",
+      "crlf": "1e98d4d2ba22ddee66064b88617ae787d08ffd443f47095988694b0b8d4f2607"
+    }
+  ]
+}

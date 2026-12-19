@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite this study and the original VN2 data when using the results."
+type: software
+title: "Forecasting and lost-sales projection in the VN2 inventory challenge"
+authors:
+  - family-names: "Lepiarz"
+    given-names: "Przemysław"
+    affiliation: "Futuriti Research"
+    orcid: "https://orcid.org/0009-0005-2458-2994"
+version: "1.0.0"
+date-released: "2026-12-19"
+doi: "10.5281/zenodo.25429311"
+url: "https://github.com/Futuriti/research/tree/FR-0001-v1.0.0/studies/FR-0001-vn2-inventory"
+license:
+  - CC-BY-4.0
+  - MIT
+preferred-citation:
+  type: generic
+  title: "Forecasting and lost-sales projection in the VN2 inventory challenge"
+  authors:
+    - family-names: "Lepiarz"
+      given-names: "Przemysław"
+      affiliation: "Futuriti Research"
+      orcid: "https://orcid.org/0009-0005-2458-2994"
+  year: 2026
+  doi: "10.5281/zenodo.25429311"

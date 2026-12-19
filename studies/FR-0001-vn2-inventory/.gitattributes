@@ -1,0 +1,3 @@
+# Keep the published bytes identical across operating systems.
+* -text
+**/* -text

@@ -1,0 +1,533 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=14pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{xcolor,tikz,fancyhdr}
+\usetikzlibrary{plotmarks}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{182B40}
+\definecolor{teal}{HTML}{08675F}
+\definecolor{rust}{HTML}{A24326}
+\definecolor{muted}{HTML}{465E70}
+\definecolor{grid}{HTML}{C8D6DB}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+  pdftitle={Forecasting and lost-sales projection in the VN2 inventory challenge},pdfauthor={Przemys\l aw Lepiarz},
+  pdfsubject={Inventory control and operations research}}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{muted}P. Lepiarz}
+\fancyhead[R]{\footnotesize\sffamily\color{muted}Forecasting and lost-sales projection in VN2}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Futuriti Research}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\renewcommand{\section}[1]{\refstepcounter{section}\par\addvspace{12pt}\noindent
+  {\large\sffamily\bfseries\color{ink}\thesection\quad #1}\par\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\addvspace{7pt}\noindent{\sffamily\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\figtext}[2]{\par\smallskip{\small\noindent\textbf{Figure #1.} #2\par}}
+\newcommand{\tabtext}[2]{\par\medskip{\small\noindent\textbf{Table #1.} #2\par}\nobreak}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\pos}[1]{\left(#1\right)^+}
+\newcommand{\Poi}{\operatorname{Pois}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\med}{\operatorname{med}}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newtheorem{prop}{Proposition}
+\newtheorem{thm}[prop]{Theorem}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\arraystretch}{1.16}
+\linespread{1.105}\selectfont
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+{\small\sffamily\bfseries\color{teal}INVENTORY CONTROL\enspace /\enspace PREPRINT\hfill 19 DECEMBER 2026}\par\vspace{4pt}
+{\color{teal}\hrule height 1pt}\vspace{12pt}
+{\fontsize{19.5}{23.5}\selectfont\sffamily\bfseries\color{ink}
+Forecasting and lost-sales projection\\[1pt]in the VN2 inventory challenge\par}
+\vspace{6pt}
+{\large\bfseries Przemys\l aw Lepiarz}\quad Futuriti Research\par
+{\small\href{https://orcid.org/0009-0005-2458-2994}{ORCID 0009-0005-2458-2994}\quad
+\href{mailto:research@futuriti.pl}{research@futuriti.pl}}\par
+{\small\textbf{FR-0001}\quad Version 1.0.0\quad \href{https://doi.org/10.5281/zenodo.25429311}{doi:10.5281/zenodo.25429311}\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}\par
+\subhead{Abstract}
+{\small We study how forecasting, stock coverage and delivery timing affect replenishment costs in a retrospective replay of the VN2 Inventory Planning Challenge. Across 599 store-product pairs and six rounds, our fixed policy (H86) costs EUR 3,669. Shortening the organizer's coverage using historical data cuts the benchmark cost from EUR 4,334 to EUR 3,834 but leaves 1,931 units unserved versus 1,329 under our policy. At the same number of lost units, matched post hoc, the benchmark costs EUR 4,041.40, or EUR 372.40 more than our policy. Changing only the forecast saves EUR 227 to EUR 351 depending on the order rule. Accounting for pooled pre-arrival shortages saves EUR 163. The additional delivery-timing term saves EUR 3.80. Several refinements that helped in development increased replay cost. We derive a finite expression for expected loss and bound the cost error of a mean substitution at a fixed order. The ablations were designed after the replay on one public path. They cannot establish superiority on future demand.\par}
+{\small\textbf{MSC 2020}\enspace 90B05\qquad\textbf{Keywords}\enspace lost sales, inventory control, forecasting, replenishment\par}
+\medskip
+{\small\textbf{Use of AI.} OpenAI Codex assisted with policy design, code, experiments and proof checks, and generated most of the text. Reviews by Anthropic Claude informed the revisions. The ordering policy runs without a language model.\par}
+
+\section{What accounts for the cost difference?}
+A store has two units now and expects three next week. Four customers arrive this week and one next week. Pooling both weeks gives five units for five customers. In practice two customers leave empty-handed and two units remain. Whether correcting this error changes a rounded order enough to affect cost is an empirical question.
+
+The VN2 archive~\cite{vn2} lets us separate three decisions. How many weeks should a simple forecast cover? How much demand will go unserved before the order arrives? Should the order use an expected loss or the full distribution of stock at arrival? We compare each choice on the same sequence and distinguish the original replay from later diagnostics.
+
+The timing of outstanding orders matters in lost-sales systems~\cite{review,zipkin}. We adapt the cumulative loss formula and association argument of van Jaarsveld and Arts~\cite{pil}. Sections~2--4 isolate a finite timing term, identify the event that makes delaying one unit costly in lost sales, and quantify a fixed-order approximation error. We claim no priority for the underlying reflection or association results.
+
+Sections~5--11 report the selection and evaluation of our fixed policy (H86). Shorter coverage closes most of the original cost gap but leaves 602 more units unserved than H86. We therefore also compare costs at equal aggregate lost sales. The comparison is retrospective throughout.
+
+\clearpage
+\section{Lost demand before a replenishment arrives}
+Condition on the information at an order epoch. Let $a$ be units on hand including the delivery due now, and let $c$ be the delivery due next week. An order $q$ placed now arrives at the start of the third week. All quantities and demands are nonnegative integers. Write $X,Y,Z$ for the three weekly demands and $x^+=\max(x,0)$. Unsatisfied customers leave immediately. The stock $R$ just before $q$ arrives and the cumulative pre-arrival loss $L$ satisfy
+\begin{align}
+ R&=\pos{\pos{a-X}+c-Y}, &
+ L&=\pos{X-a}+\pos{Y-c-\pos{a-X}}. \label{eq:state}
+\end{align}
+For $s=a+c$, conservation of stock gives $R=s-X-Y+L$. The order $q$ cannot change $L$. Its value for the decision is that each lost sale leaves one more unit of stock than a calculation that subtracts all demand would predict.
+
+\begin{prop}[Timing correction]\label{prop:timing}
+For every realization,
+\begin{equation}
+ L=\pos{X+Y-s}+\min\{\pos{X-a},\pos{c-Y}\}.\label{eq:two}
+\end{equation}
+If $X,Y$ have finite means, then
+\begin{equation}
+ \E L=\E\pos{X+Y-s}
+     +\sum_{j=0}^{c-1}\Prb(X>a+j,\ Y\le c-1-j).\label{eq:general}
+\end{equation}
+The empty sum is zero. Each joint probability factors into two marginal probabilities when $X$ and $Y$ are independent.
+\end{prop}
+\begin{proof}
+From \eqref{eq:state}, $L=\max\{0,X-a,X+Y-s\}$. If $X\le a$ or $Y\ge c$, the pooled shortage alone gives this maximum. Otherwise let $u=X-a>0$ and $v=c-Y>0$. Then $L=u$ and the pooled shortage is $(u-v)^+$. Their difference is $\min(u,v)$. For a nonnegative integer $W$ bounded by $c$, $\E W=\sum_{j=0}^{c-1}\Prb(W>j)$. Apply this identity to the minimum in \eqref{eq:two}.
+\end{proof}
+\subhead{Evaluation for Poisson forecasts}
+Let $X\sim\Poi(u)$ and $Y\sim\Poi(v)$ independently. Write $F_\lambda(n)=\Prb(\Poi(\lambda)\le n)$, with $F_\lambda(n)=0$ for negative $n$, and $\bar F=1-F$. Setting $\lambda=u+v$ gives
+\begin{align}
+ \ell(a,c;u,v)=\E L
+ &=\lambda\bar F_\lambda(s-1)-s\bar F_\lambda(s)
+    +\sum_{j=0}^{c-1}\bar F_u(a+j) F_v(c-1-j). \label{eq:ell}
+\end{align}
+Indeed, for $D\sim\Poi(\lambda)$, $\E[D\ind_{\{D>s\}}]=\lambda\Prb(D\ge s)$ by shifting the index of the Poisson mass function. Equation~\eqref{eq:ell} requires $c$ products of tail probabilities, with no truncation of the demand support. Numerical evaluation still incurs floating-point error.
+
+In the store example, the pooled term is zero and the timing term is $\min(2,2)=2$. With all five units available initially, both terms vanish.
+
+\subhead{A check for longer lead times}
+For committed supplies $s_j$ and demands $D_j$ through period $m$, include initial stock in $s_1$ and define $T_j=\sum_{r=1}^j(D_r-s_r)$ with $T_0=0$. Starting at $L_0=0$, the cumulative loss satisfies $L_j=L_{j-1}+(T_j-L_{j-1})^+$. Thus $L_m=\max_{0\le j\le m}T_j$. This is the regulator in a one-sided Lindley recursion~\cite{lindley}, given explicitly for lost sales in~\cite[eq.~17]{pil}. Proposition~\ref{prop:timing} rearranges its two-period case.
+
+\clearpage
+\section{The marginal effect of delaying one unit}
+Assume $X,Y$ have finite means. Fix a total supply $s$ and let $G_s(c)=\E L$ when $a=s-c$, $0\le c\le s$. Comparing adjacent values of $c$ keeps the inventory position constant. This isolates what an inventory-position rule discards.
+
+\begin{prop}[A discrete marginal]\label{prop:shift}
+For $c=0,\ldots,s-1$,
+\begin{equation}
+ G_s(c+1)-G_s(c)=\Prb(X\ge s-c,\ Y\le c).\label{eq:marginal}
+\end{equation}
+Consequently $G_s$ is nondecreasing and discretely convex. Each increment lies between zero and one. These claims allow dependence between $X$ and $Y$.
+\end{prop}
+\begin{proof}
+Set $B=\max(0,X+Y-s)$. The loss for a given $c$ is $\max(B,X-s+c)$. Increasing $c$ by one raises this integer maximum by one precisely when $X-s+c\ge B$. This requires both $X\ge s-c$ and $Y\le c$. The events are nested as $c$ increases, proving the claim.
+\end{proof}
+\begin{center}
+\begin{tikzpicture}[x=2.3cm,y=4.2cm,font=\small\sffamily]
+\foreach \y/\textval in {0/0,.25/0.25,.5/0.50,.75/0.75,1/1.00}{
+ \draw[grid] (-.52,\y)--(4.52,\y);
+ \node[anchor=east,text=muted] at (-.58,\y){\textval};}
+\foreach \x/\y/\val/\lbl in {0/.01937/.019/{0 to 1},1/.10512/.105/{1 to 2},2/.29736/.297/{2 to 3},3/.58272/.583/{3 to 4},4/.86150/.862/{4 to 5}}{
+ \fill[teal] (\x-.27,0) rectangle (\x+.27,\y);
+ \node[above,text=ink] at (\x,\y){0\val};
+ \node[below,text=muted] at (\x,-.015){\lbl};}
+\node[anchor=west,font=\small\sffamily\bfseries,text=ink] at (-.53,1.14){Expected additional units lost};
+\node[anchor=north,text=muted] at (2,-.17){Units arriving in the second week, before and after the shift};
+\end{tikzpicture}
+\end{center}
+\figtext{1}{The effect of delaying one of five units. Here $X$ and $Y$ are independent Poisson variables with means 2 and 1. Each bar evaluates \eqref{eq:marginal}. The example is illustrative and uses no VN2 observations.}
+
+\subhead{Why the correction reduces a new order}
+In Figure~1, delaying the first unit adds about $0.019$ expected lost sales. Delaying the last adds $0.862$. The same increments apply to $\E R$ by stock conservation. A unit shifted past a customer's visit can remain on the shelf until the next arrival. For a fixed real target $T$, the prescription $[\ceil{T-G_s(c)}-s]^+$ therefore either stays the same or falls by one after each delay.
+
+Delaying shipments still incurs a penalty for the lost sales. Zipkin~\cite{structure} studies discrete convexity of the optimal cost in transformed inventory coordinates. Here convexity concerns only pre-arrival loss along a fixed-supply line. No value function is optimized.
+
+\clearpage
+\section{What a mean correction can and cannot recover}
+Define net demand $N=Z-R$ in the arrival week, and put $S=X+Y+Z$. Replacing $L$ by its conditional mean gives the proxy
+\begin{equation}
+ N=S-s-L,\qquad \widetilde N=S-s-\E L=N+(L-\E L).\label{eq:proxy}
+\end{equation}
+The two have equal means. For holding cost $h>0$, lost-sale penalty $b>0$ and integrable random variable $V$, write
+\[
+ C_V(q)=h\E\pos{q-V}+b\E\pos{V-q}.
+\]
+\begin{thm}[Nonnegative error with a sharp upper bound]\label{thm:bound}
+For finite mean demands the upper inequality below holds at every real $q$. The lower inequality also holds if $(X,Y,Z)$ are associated conditional on the decision information.
+\begin{equation}
+ 0\le C_{\widetilde N}(q)-C_N(q)
+ \le \frac{h+b}{2}\,\E|L-\E L|.\label{eq:bound}
+\end{equation}
+Sharpness refers to fixed-order cost error, with no claim of sharpness for decision regret.
+\end{thm}
+\begin{proof}
+For fixed $q$ let $\phi(v)=h(q-v)^++b(v-q)^+$. Its right derivative $g(v)$ is bounded and nondecreasing. By convexity and \eqref{eq:proxy},
+\[
+ \E[\phi(\widetilde N)-\phi(N)]\ \ge\ \E[g(N)(L-\E L)]
+ =\operatorname{Cov}(g(N),L).
+\]
+Both $N$ and $L$ are nondecreasing in each demand. Under association, increasing functions of the vector have nonnegative covariance whenever defined~\cite{association}. This applies to $g(N)$ and $L$ since $g$ is bounded. This is the lower-bound argument of~\cite[Sec.~5.1, Lemmas 5--7]{pil} applied directly under conditional association. Independent demands qualify, as do Poisson counts with rates increasing in a shared factor and independent sampling given that factor. Use inverse CDFs to express those counts as increasing functions of independent uniforms and the factor.
+
+For the other direction, $\phi(v)=\tfrac12(h+b)|v-q|+\tfrac12(b-h)(v-q)$. The linear terms cancel in expectation, and the reverse triangle inequality gives the upper bound. Set $a=c=0$, $Z=0$ and $q=0$. Then $N=0$ and $\widetilde N=L-\E L$. Equality holds for any nonconstant integrable $X+Y$.
+\end{proof}
+\subhead{A terminal decision and a counterexample}
+For integer $N$, $C_N(q+1)-C_N(q)=(h+b)\Prb(N\le q)-b$. The smallest optimal terminal order is the first integer $q\ge0$ with $\Prb(N\le q)\ge b/(h+b)$. An exact minimizer of $C_{\widetilde N}$ over the same orders has excess true cost at most the right side of \eqref{eq:bound}, by applying each side of the inequality once.
+
+For $h=0.20$, $b=1$, $X\sim\Poi(1)$ and $a=c=Y=Z=0$, the true optimal order is zero. The proxy is $X-1$ and its $5/6$ quantile is one because $\Prb(X\le1)=2/e<5/6<5/(2e)=\Prb(X\le2)$. This example concerns a single arrival week.
+
+\subhead{A failure without association}
+If $(X,Y,Z)$ is equally likely to be $(2,0,0)$ or $(0,0,2)$ and $a=c=0$, then $\widetilde N=1$ always, whereas $N$ equals 0 or 2. At $q=1$ the proxy cost is zero and the true cost is $(h+b)/2$. Negative dependence can reverse the lower inequality in \eqref{eq:bound}.
+
+
+\clearpage
+
+\section{The policy used in the replay}
+The VN2 archive~\cite{vn2} contains 157 weeks of initial sales for 599 pairs from 67 stores and 297 products. In round $k\in\{1,\ldots,6\}$ the policy receives sales and availability through week $k-1$, product and store attributes, current inventory and the two committed deliveries. The first decision precedes 15 April 2024 in the simulated calendar. Its order arrives on 29 April. The last order arrives on 3 June.
+
+\subhead{Inputs and forecasts}
+H86 is the identifier of the fixed policy in our experiment log. At each decision we recalculate the forecast vector $(u,v,w)$ for the current and next two weeks. We combine 13-week sales levels with annual shares within department and store format, adjust for calendar drift, and apply a May peak to two groups. Appendix~A specifies all weights and exceptions. These choices were developed for this data set.
+
+\subhead{The ordinary rule for 594 pairs}
+Take $a$ as the previous ending stock plus the delivery due this week and $c$ as the quantity due next week. Model the three demands as independent Poisson variables with the forecast means. Use the real inverse in the count argument of the Poisson CDF, denoted $z_p(\lambda)$. More precisely we use SciPy's \texttt{pdtrik}~\cite{scipy} with mean $\max(\lambda,10^{-8})$. It solves $\Gamma(z+1,\lambda)/\Gamma(z+1)=p$ for $z\ge0$ when possible, using the upper incomplete gamma function, and returns zero below the count range. The order is
+\begin{equation}
+ q=\left[\ceil{z_{p_k}(u+v+w)-\ell(a,c;u,v)}-a-c\right]^+,
+ \qquad
+ p_k=\begin{cases}0.75&k<6,\\5/6&k=6.\end{cases}\label{eq:order}
+\end{equation}
+The subtraction precedes rounding. The last probability is the terminal critical ratio for $b=1$ and $h=0.20$. The earlier value controls order size. It has no guaranteed service interpretation. Equation~\eqref{eq:order} uses a continuous interpolation, so the exact proxy minimizer guarantee following Theorem~\ref{thm:bound} need not apply to this order.
+
+\subhead{The scenario rule for five pairs}
+Product 23 has large, irregular sales. For each of its five stores we use the forecast adjustment in Appendix~A and simulate the two inventory transitions directly. For each mean $f\in\{u,v,w\}$ the corresponding simulated demand is
+\[
+  \operatorname{round}\!\left(\max\{0,f+\sqrt{f+(0.45f)^2}\,\Phi^{-1}(U)\}\right).
+\]
+Here $\Phi$ is the standard normal CDF. We use 256 scrambled three-dimensional Sobol points from SciPy~\cite{sobol}, seed 20261219, shared across calls. Coordinates correspond to weeks. From each triple compute $Z-R$ using \eqref{eq:state}. The order is the nonnegative part of order statistic $\ceil{256p_k}$, counting from one. The normal scale refers to demand before clipping and rounding.
+
+\subhead{Availability of information}
+The next forecast uses the newly released chain sales, even if the simulated store had insufficient stock to serve them. This is how VN2 defines demand. Actual retail systems may record only the transactions that stock permitted. Replacing the released series with such censored feedback would change the experiment.
+
+\clearpage
+\section{The replay and a stronger benchmark}
+For pair $i$ and week $t$, let $I_{it}$ be ending stock and $M_{it}$ be lost units. Scoring uses $\sum_{t=3}^8\sum_i(0.20 I_{it}+M_{it})$ in euros. Weeks 1 and 2 have a common cost of EUR 913.80 and are excluded. In-transit units incur no holding charge.
+
+\subhead{Which comparisons were available when?}
+The original study ran two policies on the competition sequence. We first ran the organizer's benchmark (H01), then H86 after recording the source hashes locally. A verification repeated H86. The winner's total was already public. The winning solution used a global CatBoost forecast and a cost-aware ordering rule~\cite{winner}. We did not run that solution or obtain paired costs for it.
+
+All other competition-path evaluations in this paper are post-replay diagnostics. In particular, we subsequently replayed H55 and variants of H86. The original H86 orders remain unchanged. The EUR 94.20 difference from the published winner is descriptive. It has no paired uncertainty estimate and establishes neither a competition rank nor statistical superiority.
+
+\tabtext{1}{One public demand path. Holding and total cost are in EUR. Each lost unit costs EUR 1. Only the reported total is used for the winning entry~\cite{vn2}.}
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Policy & Holding & Units lost & Total \\
+\midrule
+H01, four weeks & 3,256.00 & 1,078 & 4,334.00\\
+H86, frozen replay & 2,340.00 & 1,329 & 3,669.00\\
+Szab\l owski, competition winner & --- & --- & 3,763.20\\
+\midrule
+Benchmark, 3.5 weeks & 2,434.00 & 1,481 & 3,915.00\\
+Benchmark, 3 weeks & 1,755.00 & 2,146 & 3,901.00\\
+Benchmark, 3.125 weeks (history choice) & 1,903.00 & 1,931 & 3,834.00\\
+Benchmark, 3.675 weeks (post hoc match) & 2,712.40 & 1,329 & 4,041.40\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\subhead{Selecting coverage on development history}
+The organizer notes that four weeks was a long, untuned target~\cite{archive}. We held its forecast fixed. For each calendar week, use the historical mean of weekly cross-sectional sales averages among available pairs. Divide pair sales by their weekly factor, average over available observations in the last 13 weeks, then multiply by upcoming factors. A common normalization cancels. Set the level to zero if no observations qualify.
+
+For coverage $d$, sum the next $\floor d$ forecasts plus the fraction $d-\floor d$ of the following one. Subtract $a+c$, clip at zero and round to nearest integer, ties to even. We minimized mean cost on the 12 episodes in Section~7 over $2.5$ to $4.5$ in steps of $0.125$, breaking ties toward shorter coverage. The grid was specified after seeing H86's replay. Its selection criterion used only development costs.
+
+The selected $3.125$ weeks reduced mean development cost from EUR 5,372.53 to EUR 4,704.03. It closed EUR 500 of the EUR 665 replay gap. Against this comparator H86 spent EUR 437 more on stock and lost 602 fewer units, saving EUR 165 overall.
+
+\clearpage
+\section{Development and policy selection}
+We used 12 rolling origins after $53,61,69,77,85,93,105,113,121,129,137,145$ observed weeks. Each eight-week episode starts with $\ceil{1.1m}$ units on the shelf, zero due now and $\operatorname{round}(1.1m)$ due next week, where $m$ is the pair's trailing 13-week mean. We use recorded sales as demand in all eight weeks regardless of availability flags and score weeks 3--8. Outcome weeks are disjoint, training histories overlap. Spring origins 53 and 105 are 52 weeks apart. The gap after 93 skips indices 101--104. Starting at 101 would overlap the episode at 105. No separate rationale was recorded.
+
+The local log dates all 92 entries, including development from H01 to H86 and subsequent audits, to 19 December 2026. One entry could test several configurations. H03 compared global and group seasonal profiles. Before replay, 93 configurations including H01 yielded distinct cost vectors on the 12 episodes. Three later hybrids brought the count to 96. Table~2 shows selected stages. Repeated comparisons on the same histories are dependent.
+
+\tabtext{2}{Development costs in EUR. SD is the sample standard deviation across 12 episodes. Spring is the mean across two of those episodes.}
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+ID & Main change & Mean & SD & Spring\\
+\midrule
+H01 & Historical benchmark & 5,372.53 & 1,650.16 & 4,229.50\\
+H55 & Volume-dependent share blend & 4,335.68 & 848.71 & 3,921.00\\
+H74 & Scenarios for product 23 & 4,330.78 & 847.12 & 3,909.40\\
+H77 & Exact loss with separate rounding & 4,327.23 & 850.60 & 3,910.40\\
+H78 & Subtract loss before rounding & 4,312.57 & 852.74 & 3,905.70\\
+H86 & Adjust product 23's level & \textbf{4,302.03} & 863.70 & \textbf{3,886.60}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+H55 already captured EUR 1,036.85 of the EUR 1,070.50 mean H01-to-H86 saving (96.9\%). H55 and H74 subtracted the larger of expected first-week and pooled two-week shortage after rounding the target up, then rounded the net order. H77 rounded the exact expected shortage separately. Step differences combine several changes and depend on their order.
+
+\subhead{Parameter choices}
+We count 26 numerical settings by role (Appendix~B). Codex proposed fixed settings for comparison on the same history. Forecast levels and shares update with the data. The early $p=0.75$ came from H02. It was carried into H86 without an H86 probability sweep. The sweep here is retrospective.
+
+Historical sales spikes followed by declines in department 24, format 2, and department 53 motivated H47's 10 May anchor. The three multipliers were heuristic. We have no documented holiday identification or fitted event model. On the replay calendar the affected Mondays were 29 April, 6 May and 13 May. The log has no external timestamp.
+
+\subhead{Changing the start state}
+H86 cost less than H01 in 24 additional comparisons, by at least EUR 18. These include four nearby spring origins at three stock multipliers and 12 shifted origins (Appendix~B). They overlap and compare against the original four-week benchmark.
+
+\clearpage
+\section{What changes the orders?}
+Each variant starts with the same stock and generates its own inventory path. Unless specified, forecasts and the five product-23 decisions follow H86.
+
+\tabtext{3}{Cost of changing the rule in EUR. History is mean development cost. The two difference columns subtract H86 within each sample. Positive values favor H86.}
+\begin{center}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Variant & History & $\Delta$ & Replay & $\Delta$ \\
+\midrule
+H86 & 4,302.03 & 0.00 & 3,669.00 & 0.00\\
+No pre-arrival loss & 4,413.70 & 111.67 & 3,835.80 & 166.80\\
+Pooled loss alone & 4,310.98 & 8.95 & 3,672.80 & 3.80\\
+Exact net quantile & 4,317.93 & 15.90 & 3,622.80 & $-46.20$\\
+\midrule
+No May multipliers & 4,311.72 & 9.68 & 3,673.00 & 4.00\\
+No product-23 level shift & 4,312.57 & 10.53 & 3,644.20 & $-24.80$\\
+No product-23 scenarios & 4,308.93 & 6.90 & 3,575.20 & $-93.80$\\
+All three removed & 4,328.12 & 26.08 & 3,555.80 & $-113.20$\\
+\midrule
+H55, earlier policy & 4,335.68 & 33.65 & 3,599.40 & $-69.60$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+{\small Differences use unrounded episode means. H55 is a separate development stage with different loss and rounding rules.\par}
+
+\subhead{Pooled shortage accounts for most of the loss adjustment}
+For 594 pairs replace $\ell$ in \eqref{eq:order} first by zero, then by $\E(X+Y-s)^+$. The pooled term alone saves EUR 163.00 on the replay and EUR 102.72 in mean development cost relative to zero. Adding the finite timing term saves another 0.10\% and 0.21\%, respectively, relative to pooling. On the replay, that last step cuts holding by EUR 56.80 and loses 53 more units. 
+
+\subhead{Product-specific rules reverse the comparison}
+Removing the scenario branch applies \eqref{eq:order} to product 23 while keeping its level adjustment. Both the assumed distribution and the decision rule change. All EUR 93.80 of replay savings come from five pairs. Removing the level shift alone retains scenarios. Removing May multipliers keeps the ordinary calendar drift adjustment.
+
+Moving from H55 to H86 saved EUR 33.65 on average in development but raised replay cost by EUR 69.60. This reversal is consistent with overfitting to the development episodes, although a single path cannot distinguish it from sampling variation.
+
+\subhead{Separating the forecast from the order rule}
+Keep product 23 on H86. For the other 594 pairs, cross the benchmark and H86 forecasts with two rules. Under three weeks of cover the respective replay totals are EUR 4,103 and EUR 3,752 (history means 4,730.25 and 4,482.77). Under \eqref{eq:order} they are EUR 3,895.60 and EUR 3,669 (history 4,642.82 and 4,302.03). The forecast change saves EUR 351 or EUR 226.60 depending on the order rule.
+
+
+\clearpage
+
+\section{Exact quantiles and forecast calibration}
+\subhead{A feasible alternative to mean substitution}
+For independent Poisson demands the full distribution is inexpensive to evaluate. Let $A=(a-X)^+$, with mass $\pi_0=\Prb(X\ge a)$ and $\pi_i=\Prb(X=a-i)$ for $1\le i\le a$. For $1\le r\le s$, write $p_r=\Prb(R=r)$. Then
+\[
+ p_r=\sum_{i=0}^a \pi_i\Prb(Y=i+c-r),\qquad
+ p_0=1-\sum_{r=1}^s p_r,\qquad
+ \Prb(N\le q)=\sum_{r=0}^s p_r F_w(q+r).
+\]
+Negative counts have zero mass. A finite convolution and binary search give the smallest nonnegative integer $q$ crossing $p_k$. The terminal decision is the classical myopic order~\cite{morton,pil}. In rounds 1--5 we keep the heuristic $0.75$ to isolate the distributional change. This gives the exact-quantile row of Table~3. It does not solve the six-round control problem.
+
+H86 used a mean adjustment because it gave a simple way to retain the existing target and rounding rule. The exact comparator was introduced after the replay. There is no computational necessity for that approximation here. Its relative performance depends on the accuracy of the assumed demand law.
+
+\subhead{Holding terminal states fixed}
+On the 594 ordinary H86 states before round six, the exact rule orders 1,324 units and H86 orders 1,541. Under the assumed model their expected arrival-week costs are EUR 322.10 and EUR 331.77. The EUR 9.68 excess is 3.00\% of the optimum. Summing the upper limits in \eqref{eq:bound} gives EUR 203.55 (63.2\%). That limit addresses a difference between two cost functions. It gives no guarantee for the interpolated order~\eqref{eq:order}. Table~3 instead lets states diverge from round one.
+
+\subhead{How wide are the forecast errors?}
+For each of $12\times6\times594=42{,}768$ historical predictions, let $D$ be the next three recorded sales summed, $\mu$ the forecast sum and $e=D-\mu$. We pool overlapping forecasts. WAPE is $\sum|e|/\sum D$. We report $V=\sum e^2/\sum\mu$ and the pooled correlation $\rho$ of successive one-step errors within each pair and episode.
+\tabtext{4}{Development errors in units. The last two columns measure dispersion and serial dependence. Both forecasts use the same pairs and targets.}
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Forecast & Mean $e$ & MAE & RMSE & WAPE & $V$ & $\rho$\\
+\midrule
+Benchmark & $-0.463$ & 3.764 & 9.018 & 44.50\% & 9.12 & 0.321\\
+H86 & 0.035 & 3.355 & 7.399 & 39.67\% & 6.50 & 0.198\\
+\bottomrule
+\end{tabular*}
+\end{center}
+With correct conditional Poisson means the expected squared error equals $\mu$. For H86 the discrete 0.75 quantile covers 75.36\% of observations, below its mean model CDF of 81.60\% after rounding to counts. Sales censoring and errors in the means also affect $V$. Extra units from the proxy could offset underdispersion, but this comparison cannot identify the cause.
+
+\clearpage
+\section{How service changes with the order target}
+We varied $p$ in both branches for rounds 1--5, keeping $5/6$ in round six. Each point uses its own inventory trajectory. The benchmark varies only coverage. Moving left in Figure~2 means fewer lost units. Moving down means lower total cost.
+
+\begin{center}
+\begin{tikzpicture}[x=.0048cm,y=.00305cm,font=\small\sffamily]
+\foreach \y in {3500,4000,4500,5000}{
+ \draw[grid] (700,\y)--(3250,\y);
+ \node[anchor=east,text=muted] at (689,\y){\y};}
+\foreach \x in {800,1200,1600,2000,2400,2800,3200}{
+ \node[below,text=muted] at (\x,3490){\x};}
+\draw[thick,rust] plot[mark=square*,mark size=1.6pt] coordinates {(3176,4455) (2881,4255) (2608,4091) (2375,3988.2) (2146,3901) (1931,3834) (1750,3811) (1613,3842.6) (1481,3915) (1375,4007.2) (1273,4118.8) (1172,4223.8) (1078,4334) (1007,4471) (953,4632.8) (889,4778.2) (834,4940.8)};
+\draw[thick,teal] plot[mark=*,mark size=1.8pt] coordinates {(1917,3621.8) (1808,3608.2) (1695,3604.2) (1585,3579.2) (1505,3604.6) (1421,3634.2) (1329,3669) (1247,3723.8) (1156,3779) (1079,3880.6) (979,3944) (898,4063.6) (801,4214)};
+\node[anchor=west,text=ink,font=\small\sffamily\bfseries] at (700,5180){Replay cost (EUR)};
+\node[text=muted] at (2000,3240){Lost units in weeks 3--8};
+\node[anchor=west,text=rust] at (2230,4740){Benchmark coverage};
+\node[anchor=west,text=teal] at (2040,3620){H86 target};
+\draw[ink,thin] (1078,4334)--(1285,4590) node[right]{4 weeks};
+\draw[ink,thin] (1931,3834)--(2030,4130) node[right]{3.125 weeks};
+\draw[muted,densely dashed] (1329,3669)--(1329,4041.4);
+\draw[ink,fill=white,thick] (1329,4041.4) circle[radius=2.3pt];
+\draw[ink,thin] (1345,4060)--(1550,4350) node[right]{3.675 weeks};
+\draw[ink,thin] (1329,3669)--(1190,3575) node[left]{$p=.75$};
+\end{tikzpicture}
+\end{center}
+\figtext{2}{All 17 benchmark settings (squares, 2.5 to 4.5 weeks) and 13 H86 settings (circles). The open circle marks the additional service match. Lines are descriptive.}
+
+\tabtext{5}{Probability sensitivity. History is mean development cost. Remaining columns describe the replay. Holding and total costs are in EUR.}
+\begin{center}
+{\small\renewcommand{\arraystretch}{1.05}
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+$p$ & History & Holding & Units lost & Total \\
+\midrule
+0.600 & 4449.47 & 1704.80 & 1917 & 3621.80\\
+0.625 & 4397.77 & 1800.20 & 1808 & 3608.20\\
+0.650 & 4358.18 & 1909.20 & 1695 & 3604.20\\
+0.675 & 4330.70 & 1994.20 & 1585 & 3579.20\\
+0.700 & 4320.05 & 2099.60 & 1505 & 3604.60\\
+0.725 & 4304.52 & 2213.20 & 1421 & 3634.20\\
+0.750 & 4302.03 & 2340.00 & 1329 & 3669.00\\
+0.775 & 4316.93 & 2476.80 & 1247 & 3723.80\\
+0.800 & 4342.10 & 2623.00 & 1156 & 3779.00\\
+0.825 & 4388.85 & 2801.60 & 1079 & 3880.60\\
+0.850 & 4441.92 & 2965.00 & 979 & 3944.00\\
+0.875 & 4529.85 & 3165.60 & 898 & 4063.60\\
+0.900 & 4650.60 & 3413.00 & 801 & 4214.00\\
+\bottomrule
+\end{tabular*}}
+\end{center}
+At $p=0.825$ H86 loses 1,079 units versus 1,078 for H01, with 13.96\% less holding cost. Across the common range of 834 to 1,917 lost units the line segments for H86 lie below those for the benchmark. At 1,329 units, linear interpolation between 3.625 and 3.750 weeks gives EUR 4,057.53. A post hoc replay on that interval in steps of 0.001 weeks matches 1,329 exactly at 3.675 weeks and costs EUR 4,041.40. The EUR 372.40 gap is entirely holding cost on this path. Equal total losses can conceal different shortages by store, product or week.
+
+\clearpage
+\section{Uncertainty and operational interpretation}
+\subhead{Dependence within a store or product}
+For each comparator we sum the six scored weekly cost differences per pair, then group them by store. Each of 10,000 draws samples 67 stores with replacement and sums their paired differences. We repeat separately with 297 products, using NumPy's default generator seeded at 86. We keep forecasts, orders and outcomes fixed. This measures sensitivity to the mix of clusters on the observed path.
+
+\tabtext{6}{Replay cost minus H86 in EUR. Each range spans the 2.5th to 97.5th bootstrap percentiles. SD is the sample standard deviation of resampled totals.}
+\begin{center}
+{\small
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+& &\multicolumn{2}{c}{By store}&\multicolumn{2}{c}{By product}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Comparator & Gap & SD & Range & SD & Range\\
+\midrule
+H01 & 665.0 & 242.1 & $[268.4,1215.7]$ & 183.5 & $[355.2,1073.2]$\\
+3.125 weeks & 165.0 & 127.1 & $[-61.0,442.2]$ & 222.6 & $[-324.4,547.0]$\\
+No loss & 166.8 & 79.1 & $[34.4,341.0]$ & 26.4 & $[119.0,222.4]$\\
+Pooled loss & 3.8 & 10.8 & $[-18.0,24.6]$ & 8.5 & $[-12.6,20.4]$\\
+No scenarios & $-93.8$ & 46.7 & $[-198.2,-17.4]$ & 94.1 & $[-281.4,0.0]$\\
+H55 & $-69.6$ & 33.3 & $[-142.2,-13.2]$ & 116.0 & $[-316.8,64.6]$\\
+Exact quantile & $-46.2$ & 31.6 & $[-116.4,5.4]$ & 18.3 & $[-80.4,-8.6]$\\
+\bottomrule
+\end{tabular*}}
+\end{center}
+The pooled-loss ranges both include zero. H55's range spans zero only under product resampling. A product draw that omits product 23 eliminates the entire scenario difference. Neither scheme jointly captures store and product dependence, common weekly shocks, model selection or unseen demand paths. These ranges cannot be transferred to the winner's aggregate score.
+
+\subhead{Sensitivity to the scenario scramble}
+The seed 20261219 matches the single logged development day and was already used in H04. We found no record of a pre-replay seed search. With 200 replacement seeds (0 through 199), holding all other choices fixed, replay cost ranged from EUR 3,665.20 to EUR 3,687.60. The mean was EUR 3,674.90, median EUR 3,674.60 and sample SD EUR 4.50. Only 24 seeds (12\%) cost EUR 3,669 or less. This is numerical variation conditional on one sequence.
+
+\section{Conclusion}
+Forecast choice and pooled shortages mattered more to replay cost than the timing correction. Shorter coverage cut the benchmark's cost at the expense of service. Comparing at matched losses changes the size of the gap. A buyer evaluating a replenishment rule should specify the service requirement before comparing costs.
+
+The historical data can hide demand during stockouts, and availability flags can contain errors. The experiment reuses a single public sequence after extensive historical selection. A prospective trial would need a new demand period, a fixed service requirement, and a rule for treating unobserved sales. No production benefit was measured.
+
+\clearpage
+\appendix
+\section{Forecast specification}
+Weeks are indexed from 0 (12 April 2021). At a decision with $t$ known weeks, $x_{ij}$ is sales and $b_{ij}\in\{0,1\}$ is the in-stock flag of pair $i$ in week $j<t$. The first forecast is for week $t$. Group $g$ consists of pairs with the same department and \texttt{StoreFormat}, except that product 23 forms its own group. Let $Y_{gj}=\sum_{i\in g}x_{ij}$. Write $\clip_{l,r}$ for truncation to $[l,r]$. Apply the following calculations to each group and to a reference pool of all format-2 pairs excluding product 23.
+\begin{align*}
+ z_{gj}&=\frac{|g|Y_{gj}}{\max(1,\sum_{i\in g}b_{ij})},&
+ B_{gj}&=\med_{\substack{0\le d<t\\|d-j|\le10}}z_{gd},&
+ r_{gj}&=\clip_{0.2,4.5}\frac{z_{gj}+2}{B_{gj}+2}.
+\end{align*}
+The median is centered within the observed prefix. For each desired index $d$, average $r_{gj}$ and $B_{gj}$ over $j<t$ with $j\equiv d\pmod{52}$, weighting by $0.75^{\floor{(t-1-j)/52}}$. Call these averages $\bar r_{gd}$ and $\bar B_{gd}$. Let $D_{gd}$ equal the pool's $\bar r$ except that product 23 and department 24 in format 1 use $D_{gd}=1$. Form
+\[
+ P_{gd}=\clip_{0.4,4}\left[D_{gd}+
+ \frac{\bar B_{gd}}{\bar B_{gd}+22}(\bar r_{gd}-D_{gd})\right],
+ \qquad
+ f_{id}=P_{gd}\frac{\sum_{j=t-13}^{t-1}x_{ij}}{\sum_{j=t-13}^{t-1}P_{gj}}
+\]
+for $d=t,t+1,t+2$. For the annual share, all sums over $j$ below cover the last 52 weeks. Define
+\[
+ r_i^*=\frac{\sum_j x_{ij}}{\max(1,\sum_j b_{ij}Y_{gj})},\qquad
+ \rho_i=\frac{r_i^*}{\max(10^{-8},\sum_{l\in g}r_l^*)}.
+\]
+A share update with weight $\eta_i$ replaces $f_{id}$ by $(1-\eta_i)f_{id}+\eta_i\rho_i\sum_{l\in g}f_{ld}$, simultaneously for all pairs. The weights can change group totals. Apply these steps in order.
+
+\textbf{1. Annual information.} Use $\eta_i=\tfrac12\min(1,1.25\sum_j b_{ij}/52)$.
+
+\textbf{2. Dates.} Multiply by $1+\omega(P_{g,d-1}/P_{gd}-1)$, where $\omega=(\Delta-364+0.5)/7$ and $\Delta$ is days between the first forecast Monday and the same date one year earlier. For department 24 in format 2, and all of department 53, also multiply by $1.08$, $1.24$ or $0.87$ when the forecast Monday's day offset from 10 May falls in $(-14,-7]$, $(-7,0]$ or $(0,7]$, respectively. Else use one. The date is an empirical anchor.
+
+\textbf{3. Volume.} Outside departments 24 and 53 and product 23, apply the share update again with $\eta_i=15/(15+\sum_{j=t-13}^{t-1}x_{ij})$.
+
+\textbf{4. Product 23.} Multiply its forecasts by $0.75+0.25(1+M)/(1+A)$, where $M$ is the median of its weekly group totals over 26 weeks and $A$ their 13-week mean. Round scenario demands to nearest integer, breaking ties to even.
+
+\subhead{Implementation conventions}
+All sums for historical weeks use only $0\le j<t$. The organizer's week 0 is index 156 in the sales matrix, so $t=157$ at the first decision. A false in-stock flag can affect the group denominator and the annual share. We retain the recorded sales in the numerators. The reference pool has at least one available pair in every observed week.
+
+
+\clearpage
+
+\linespread{1.0}\selectfont
+\section{Replay protocol and research record}
+\subhead{Data and code availability}
+The input was the SupChains download \href{https://supchains.com/downloads/vn2-inventory-competition.zip}{\texttt{vn2-inventory-competition.zip}}~\cite{vn2}. Its SHA-256 is
+\begin{center}
+\ttfamily\small
+582fb9a3849ae3a9250c2108a65562ef\\
+9d45abd653cc3e79d28f8b8f9cfdba81
+\end{center}
+All 13 CSV files and three Python scripts match the file bytes in SupChains/VN2 v1.0.1~\cite{archive}, commit \texttt{41058c56e6e981f97f2a584a563f51ae8434d6a3}. The digest above identifies the direct download. The upstream data and documentation use CC BY 4.0 and the upstream code uses MIT.
+
+The \href{https://doi.org/10.5281/zenodo.25429311}{FR-0001 archive (doi:10.5281/zenodo.25429311)} includes the paper, MIT-licensed code and results. GitHub hosts the \href{https://github.com/Futuriti/research/tree/FR-0001-v1.0.0/studies/FR-0001-vn2-inventory/code}{code}, \href{https://github.com/Futuriti/research/tree/FR-0001-v1.0.0/studies/FR-0001-vn2-inventory/results}{results} and reference hashes. Save the VN2 download as \texttt{vn2.zip} in the code directory. Install the pinned packages and run
+\begin{verbatim}
+python -m pip install -r requirements.txt
+python run.py --archive vn2.zip --history
+python revision.py --archive vn2.zip --out results
+python check_math.py
+\end{verbatim}
+
+\subhead{Information boundary and independent calculations}
+After checking the archive, the controller supplied sales through week $k-1$, the matching availability columns, the hierarchy and the policy's own state. The full availability file includes future weeks.
+
+Our sequential run and \texttt{vn2\_play.py} agreed on all 3,594 decisions. We checked costs with \texttt{vn2\_simulate.py} and an integer ledger in EUR 0.20 units. A Python audit hook detected no file opens or network connections during policy calls. It monitors Python events only.
+
+The verification run took 2.51 seconds with a peak working set of 156 MiB on an Intel Core i7-13700H. This timing excludes development and revision controls. We used Python 3.14.3, NumPy 2.5.3, SciPy 1.18.1 and pandas 3.1.2 with single-thread numerical libraries. The sensitivity origins were $52,54,104,106$ at 0.7, 1.1 and 1.5 and $57,65,73,81,89,97,109,117,125,133,141,149$ at 1.1.
+
+Each episode has 42 comparison rows. These cover nine policies in Table~3, three forecast and rule combinations, 17 coverage values and 13 probability settings including a duplicate H86 check. Only the public path enters the 200 seed runs and the separate 126-point service grid. The latter minimizes absolute distance to H86 lost units, breaking ties by shorter coverage.
+
+The code checks all six H86 order digests and every four-week order against the organizer's player. It compares terminal quantiles and costs with direct enumeration on 80 small Poisson states. Numerical checks cover 6,561 integer paths, 2,025 Poisson mean-loss cases and 12,050 fixed-order inequalities on finite distributions.
+
+\subhead{Counting numerical settings}
+The ten profile settings are period 52, level window 13, median half-width 10, offset 2, four clipping limits, decay 0.75 and shrinkage 22. Three share settings are window 52, weight 0.5 and availability scale 1.25. Five calendar settings are the half-day offset, 10 May and three multipliers. Add volume scale 15, four product-23 choices (26, 0.25, 1 and 0.45), Sobol size and seed, and early probability 0.75. This counts reused numbers in distinct roles. It excludes numerical guards, group definitions, weekly bin boundaries and the cost-derived $5/6$. The count describes settings, not statistical degrees of freedom.
+
+\clearpage
+\section{Evaluating the terminal bound}
+For integer $j\ge0$, the maximum representation gives
+\[
+ \Prb(L\le j)=\sum_{x=0}^{a+j}\Prb(X=x)F_v(s+j-x).
+\]
+Here $X,Y$ are independent Poisson variables. Write $m=\E L$ and $n=\floor m$. Integrating the CDF on $[0,m]$ gives
+\[
+ \tfrac12\E|L-m|=\E(m-L)^+
+ =\sum_{j=0}^{n-1}\Prb(L\le j)+(m-n)\Prb(L\le n).
+\]
+For each possible arrival stock $r$ the conditional shortage at order $q$ is the Poisson loss at $r+q$ with mean $w$. The corresponding expected end stock is $r+q-w$ plus this loss. Weighting by $p_r$ gives the terminal expected cost in Section~9. The implementation uses survival probabilities for the mass at zero to avoid cancellation.
+
+\par\bigskip\noindent{\large\sffamily\bfseries\color{ink}References}\par\smallskip
+\begingroup\small
+\renewcommand{\section}[2]{}%
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{vn2} N. Vandeput. \href{https://supchains.com/vn2-inventory-competition/}{VN2 Inventory Planning Challenge}, 2025. SupChains, Flieber and Daybreak. Hosted by \href{https://www.datasource.ai/en/home/data-science-competitions-for-startups/vn2-inventory-planning-challenge/description}{DataSource.ai}. \href{https://supchains.com/downloads/vn2-inventory-competition.zip}{Data, simulator and final scores}, accessed 19 December 2026.
+\bibitem{review} M. Bijvank and I. F. A. Vis. \href{https://doi.org/10.1016/j.ejor.2011.02.004}{Lost-sales inventory theory: A review}. \emph{European Journal of Operational Research} 215(1), 1--13, 2011.
+\bibitem{zipkin} P. Zipkin. \href{https://doi.org/10.1287/opre.1070.0471}{Old and new methods for lost-sales inventory systems}. \emph{Operations Research} 56(5), 1256--1263, 2008.
+\bibitem{pil} W. van Jaarsveld and J. Arts. \href{https://doi.org/10.1287/opre.2021.0032}{Projected Inventory-Level Policies for Lost Sales Inventory Systems: Asymptotic Optimality in Two Regimes}. \emph{Operations Research} 72(5), 1790--1805, 2024.
+\bibitem{lindley} D. V. Lindley. \href{https://doi.org/10.1017/S0305004100027638}{The theory of queues with a single server}. \emph{Proceedings of the Cambridge Philosophical Society} 48(2), 277--289, 1952.
+\bibitem{structure} P. Zipkin. \href{https://doi.org/10.1287/opre.1070.0482}{On the structure of lost-sales inventory models}. \emph{Operations Research} 56(4), 937--944, 2008.
+\bibitem{association} J. D. Esary, F. Proschan and D. W. Walkup. \href{https://doi.org/10.1214/aoms/1177698701}{Association of random variables, with applications}. \emph{Annals of Mathematical Statistics} 38(5), 1466--1474, 1967.
+\bibitem{scipy} SciPy developers. \href{https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.pdtrik.html}{\texttt{scipy.special.pdtrik}}, SciPy reference manual.
+\bibitem{sobol} SciPy developers. \href{https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.qmc.Sobol.html}{\texttt{scipy.stats.qmc.Sobol}}, SciPy reference manual.
+\bibitem{winner} B. Szab\l owski. One Global Model, Many Behaviors: Stockout-Aware Feature Engineering and Dynamic Scaling for Multi-Horizon Retail Demand Forecasting with a Cost-Aware Ordering Policy (VN2 Winner Report). \href{https://arxiv.org/abs/2601.18919}{arXiv:2601.18919}, 2026.
+\bibitem{archive} N. Vandeput. \href{https://github.com/SupChains/VN2/tree/41058c56e6e981f97f2a584a563f51ae8434d6a3}{SupChains/VN2, v1.0.1}. Zenodo. Concept DOI \href{https://doi.org/10.5281/zenodo.23265105}{10.5281/zenodo.23265105}. Version DOI \href{https://doi.org/10.5281/zenodo.23265416}{10.5281/zenodo.23265416}.
+\bibitem{morton} T. E. Morton. \href{https://doi.org/10.1287/opre.19.7.1708}{The near-myopic nature of the lagged-proportional-cost inventory problem with lost sales}. \emph{Operations Research} 19(7), 1708--1716, 1971.
+\end{thebibliography}
+\endgroup
+\end{document}
+

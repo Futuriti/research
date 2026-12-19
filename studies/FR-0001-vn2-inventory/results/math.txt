@@ -1,0 +1,6 @@
+Integer path checks: 6561
+Poisson states: 2025 maximum absolute difference: 6.217248937900877e-14
+Figure 1: [0.01936996 0.10512268 0.29736025 0.5827153  0.86150018]
+Independent cost checks: 8000
+Associated cost checks: 4050
+Exact net-demand states: 80 with two quantiles each

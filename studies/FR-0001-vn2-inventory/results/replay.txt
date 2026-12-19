@@ -1,0 +1,21 @@
+Organizer ZIP and H86 source SHA-256 checks passed.
+Round 1: 599 orders, LF SHA-256 465d1fc87dc0750f09e82fddbff5f086c1d8f5631bf8d76fda9a683aca2e8364
+Round 2: 599 orders, LF SHA-256 484d0f7bbc23cfd1c0e311146ebbd0b00e71a82d5282081fc55a8202b99bd9d2
+Round 3: 599 orders, LF SHA-256 eda1a34ef1bca6c2965ccfa100f7400382791e831516ed912087a2d42c465dfb
+Round 4: 599 orders, LF SHA-256 aca0c1ac8a9db5acb0ec53fb23ba844c049d6337da7ee2f0319ea984e3a81db8
+Round 5: 599 orders, LF SHA-256 7414842744b17900b9e1a47bb4e51a7f993dba5a5b4542ae8d71668905a83892
+Round 6: 599 orders, LF SHA-256 86e3f26f1b5147ce86b2599abd090a7720c6672a00031322b5a4804f3aec4a44
+H86: 3,669.00 EUR scored, 913.80 EUR setup
+Organizer benchmark: 4,334.00 EUR scored, 913.80 EUR setup
+End stock, lost sales: (11700, 1329)
+End stock, lost sales: (16280, 1078)
+Weekly savings in EUR: [209.6 197.4  97.4 -71.   84.6 147. ]
+12 historical windows: H86 mean 4,302.03 EUR, sample SD 863.70 EUR, historical benchmark mean 5,372.53 EUR
+H01 mean / SD / spring: [5372.53 1650.16 4229.5 ]
+H55 mean / SD / spring: [4335.68  848.71 3921.  ]
+H74 mean / SD / spring: [4330.78  847.12 3909.4 ]
+H77 mean / SD / spring: [4327.23  850.6  3910.4 ]
+H78 mean / SD / spring: [4312.57  852.74 3905.7 ]
+H86 mean / SD / spring: [4302.03  863.7  3886.6 ]
+Paired mean and median saving: 1070.5 602.9
+Sensitivity savings: [654.8, 400.2, 737.8, 602.0, 541.2, 156.6, 497.4, 362.8, 515.6, 79.6, 437.2, 397.4, 18.0, 356.2, 1078.6, 2113.6, 1050.8, 171.6, 567.6, 515.0, 1081.0, 1506.2, 475.2, 293.2]

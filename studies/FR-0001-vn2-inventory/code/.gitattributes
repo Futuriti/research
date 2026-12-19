@@ -1,0 +1,2 @@
+# The source manifest hashes the original bytes, including line endings.
+h86/*.py -text
