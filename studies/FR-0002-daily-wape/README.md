@@ -1,6 +1,23 @@
 # Daily WAPE with unpaired sales and totals
 *Regret for one series and evidence from a retail panel*
 
+## Can we forecast fresh-food sales after a shelf sells out?
+
+Our forecast had **6.76% less error** than the best Overall result in the original FreshRetailNet-50K paper. Even when we removed future discounts and refitted the model, the error stayed below that reference.
+
+| Seven-day sales forecast | Mean daily forecast error (WAPE) |
+|---|---:|
+| [Best Overall result in Table 3](https://arxiv.org/html/2505.16319v6#S5.T3), TFT + TimesNet | 29.02% |
+| Futuriti Research, forecast fixed before scoring | **27.06%** |
+| Difference | **1.96 percentage points lower (6.76% relative)** |
+| Follow-up test without future discounts | **27.74%** |
+
+Weighted absolute percentage error (WAPE) adds up the size of the forecast misses and divides by total sales. We calculated it each day and averaged the seven percentages. Lower is better. The relative improvement uses the unrounded score.
+
+The test covers one week and only store–product days without recorded stockouts. We used the authors’ public scoring code to interpret their published result. We did not rerun their model. The organizers have not confirmed a record.
+
+**Why discounts matter.** A buyer may need to place an order before promotions are final. The follow-up test removes future discount values but still uses the supplied activity flag and weather. It leaves open how well the method works with only information available at order time.
+
 **FR-0002 · Version 1.0.0 · 2026-12-19**
 
 [Przemysław Lepiarz](https://orcid.org/0009-0005-2458-2994) · Futuriti Research · [research@futuriti.pl](mailto:research@futuriti.pl)
@@ -8,12 +25,6 @@
 [Paper](paper/F3-daily-WAPE.pdf) · [LaTeX](paper/main.tex) · [DOI 10.5281/zenodo.25429509](https://doi.org/10.5281/zenodo.25429509) · [Results](results/) · [Code](code/) · Hexagon 2612.04471 (in moderation)
 
 [Browse the published version](https://github.com/Futuriti/research/tree/FR-0002-v1.0.0/studies/FR-0002-daily-wape) · [File checksums](SHA256SUMS)
-
-## How much fresh food should a store order when yesterday’s shelf was empty?
-
-A low sales count can mean that the product sold out early. Keep the hours of availability alongside sales, and test the forecast against days when shoppers could buy the item throughout the day.
-
-On FreshRetailNet-50K our seven-day forecast reduced mean daily weighted absolute percentage error (WAPE) from the [published reference of 29.02%](https://arxiv.org/html/2505.16319v6#S5.T3) to **27.06% with the supplied discounts** and **27.74% without future discounts**. Lower is better. The test measures sales on available days. It cannot tell us how many customers left empty-handed or how much a retailer would save.
 
 ## An illustrative order and a check on the score
 

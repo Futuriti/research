@@ -1,5 +1,19 @@
 # Forecasting and lost-sales projection in the VN2 inventory challenge
 
+## Can a store spend less on inventory and missed sales?
+
+In a replay of the VN2 Inventory Planning Challenge, our ordering policy cost **2.50% less than the competition winner’s published total**. We ran the simulation after the contest closed, when the winning score was already public. The organizer did not rank this replay.
+
+| Six weekly ordering decisions across 599 store–product pairs | Total cost |
+|---|---:|
+| [VN2 winner](https://github.com/SupChains/VN2/blob/41058c56e6e981f97f2a584a563f51ae8434d6a3/README.md), Bartosz Szabłowski | EUR 3,763.20 |
+| Futuriti Research, H86 | **EUR 3,669.00** |
+| Difference | **EUR 94.20 lower (2.50%)** |
+
+The simulator charges for stock left on the shelf and sales missed when an item runs out. We have only the winner’s total, so we cannot tell which stores accounted for the gap or whether it would persist in another season.
+
+**What we proved.** A planner can simplify the calculation by replacing uncertain lost sales before delivery with their average. For a fixed order quantity, we proved a sharp upper bound on the resulting cost overestimate. “Sharp” means that some demand patterns reach the bound. It does not tell us how much a store might lose by choosing a different order quantity.
+
 **FR-0001 · Version 1.0.0 · 2026-12-19**
 
 [Przemysław Lepiarz](https://orcid.org/0009-0005-2458-2994) · Futuriti Research · [research@futuriti.pl](mailto:research@futuriti.pl)
@@ -9,12 +23,6 @@
 For the exact files used in the paper, [download the version 1.0.0 ZIP](https://zenodo.org/records/25429311/files/FR-0001-v1.0.0.zip?download=1) or [browse the tagged study](https://github.com/Futuriti/research/tree/FR-0001-v1.0.0/studies/FR-0001-vn2-inventory). The ZIP includes the paper, source code, aggregate results and checksums.
 
 Hexagon submission **2612.04469** is awaiting moderation.
-
-## How much should you order today if the delivery takes two weeks?
-
-Start by estimating what will still be on the shelf when the truck arrives. A sale missed today may be gone for good. If you count it as demand that tomorrow’s delivery must cover, you can order too much.
-
-In one simulation using public VN2 data, our ordering policy, H86, cut the combined cost of holding stock and missing sales by **EUR 165 (4.30%)**, from EUR 3,834 to EUR 3,669. Most of the evidence for improvement points to the forecast. Accounting more precisely for delivery timing alone saved just EUR 3.80 in a separate comparison. We have yet to measure savings in a live store.
 
 ## How a store can lose sales and still have stock left
 
