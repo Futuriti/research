@@ -40,7 +40,7 @@ Błąd naszej prognozy na siedem dni wyniósł **27,06%**. [Najlepszy wynik ogó
 - [Kod i instrukcja odtworzenia wyników](studies/FR-0002-daily-wape/code/README.pl.md)
 - [Wyniki i porównania](studies/FR-0002-daily-wape/results/README.pl.md)
 - [Zenodo · DOI 10.5281/zenodo.25429509](https://doi.org/10.5281/zenodo.25429509)
-- [Hexagon 2612.04471v1](https://hexagonmath.org/2612.04471v1)
+- [Hexagon 2612.04471v1](https://hexagonmath.org/2612.04471v1) · Opublikowano
 
 ---
 

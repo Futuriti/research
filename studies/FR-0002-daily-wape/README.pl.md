@@ -24,7 +24,7 @@ Test obejmuje jeden tydzień i uwzględnia wyłącznie dni, w których dla danej
 
 [Przemysław Lepiarz](https://orcid.org/0009-0005-2458-2994) · Futuriti Research · [research@futuriti.pl](mailto:research@futuriti.pl)
 
-[Artykuł](paper/F3-daily-WAPE.pdf) · [LaTeX](paper/main.tex) · [DOI 10.5281/zenodo.25429509](https://doi.org/10.5281/zenodo.25429509) · [Wyniki](results/README.pl.md) · [Kod](code/README.pl.md) · Hexagon 2612.04471 (w moderacji)
+[Artykuł](paper/F3-daily-WAPE.pdf) · [LaTeX](paper/main.tex) · [DOI 10.5281/zenodo.25429509](https://doi.org/10.5281/zenodo.25429509) · [Wyniki](results/README.pl.md) · [Kod](code/README.pl.md) · [Hexagon 2612.04471v1](https://hexagonmath.org/2612.04471v1) · Opublikowano
 
 [Opublikowana wersja](https://github.com/Futuriti/research/tree/FR-0002-v1.0.0/studies/FR-0002-daily-wape) · [Sumy kontrolne plików](SHA256SUMS)
 
