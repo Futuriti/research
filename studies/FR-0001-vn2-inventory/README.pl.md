@@ -24,7 +24,7 @@ Symulator nalicza koszty za towar pozostały na półce i sprzedaż utraconą z 
 
 Aby uzyskać pliki użyte w pracy, [pobierz archiwum ZIP wersji 1.0.0](https://zenodo.org/records/25429311/files/FR-0001-v1.0.0.zip?download=1) lub [przejrzyj pliki pracy pod tagiem tej wersji](https://github.com/Futuriti/research/tree/FR-0001-v1.0.0/studies/FR-0001-vn2-inventory). Archiwum zawiera artykuł, kod źródłowy, wyniki zbiorcze i sumy kontrolne.
 
-Zgłoszenie **2612.04469** w serwisie Hexagon oczekuje na moderację.
+[Hexagon 2612.04469v1](https://hexagonmath.org/2612.04469v1) · Opublikowano
 
 ## Jak sklep może stracić sprzedaż mimo zapasu na koniec okresu?
 

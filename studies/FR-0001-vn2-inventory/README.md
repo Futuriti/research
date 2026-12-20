@@ -24,7 +24,7 @@ The simulator charges for stock left on the shelf and sales missed when an item 
 
 For the exact files used in the paper, [download the version 1.0.0 ZIP](https://zenodo.org/records/25429311/files/FR-0001-v1.0.0.zip?download=1) or [browse the tagged study](https://github.com/Futuriti/research/tree/FR-0001-v1.0.0/studies/FR-0001-vn2-inventory). The ZIP includes the paper, source code, aggregate results and checksums.
 
-Hexagon submission **2612.04469** is awaiting moderation.
+[Hexagon 2612.04469v1](https://hexagonmath.org/2612.04469v1) · Published
 
 ## How a store can lose sales and still have stock left
 

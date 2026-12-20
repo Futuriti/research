@@ -21,7 +21,7 @@ In a replay of the VN2 Inventory Planning Challenge, our ordering policy achieve
 - [Code and reproduction instructions](studies/FR-0001-vn2-inventory/code/)
 - [Results and cost breakdown](studies/FR-0001-vn2-inventory/results/summary.csv)
 - [Zenodo · DOI 10.5281/zenodo.25429311](https://doi.org/10.5281/zenodo.25429311)
-- Hexagon 2612.04469 · In moderation
+- [Hexagon 2612.04469v1](https://hexagonmath.org/2612.04469v1) · Published
 
 ---
 
@@ -40,7 +40,7 @@ Our seven-day forecast scored **27.06%** against **29.02%** for the [best Overal
 - [Code and reproduction instructions](studies/FR-0002-daily-wape/code/)
 - [Results and comparisons](studies/FR-0002-daily-wape/results/)
 - [Zenodo · DOI 10.5281/zenodo.25429509](https://doi.org/10.5281/zenodo.25429509)
-- Hexagon 2612.04471 · In moderation
+- [Hexagon 2612.04471v1](https://hexagonmath.org/2612.04471v1)
 
 ---
 

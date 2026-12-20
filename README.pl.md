@@ -21,7 +21,7 @@ Gdy odtworzyliśmy sześć rund konkursu VN2 Inventory Planning Challenge, nasza
 - [Kod i instrukcja odtworzenia wyników](studies/FR-0001-vn2-inventory/code/README.pl.md)
 - [Wyniki i zestawienie kosztów](studies/FR-0001-vn2-inventory/results/summary.csv)
 - [Zenodo · DOI 10.5281/zenodo.25429311](https://doi.org/10.5281/zenodo.25429311)
-- Hexagon 2612.04469 · W moderacji
+- [Hexagon 2612.04469v1](https://hexagonmath.org/2612.04469v1) · Opublikowano
 
 ---
 
@@ -40,7 +40,7 @@ Błąd naszej prognozy na siedem dni wyniósł **27,06%**. [Najlepszy wynik ogó
 - [Kod i instrukcja odtworzenia wyników](studies/FR-0002-daily-wape/code/README.pl.md)
 - [Wyniki i porównania](studies/FR-0002-daily-wape/results/README.pl.md)
 - [Zenodo · DOI 10.5281/zenodo.25429509](https://doi.org/10.5281/zenodo.25429509)
-- Hexagon 2612.04471 · W moderacji
+- [Hexagon 2612.04471v1](https://hexagonmath.org/2612.04471v1)
 
 ---
 
