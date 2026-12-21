@@ -1,0 +1,15 @@
+scenario,class,paper_cost,paper_table,paper_method,paper_cost_per_item,limit_seconds
+single,medium,61215.6,7,FDGA-Skip+CVRP,,8.9
+single,medium-longbatch,53597.6,13,FDGA-Skip+CVRP,,8.8
+single,medium-fewzones,38881.2,9,FDGA-Skip+CVRP,,29.8
+single,medium-fewerzones,25474.0,10,FDGA-Skip+CVRP,,72.9
+single,large,515961.6,14,FDGA+CVRP,,603.6
+single,large-longbatch,425062.8,23,FDGA+CVRP,,418.5
+single,large-fewzones,273636.0,17,DGA+CVRP,,3136.7
+single,large-fewerzones,175394.4,20,FDGA+CVRP,,7408.7
+multi,medium,8697709,24,FDGA-Soft(0.95),33.55,898.9
+multi,medium-longbatch,6397924,30,FDGA-Soft(0.95),23.95,888.8
+multi,medium-fewzones,5299643,26,FDGA-Soft(0.95),20.43,3009.8
+multi,medium-fewerzones,3476141,28,FDGA-Soft(0.90),13.45,7362.9
+multi,large,82055044,32,FDGA-Soft(0.95),32.41,60963.6
+multi,large-fewzones,40298227,34,FDGA-Soft(0.90),15.92,316806.7

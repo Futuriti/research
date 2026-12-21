@@ -6,6 +6,25 @@ Futuriti Research is the applied research team within Futuriti, the company behi
 
 ## Research highlights
 
+### Warehouse picking · 10.16% less travel than FDGA-Skip with CVRP
+
+In the medium single-phase benchmark based on the Zalando warehouse model, Futuriti Research averaged **54,998.8 distance units** versus [61,215.6 for Grosz and Schnaars’ best method in Table 7](https://arxiv.org/pdf/2611.24529v1#page=27). The mean saving was **6,216.8 units (10.16%)** over five synthetic inputs from their generator. We reproduced the published baseline mean. Distance per picked item fell by **8.49%** against the local baseline.
+
+**Can a shorter route leave more orders waiting?** Yes. In a separate simulation with 2,500 incoming items per phase, our policy travelled 14.19% less per completed order than a policy that filled each batch. It also finished 1,975.4 fewer orders on average over 101 phases. Compared with a policy that also stopped at the quota, exchanged orders and reassigned stock, our method saved 4.48% per item at a batch limit of 50 orders and lost 0.95% at 250.
+
+**What changes for a warehouse planner?** Using stock locations and shipping deadlines, a planner could swap an order that requires a detour for one of the same size along the route. A pilot should protect urgent orders and measure walking distance per shipped item alongside late dispatches.
+
+**FR-0003** · Published 2026-12-21
+
+- [Read the study — Fewer picks or less travel per item? Evidence from zone picking](studies/FR-0003-zone-picking/)
+- [Paper (PDF)](studies/FR-0003-zone-picking/paper/paper.pdf)
+- [Code and reproduction instructions](studies/FR-0003-zone-picking/code/)
+- [Results and verification](studies/FR-0003-zone-picking/results/)
+- [Zenodo · DOI 10.5281/zenodo.25506010](https://doi.org/10.5281/zenodo.25506010)
+- Hexagon · Not submitted
+
+---
+
 ### Inventory optimization · 2.50% lower cost than the VN2 winner
 
 In a replay of the VN2 Inventory Planning Challenge, our ordering policy achieved a total cost of **€3,669**, compared with the [winning entry’s €3,763.20](https://github.com/SupChains/VN2/blob/41058c56e6e981f97f2a584a563f51ae8434d6a3/README.md). That’s **€94.20 less** over six rounds. We ran the simulation after the competition closed, outside the official ranking.

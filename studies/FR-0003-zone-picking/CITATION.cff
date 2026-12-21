@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying study and specify the version used."
+type: software
+license: MIT
+title: "Fewer picks or less travel per item? Evidence from zone picking"
+authors:
+  - family-names: "Lepiarz"
+    given-names: "Przemysław"
+    affiliation: "Futuriti Research"
+    email: "research@futuriti.pl"
+    orcid: "https://orcid.org/0009-0005-2458-2994"
+version: "1.0.0"
+date-released: "2026-12-21"
+doi: "10.5281/zenodo.25506010"
+url: "https://github.com/Futuriti/research/tree/FR-0003-v1.0.0/studies/FR-0003-zone-picking"
+preferred-citation:
+  type: generic
+  license: CC-BY-4.0
+  title: "Fewer picks or less travel per item? Evidence from zone picking"
+  authors:
+    - family-names: "Lepiarz"
+      given-names: "Przemysław"
+      affiliation: "Futuriti Research"
+      orcid: "https://orcid.org/0009-0005-2458-2994"
+  year: 2026
+  doi: "10.5281/zenodo.25506010"
+  notes: "FR-0003, version 1.0.0, 2026-12-21."

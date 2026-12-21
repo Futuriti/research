@@ -1,0 +1,307 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=23mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\definecolor{navy}{HTML}{152F41}
+\definecolor{pine}{HTML}{006860}
+\definecolor{slate}{HTML}{405969}
+\hypersetup{colorlinks=true,urlcolor=pine,linkcolor=pine,citecolor=pine,
+pdfauthor={Przemysław Lepiarz},pdftitle={Fewer picks or less travel per item? Evidence from zone picking}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{navy}FUTURITI RESEARCH}
+\fancyhead[R]{\sffamily\small\color{slate}Operations research \quad / \quad Warehouse picking}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}FR-0003 \quad / \quad Version 1.0.0 \quad / \quad 21 December 2026}
+\fancyfoot[R]{\sffamily\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.15}
+\setlength{\emergencystretch}{1.8em}\raggedbottom
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\fontsize{17}{20}\selectfont\color{navy}#1\quad #2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{pine}#1\par}\nopagebreak}
+\newcommand{\capline}[2]{\par{\small\color{slate}\textsf{\textbf{#1}}\enspace #2\par}}
+\newcommand{\lab}[1]{\textsf{\bfseries\color{navy}#1}}
+\newcommand{\gs}{Grosz and Schnaars}
+\newcommand{\pct}{\%}
+\linespread{1.105}
+\begin{document}
+{\sffamily\bfseries\fontsize{24}{27}\selectfont\color{navy}
+Fewer picks or less travel per item?\\Evidence from zone picking\par}
+\vspace{4pt}
+{\large Przemys{\l}aw Lepiarz}\quad
+\href{https://orcid.org/0009-0005-2458-2994}{\small ORCID 0009-0005-2458-2994}\\
+Futuriti Research \quad \href{mailto:research@futuriti.pl}{research@futuriti.pl}\\
+{\small\href{https://doi.org/10.5281/zenodo.25506010}{DOI 10.5281/zenodo.25506010} \quad / \quad \href{https://github.com/Futuriti/research/tree/FR-0003-v1.0.0/studies/FR-0003-zone-picking}{Code and results on GitHub}}
+\sub{Abstract}
+Across 14 synthetic warehouse settings, our policy (F1) reduced distance per unit by 3.22--10.93\% and per completed order by 3.36--10.93\% against local benchmark controls, with five pairs per setting. This range includes large instances where we did not test a stopped control with exchange. In the medium long-batch setting, fewer picks accounted for 61\% of the single-phase and 58\% of the stream distance reduction. F1 completed fewer orders than the batch-filling control in all six stream settings. In two medium settings, controls stopping at the quota $Q$ showed similar shortfalls. In four medium single-phase settings, adding exchange to repacked stopped plans saved 6.14--7.54\% per unit. Against these plans, only the 12-draw base medium sample showed an adjusted F1 advantage (1.45\%). In both medium three-zone samples the stopped plans had a lower mean cost per unit. In streams with arrivals fixed at $Q$, F1 travelled 4.48\% less per unit than a stopped control with exchange and reallocation at 50 orders per batch and 0.95\% more at 250.
+
+\sub{1\quad Which decisions shorten a picking trip?}
+An online retailer may store identical units at several locations. A planner chooses orders, physical copies and cart trips. Once the items in a batch are fixed, even an optimal router cannot exchange an isolated order for one near a planned trip.
+
+\lab{Illustrative decision.} A cart travels from the conveyor at $(0,0)$ to aisle 8, row 20 and back, a distance of 56. Its load is 880. One remaining item of volume 60 fits under the limit of 1,000. The copy at $(1,4)$ lies only five units from the conveyor. Reaching it and then the original stop via the central cross-aisle gives $5+31+28=64$. The copy at $(8,18)$ lies on the current path. Picking it keeps the trip at 56 and brings the load to 940. The farther copy saves eight distance units on this trip.
+
+\noindent\includegraphics[width=\linewidth]{example.pdf}
+\capline{Figure 1.}{Illustration of one stock choice. The orange detour in A adds four units each way. Only the outward path is shown. The example gives no estimate of the average benefit of reallocating stock.}
+
+\lab{Study design.} We fixed the total-distance criterion and time limits before evaluation (Section 5.2). The rate decomposition, component tests and arrival comparisons are exploratory.
+
+\newpage
+\sect{2}{Picking quotas and order exchange}
+We use the joint selection, allocation, batching and picking model of Abelli et al. [1] and the replenishment extension of \gs{} [2]. A phase starts with a set of open orders and a stock of individually located units. An order is a multiset of stock keeping units (SKUs). Each selected order must be filled in full within one batch. Each physical unit can be used once. At most $B$ orders share a batch. A cart trip stays in one zone, starts and ends at its conveyor and carries volume at most 1,000. Multiple trips per zone are allowed.
+
+Let $q_o$ count the items of order $o$ and $U_t$ be the selected orders at phase $t$. For required quantity $Q$, trips $\mathcal R_t$ and benchmark arc lengths $d$, the objective is
+\[
+  \min C=\sum_t\sum_{r\in\mathcal R_t}\sum_{(i,j)\in r} d(i,j),
+  \qquad \sum_{o\in U_t} q_o \ge Q \quad\text{for each } t .
+\]
+There is no reward for exceeding $Q$. In the stream model, the number picked determines the next replenishment quantity. An order is released only when its last item arrives. A decision can therefore change which prefix of the common stream has been consumed by the next phase.
+
+\sub{2.1\quad Stop at the quota or finish the batch?}
+We start from the fast distance greedy algorithm (FDGA) of [2]. Its Skip variant ranks an order by approximate distance per item to the conveyor or the nearest selected unit in the same zone. It ignores interactions within the prospective order. In streams, Soft discounts scores by $\gamma^{a_o}$ for age $a_o$ in phases. We use $\gamma=0.90$ in M3 and L10 and 0.95 elsewhere. For single phases the weight is one.
+
+\emph{Fill} completes the last batch. \emph{Stop} ends it at the first whole order that brings the phase to $Q$ or above. Orders contain at most six units, so Stop exceeds $Q$ by at most five. An alternative, \emph{trim}, first fills the batch and then removes whole orders while respecting $Q$, prioritizing estimated incident-edge savings per item with an age discount. Removed orders remain open and their units return to stock.
+
+\sub{2.2\quad Exchange orders without changing the amount picked}
+An isolated stop may cost more than an order of the same size near existing trips. For each batch we group eligible open orders by item count and rank each group by age-weighted insertion cost. We then visit selected orders in sequence.
+
+For a selected order $o$, free its units and measure the distance $D_o$ saved. If $D_o>0$, try reinserting $o$ and up to 12 available alternatives $j$ of equal size. Let $\Delta_j$ be the cost of inserting their units into the remaining trips (Section 3). Choose the least expensive trial only if
+\[
+           \gamma^{a_j}\Delta_j < \gamma^{a_o}D_o .
+\]
+Otherwise restore the original plan. Reinsertion can change the physical copies even when the order stays. An exchange keeps both the number of orders and the quantity fixed within the phase. It can change the order mix and the stock left for later phases. Age weighting can even increase distance.
+\newpage
+\sect{3}{Building and evaluating the policy}
+\sub{3.1\quad Construct and improve the initial plan}
+Our policy (F1) starts with Skip or insertion. A histogram of base scores sets a cutoff targeting $3B+w+50$ queue entries, with $w=24$ for insertion and zero for Skip. Updated scores can bring other orders below this cutoff.
+
+Insertion tests up to 24 queued orders. For each item in input order, try every available copy $u$ on every feasible edge $(i,j)$ in its zone. Compare the increase $\tilde d(i,u)+\tilde d(u,j)-\tilde d(i,j)$ with opening a trip of length $2\tilde d(0,u)$ under the symmetric metric of Section 4. Temporarily reserve the cheapest placement and its copy. Record the combined increase $\Delta_o$ and undo the trial. Take the order minimizing $\gamma^{a_o}(\Delta_o+\lambda v_o)/q_o$, where $v_o$ is volume. The penalty discourages early cart saturation. Stop once the phase reaches $Q$.
+
+Within each batch and zone we build routes by inserting units in descending distance from the conveyor. For insertion starts we keep the cheaper of these and the provisional trips. Repacking reverses segments, relocates blocks of up to four items and exchanges trip tails within capacity. It runs before and after order exchange. In streams, up to two final passes try relocating a unit or substituting another copy of its SKU, repacking after changes.
+
+\capline{Table 1.}{Frozen policy by configuration. M and L denote medium and large. Suffix 250 changes the batch limit. Suffix 10 or 3 changes the zone count. A dash indicates a configuration without a matching stream table in [2].}
+{\small\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrlll@{}}
+\toprule
+ID & Zones & $B$ & Single phase & Stream start & Exchange pool in stream\\
+\midrule
+M & 50 & 50 & Insert & Insert & 192\\
+M250 & 50 & 250 & Insert & Insert & 192\\
+M10 & 10 & 50 & Insert & Skip, trim & Full\\
+M3 & 3 & 50 & Best of two & Skip, trim & Full\\
+L & 100 & 50 & Insert & Insert & 192\\
+L250 & 100 & 250 & Insert & --- & ---\\
+L10 & 10 & 50 & Insert & Skip, trim & 192\\
+L3 & 3 & 50 & Best of two & --- & ---\\
+\bottomrule
+\end{tabular*}\par}
+Single-phase runs use two exchange passes with the full pool. In the three-zone cases we run Skip with full batches and no trimming, and insertion with $\lambda=0.18$. We select the cheaper feasible plan and charge for both runs. Other insertion runs use $\lambda=0$. Streams use one pass with all open orders or up to 192 queued candidates per batch.
+
+\sub{3.2\quad Selection and evaluation sets}
+Development used seed 771 for single phases and 772 for streams. We recorded policies and source hashes locally before the corresponding tests. The published means were known. There was no external preregistration. Single-phase tests restart seed 1 per class and draw five instances in sequence. Stream tests seed Python and NumPy for five runs, 20261219 through 20261223. Reusing seeds across classes induces dependence. The M and M250 stream files differ only in $B$. Base and long-batch single phases also share records.
+
+\newpage
+\sect{4}{What can routing alone recover?}
+The baseline methods are local implementations of the distance greedy algorithm (DGA) and FDGA [2,3]. Single-phase controls use FDGA-Skip for M and its variants, and FDGA for L and its variants. For single-phase L10 we emulate DGA-style ordering of units within the fixed FDGA allocation before routing. This checks sensitivity to input ordering. In streams, the control uses FDGA-Soft with age discount as in Section 2 and no additional penalty. The control fills the final batch.
+
+\sub{4.1\quad A lower bound for a fixed decision}
+Fix the control's orders, batches and physical units in every phase. Different cart routes within a batch and zone leave the next stock and replenishment quantity unchanged. For one group of $n$ units, let $\tilde d$ be shortest-path distance along aisles with cross-aisles at rows $-50,0,49$ in the stream model. We use row 50 as the upper boundary for single phases. In [3], an implementation artifact makes a departure from the conveyor to row $-50$ cost two units less than the symmetric length. Other arcs between generated stops and returns use the symmetric length. Let $h$ count units on row $-50$ in the group.
+
+\lab{Proposition.} If $L$ lower-bounds the shortest symmetric tour through the conveyor and all group units, then $\max(0,L-2h)$ lower-bounds every feasible set of cart trips for that group under the implemented stream cost.
+
+\lab{Proof.} Replacing the departure cost by its symmetric value adds at most $2h$, since each unit starts at most one trip. Join the resulting trips at the conveyor. The triangle inequality permits removing intermediate visits to the conveyor without increasing length. The resulting tour visits all units and can ignore capacity. Its length is at least $L$. Subtracting $2h$ and using nonnegativity proves the claim. \hfill$\square$
+
+For up to ten units we compute the exact relaxed tour with subset dynamic programming. For larger groups we use a Held--Karp 1-tree bound [4]. Let $T$ consist of a spanning tree on the units and two edges to distinct units from the conveyor. With conveyor price zero, the following bound holds for every price vector $\pi$:
+\[
+ L(\pi)=\min_T\sum_{ij\in T}\left(\tilde d(i,j)+\pi_i+\pi_j\right)-2\sum_i\pi_i .
+\]
+Every tour is such a tree with two added edges and has degree two everywhere, so its price terms cancel. We retain the largest bound from up to 40 degree-based updates, using integer prices scaled by 128. Rounding up is valid for integral costs. We apply the correction above before summing over groups and phases.
+
+\sub{4.2\quad Which reference enters a pair?}
+In the original stream experiment, if the F1 cost is at most 99\% of the summed bound, we use the bound. Otherwise we route the control allocation as a capacitated vehicle routing problem (CVRP). We fixed the rule before scoring. The bound pass also produces feasible routes using the local F1 router and repacking. We use those routes for per-unit and per-order calculations in certified pairs. A bound can certify the gap for a specific allocation. It cannot certify optimal order selection, batching or routing of the F1 plan.
+
+\newpage
+\sect{5}{Total travel and fixed-allocation bounds}
+M starts with 100,000 units and 5,000 orders, L with 1,000,000 units and 50,000 orders. For a single phase, $Q$ is one fifth of total requested units rounded down. For streams, $Q$ is 2,500 or 25,000. We count the initialization and 100 subsequent decisions as in [3]. Each pair starts from the same input hash.
+
+\capline{Table 2.}{Mean distance over five inputs. GS is the lowest corresponding published mean in [2], Appendices C and D. Control and F1 are feasible local routes. The percentage is $100(1-\bar C_{\rm F1}/\bar C_{\rm GS})$. Bound is the mean routing lower bound for the fixed local control allocation. Cert. counts individual pairs where F1 costs at most 99\% of that bound. Single-phase bounds are diagnostic.}
+\input{totals}
+
+\sub{5.1\quad How closely do the inputs match?}
+The single-phase generator [3] uses seed 1. Before the L10 reordering, all eight local control means reproduce the corresponding FDGA or FDGA-Skip rows to one decimal place. In L10, FDGA gives 273,649.6, exactly the value in Table 17 of [2]. Emulating DGA ordering gives 273,631.6, compared with the best published 273,636.0. Matching means and generator settings strongly suggest common instances. Hashes would be needed for proof. These two columns provide overlapping evidence.
+
+In streams, the authors' generator leaves NumPy unseeded. The GS column is a descriptive benchmark. Our M250 and M10 feasible controls cost 0.86\% and 0.62\% more than the published means, respectively. Using them alone can overstate the improvement relative to [2]. Section 7 compares normalized outcomes directly with the published rates.
+
+\sub{5.2\quad Original criterion}
+We required at least 1\% lower mean total cost than both GS and the local reference within a common allowance. That reference was feasible for single phases and followed Section 4.2 for streams. All 14 settings passed. Relative to GS, mean distance fell by 3.28--16.77\% in single phases and 4.41--13.22\% in streams. Local wins were 40/40 and 30/30. The 45 certificates in Table 2 cover only the specified allocations. The remaining 25 cases require a routing sensitivity check (Section 10).
+\newpage
+\sect{6}{How much of the gain comes from fewer picks?}
+Here we compare only feasible routes. For 20 streams we use the feasible plan computed alongside the bound. For the M3 and L10 streams we use the CVRP control. Let $q$ denote the ratio of total picked units, F1 divided by control, across the five runs of a class. Let $r$ be the corresponding ratio of distance per unit, each computed as total distance divided by total units. The relative reduction in distance is
+\[
+  1-qr = \underbrace{(1-q)}_{\text{quantity at control rate}}+
+          \underbrace{q(1-r)}_{\text{rate at F1 quantity}} .
+\]
+We first hold the control rate fixed. Changing the order of the decomposition reallocates the interaction. Neither term identifies a causal effect of an individual move.
+
+\medskip
+\noindent\includegraphics[width=\linewidth]{components.pdf}
+\capline{Figure 2.}{Reduction relative to the feasible local control. The bars add the two contributions in percentage points. The last column reports $100(1-r)$ separately. It can differ from the teal segment because the segment is weighted by $q$.}
+
+\sub{6.1\quad Two distinct sources of improvement}
+In the single-phase M250 setting, the local control picks 2,952.4 units on average and F1 picks 2,648.8. The 16.77\% distance reduction comprises 10.28 percentage points from the change in quantity and 6.49 from the rate at the new quantity. Distance per pick falls from 18.154 to 16.841. By contrast, in M3 both methods pick an average of 2,671.0 units. Its entire 4.48\% reduction survives normalization.
+
+In stream M250, the feasible local rate drops from 24.129 to 23.097. Quantity accounts for 5.544 of 9.582 percentage points saved. The bound amounts to 22.907 per control unit. Thus the fixed-allocation guarantee on total distance does not extend to distance per unit in this case. The M250 quantity shares of 61\% and 58\% (computed before rounding) do not generalize to single-phase L250, where quantity accounts for about 12.3\% of savings. Order mix also affects the observed rates.
+
+\newpage
+\sect{7}{Distance per unit and per completed order}
+\capline{Table 3.}{Paired local reductions in percent against feasible routes, with approximate pointwise 95\% intervals. Each row uses five pairs. Costs per unit and per completed order are ratios of sums. A positive entry favors F1.}
+\input{intervals}
+\sub{7.1\quad Uncertainty with five pairs}
+For a reduction $g=100(1-R)$, write $R=\prod_j \bar X_j^{a_j}$. For example, the per-unit ratio is $\bar C_F\bar Q_C/(\bar C_C\bar Q_F)$, where $Q_C,Q_F$ here denote actual quantities. We use the paired first-order approximation
+\[
+ u_i=-100R\sum_j a_j(X_{ij}-\bar X_j)/\bar X_j,\qquad
+ g\ \pm\ t_{n-1,.975}\,\mathrm{sd}(u_i)/\sqrt n .
+\]
+This preserves within-pair covariance. For absolute changes we use paired differences. These pointwise intervals assume independent draws, can be unstable for $n=5$ and omit uncertainty in published scores, implementation and generator choice. Section 8.2 addresses multiplicity.
+
+\sub{7.2\quad Like-for-like rates in the published streams}
+\capline{Table 4.}{FDGA-Soft controls in [2], Tables 24, 30, 26, 28, 32 and 34 in row order. Here we follow the evaluation code [3] and average the five run-level ratios. Gains use the published two-decimal GS rates and unrounded F1 ratios. Inputs are unpaired.}
+\input{published}
+The range relative to GS is 3.55--10.94\% per picked unit and 3.60--10.87\% per completed order.
+\newpage
+\sect{8}{Which decisions shorten single-phase routes?}
+We compare four medium settings on the five benchmark inputs and on 12 separate draws per setting. Each seed from 20270101 through 20270112 generates one draw per class. The M and M250 files for a given seed differ only in the batch limit. Each comparison uses common inputs within a class.
+
+\capline{Table 5.}{Mean total distance. Stars mark the 12-draw samples. Fill and Stop use CVRP. The next three rows start from the same stopped allocation and successively enable F1 route construction, two repacking calls and order exchange between the calls. The last three start from F1. The row labelled \emph{neither} disables exchange and repacking.}
+\input{ablation}
+
+\sub{8.1\quad Stop, repack and exchange}
+In benchmark M250, stopping at $Q$ cuts mean distance from 53,597.6 to 48,108.4, but distance per unit rises from 18.154 to 18.165. Repacking the stopped allocation yields 18.153. Allowing order exchange brings the rate to 16.785, below F1's 16.841.
+
+\capline{Table 6.}{Distance per unit. SX is Stop with F1 routing, repacking and exchange. The last columns give the percentage reduction from enabling exchange ($\Delta_{\rm exch}$). Both sides retain repacking. For F1 we hold the starting branch fixed.}
+\input{trimrates}
+
+The exchange step reduces travel per unit by 6.14--7.54\% on the repacked Stop plans and by 3.51--7.35\% on the F1 starts. These contrasts include how repacking responds to the exchanged orders. The starting rule and exchange interact. For example, on the 12 M inputs, F1's advantage over repacked Stop is 4.95\% with exchange disabled in both and 1.45\% with exchange enabled in both.
+
+In benchmark M3 the initial F1 router costs 12.11\% more than CVRP on the same stopped allocation (28,215.6 versus 25,168.4). Repacking closes much of this gap. With exchange, the stopped control beats F1 in total distance in both M3 and M250 on the benchmark inputs.
+\newpage
+\sect{8.2}{How much does the starting rule matter?}
+SX denotes Stop with F1 routing, repacking and exchange. Against Stop with CVRP, SX captures 80\% of the per-unit reduction achieved by F1 in benchmark M and 84\% on the 12 separate M inputs. This ratio of reductions can exceed 100\% if SX wins. It compares two complete plans. Table 6 isolates the incremental exchange step more closely.
+
+\capline{Table 7.}{Per-unit reductions in percent. Stop uses CVRP. Each gain is relative to the second policy. Positive F1 / SX favors F1. Intervals and strict wins refer to F1 / SX.}
+\input{singlepaired}
+
+\noindent\includegraphics[width=\linewidth]{paired.pdf}
+\capline{Figure 3.}{F1 versus SX. Each marker is a paired estimate. Bars show approximate simultaneous 95\% intervals. Circles denote benchmark inputs and squares denote separate seeds.}
+
+We apply a Bonferroni adjustment across the eight F1 / SX contrasts here and the six F1 / SXR contrasts in Table 11. We replace the quantile in Section 7.1 by $t_{n-1,1-0.05/(2\cdot14)}$. The six stream contrasts reuse the same five seeds. Bonferroni requires no independence and can be conservative here. Approximate family coverage is 95\%. This adjustment does not address exploratory hypothesis selection.
+
+On the 12 M inputs F1 won 12/12, by 1.45\% $[0.66,2.23]\%$ after adjustment. In benchmark M3 the estimate is $-0.37\%$, with pointwise interval $[-0.638,-0.095]\%$ and adjusted interval $[-0.97,0.23]\%$. The 12-draw M3 pointwise interval ends just above zero ($+0.002\%$). Full-batch Skip won all five branch comparisons in both M3 and L3 and eight of the 12 separate M3 draws. In those cases F1 uses no insertion-based order selection.
+\newpage
+\sect{9}{Orders, backlog and fixed arrivals}
+\capline{Table 8.}{Five benchmark streams per setting. Mean completed orders, percentage drop, change in terminal mean age (F1 minus control, phases) with 95\% interval and maximum ages (control / F1).}
+\input{age}
+
+F1 completed fewer orders than Fill in all six settings. The largest shortfall was 5,640.2 orders in M250. Mean terminal age rose in all six settings, although the M10 interval includes zero. A terminal snapshot misses earlier waits. Fewer picks also release fewer future orders.
+
+\sub{9.1\quad Hold incoming work fixed}
+In M and M250 we release 2,500 or 2,700 units after each of the first 100 phases, regardless of picks. Policies stopping at $Q$ take 2,500--2,505 units per phase. At 2,700, inflow exceeds picks by at least 195 units per cycle. This tests overload.
+
+\capline{Table 9.}{Five 101-phase runs per row. In M250 at 2,500 arrivals, Fill ran short of orders after 63--67 phases. Done and Open count completed and outstanding orders. Age is mean terminal age in phases. SXR adds stock reallocation (R) to SX.}
+{\renewcommand{\arraystretch}{1.04}\input{arrivals}}
+\newpage
+\sect{9.2}{Exchange in streams}
+Stop uses Soft selection up to $Q$, then F1 routing and repacking. SX adds one exchange pass with up to 192 candidates per batch. SXR adds up to two reallocation passes. F1 uses the same improvements as SXR, starting with insertion. This also changes initial routes and the candidate pool. Differences include the effects of diverging stock and queues over 101 phases.
+
+\capline{Table 10.}{Distance per unit. Picks denotes pick-dependent replenishment. The two fixed inflows are separate simulations. $\Delta_{\rm exch}$ compares SX with Stop and $\Delta_{\rm realloc}$ compares SXR with SX. Both are percentage reductions.}
+\input{streamrates}
+
+\capline{Table 11.}{Per-unit reductions for F1 relative to each control, in percent. The intervals and strict wins compare F1 with SXR. The adjustment uses the family in Section 8.2.}
+\input{streampaired}
+
+\sub{9.3\quad A reversal on the same incoming orders}
+At inflow $Q$, F1's per-unit advantage over Stop drops from 11.05\% to 4.91\% in M once Stop can exchange orders. In M250, a 4.96\% lead becomes a 0.19\% deficit. With reallocation enabled in both policies, F1 beats SXR in all five M runs and loses all five M250 runs. For each seed the files differ only in the batch limit. Only F1 can retain provisional trips. The same ranking holds for both other inflows.
+
+F1 completed 9.6 more orders than SXR on average in M and 0.6 more in M250 at this inflow. In both settings F1 left slightly older outstanding orders. These finite runs do not establish steady-state performance or compliance with dispatch deadlines.
+
+At $Q$, Fill completed all 101 phases in M. F1 travelled 14.19\% less per completed order but completed 1,975.4 fewer orders than Fill. In M250, Fill completed only 63--67 phases. On each next phase it needed another batch to reach $Q$ and had fewer than 250 orders left. We exclude these incomplete runs from Table 9.
+
+At inflow 2,700, F1 cut distance per completed order relative to Fill by 12.87\% in M and 8.03\% in M250, but left 2,593.6 and 4,877.4 more orders open, respectively. Against Stop, the changes in open orders were $-19.8$ and $+47.6$. Enabling reallocation in F1 reduced distance per unit by 0.10\% in M and 0.82\% in M250.
+\newpage
+\sect{10}{Routing and metric sensitivity}
+\sub{10.1\quad Vehicle count and control quality}
+The CVRP control uses OR-Tools with a cheapest-arc start and a ten-second limit per vehicle-count attempt. It starts at the volume lower bound and accepts the first vehicle count yielding a feasible solution. It may miss a shorter solution that uses more trips. F1 has no such count restriction. We use a transit matrix in place of callbacks. For groups fitting a cart, we keep one or two stops in their input order and use enumeration for three to five.
+
+For the 25 pairs without a 1\% certificate, we kept the control's batches, units and zones. For each batch and zone we took the cheaper of CVRP and a second plan without a prescribed number of carts. In single phases we applied the F1 route builder and two repacking calls to the stored units. In streams we used the feasible plan from the bound pass, after checking matching assignments. A separate validator rescored the combined plans.
+
+\capline{Table 12.}{Routing sensitivity. Each row represents five pairs. Combined selects by batch and zone. More counts groups where the replacement wins with more carts. The last three columns show percentage reductions for F1 relative to Combined.}
+\input{fleet}
+The combined control improves the original cost in all five rows. It replaces 74,610 groups, including 291 with more trips. F1 retains a total-distance lead in all 25 pairs. The per-unit lead across settings is 2.12--3.70\%. Both routing options are heuristic, so this check cannot establish optimality.
+
+\sub{10.2\quad Removing the departure artifact}
+We rescored every saved trip with the symmetric aisle metric of Section 4, changing neither its stops nor its direction. In particular we add two units exactly when the first stop is on row $-50$. The change does not simulate reoptimizing the routes. Separately, under the original metric, choosing the better direction for each two-stop CVRP trip saves zero on average in M3 and 0.4 units per stream in L10.
+
+\capline{Table 13.}{Mean stream distances under symmetric scoring. The last two columns give percentage reductions against the respective feasible local control.}
+\input{symmetric}
+\newpage
+\sect{11}{Computation and reproducibility}
+\capline{Table 14.}{Mean solver seconds for the feasible control and F1, common allowance per input and pooled distance per unit and order (control / F1). Timings refer to the original experiment.}
+\input{timing}
+\sub{11.1\quad How we set the budget}
+We took single-phase allowances from the published mean times in [2]. For M, M250, M10 and M3 these are FDGA-Skip with CVRP in Tables 7, 13, 9 and 10. For L, L250, L10 and L3 we used FDGA with CVRP in Tables 14, 23, 17 and 20, including the faster FDGA time for L10 although DGA sets the distance reference. Stream allowances multiply these limits by 101. We checked total elapsed times after each run. These are aggregate budgets, without a deadline for individual phases.
+
+We used Windows, an Intel Core i7-13700H, .NET SDK 11.0.101, Python 3.14.3, NumPy 2.5.3 and OR-Tools 9.15.6755, with one computational thread per run and at most two runs at once. The control is a local port. Differences in languages, machines, implementations and timing boundaries preclude speed claims against the authors' Python code.
+
+The timer covers engine construction and search. CVRP timing includes file exchange with Python. Generation and independent verification are excluded. Controls with a bound include that calculation. For fallback routing we time the repeated allocation and CVRP, excluding the earlier bound attempt. L3 used about ten times as much solver time for F1. The highest F1 process working set was 336.4 MiB. Stage peaks exclude memory in waiting processes.
+
+\sub{11.2\quad Information available to the policy}
+Before phase zero, the program reads all order lengths and the total order count. It uses this count to reconstruct source identifiers for tie-breaking. It loads replenishment locations only as they are due. For seed 20261219 we changed products, coordinates and zones beyond the five-phase reveal boundary. All 12 outputs matched for the first five phases. The check preserves these lengths and identifiers. It cannot establish full isolation from future metadata.
+\newpage
+\sect{12}{Interpretation and related work}
+\sub{12.1\quad What the comparison can identify}
+Batching decisions interact with assignment and routing [6]. In mixed-shelves storage a picker can choose which physical copy to visit [7], and joint methods can target the finishing time of the last picker [5]. Here the selection rule also chooses how much work to release. This makes the denominator part of the decision. A rate is useful for accounting, but it changes with order mix, density and the items left for a later phase.
+
+The insertion score uses the additional cost of replacing one edge by two, an established idea in vehicle routing [8]. In this setting each tentative move can change the physical copy, trip and zone. LocalDGA [2] instead maintains a subset of candidate orders for distance-greedy selection to limit computation. On single-phase M, [2, Table 7] reports 68,294.4 for LocalDGA with CVRP and 61,215.6 for FDGA-Skip with CVRP. The latter sets our distance reference.
+
+Exchanging equal-size orders consistently helped the repacked medium plans. With the same subsequent improvements, the insertion start reduced distance per unit relative to SXR at $B=50$ and increased it at $B=250$ under all three arrival rules.
+
+\lab{Does the candidate list explain the reversal?} We increased $w$ from 24 to 120 in all five M250 streams with arrivals fixed at $Q$, keeping $w/B$ at the base M value. This also widens the initial queue cutoff. Distance per unit rose from 23.101 to 23.225 (+0.54\%), worsening on every input, and mean solver time rose from 13.66 to 29.16 seconds. This exploratory check falls outside the 14 adjusted contrasts. A wider list alone did not resolve the reversal.
+
+\sub{12.2\quad How the constants were chosen}
+The 24 entries for insertion and 12 alternatives for exchange are engineering caps on expensive trial placements. We did not search for optimal widths. On the development M3 input, volume prices 0, 0.04, 0.10 and 0.18 yielded costs of 25,034, 25,696, 24,908 and 24,768 for insertion with exchange. We retained 0.18 alongside full-batch Skip, which gave 23,946. Both branches count toward the time limit. The pool of 192 limits repeated scans of open orders. In the 101-phase development M3 stream it raised cost by 1.22\% over the full pool, exceeding our 1\% tolerance. We kept the full pool in M3 and M10 and bounded the work in the other tested streams. The benchmark policy stays fixed.
+
+\sub{12.3\quad Limits and a warehouse test}
+Results depend on the generator. Some settings share inputs and the initial single-phase seed is public. No experiment holds the full order mix fixed across different selection policies. We have no proof of a global optimum, no externally verified instance record and no measure of customer labor savings.
+
+A supervisor could replay historical releases using identical starting stock, external arrival times, available labor and shipment cutoffs. Make urgent orders mandatory in both plans. Track actual walking distance per shipped unit, completed orders, late dispatches and high-percentile planning time. Compare policies at an agreed service threshold before drawing a cost conclusion.
+\newpage
+\linespread{1.035}\selectfont
+\sect{13}{Materials and disclosure}
+\lab{Reproducibility package.} Futuriti Research, \href{https://github.com/Futuriti/research/tree/FR-0003-v1.0.0/studies/FR-0003-zone-picking}{FR-0003-v1.0.0}. The \href{https://doi.org/10.5281/zenodo.25506010}{Zenodo archive (DOI 10.5281/zenodo.25506010)} contains the manuscript, solver sources, generators, validation code and paired measurements. The SHA-256 digest of \texttt{EVIDENCE.sha256}, the manifest of data and computation files, is
+\par{\ttfamily\footnotesize 71e0b09b980f2c6b32098bbeadd4a2f4af8ffd4d607dc28bb9586d1947182913\par}
+Run these commands from the archive root.
+
+{\ttfamily\small
+python results/check.py\\
+python results/statistics\_check.py\\
+python results/contrasts.py\\
+python paper/build.py\par}
+The first three commands audit saved results. The last rebuilds the figures, tables and PDF with ReportLab and Tectonic. To generate instances, optimize and validate routes, follow \texttt{code/README.md} in a writable copy. The validator checks item identity, fulfillment, zones, capacity, replenishment and distance. Bound replay reuses the solver implementation.
+
+\lab{Verification scope.} In a clean environment we verified the 70 original pairs from locally archived routes and replayed bounds for 3,030 control phases. The package regenerates these routes on demand. Rerunning the solvers matched 20 medium-family single-phase pairs and five M stream pairs. The component experiments cover 595 single-phase plans, including both M3 branches, and 140 additional stream runs plus five width tests and ten full-batch feasibility tests. We kept the benchmark policy fixed.
+
+\lab{Rights and independence.} F1 software is licensed under MIT. The paper, figures and original results use CC BY 4.0. Upstream code [3] retains its MIT notices. This study is independent of Zalando and uses synthetic instances only. Zalando supplied no operational data.
+
+OpenAI Codex assisted with algorithm development, implementation, experiments, validation and writing.
+
+\sub{References}
+{\small\setlength{\parskip}{3pt}
+[1] G. Abelli, M. Katzmann, I. Khan, O. Maurer, J. P\"atzold, P. Pszona and J.-D. Salchow. \emph{Joint Order Selection, Allocation, Batching and Picking for Large Scale Warehouses}. \href{https://arxiv.org/abs/2401.04563v2}{arXiv:2401.04563v2}, 2025.\par
+[2] A. Grosz and L. Schnaars. \emph{New Heuristics for Large-Scale Joint Order Selection, Allocation, Batching, and Picking}. \href{https://arxiv.org/abs/2611.24529v1}{arXiv:2611.24529v1}, 18 November 2026. Appendices C and D.\par
+[3] A. Grosz and L. Schnaars. \href{https://github.com/puenka/multiphase-batching-heuristics/tree/e169a73d1f360a497f78d585b31f06e5d2c122a4}{\emph{Batching heuristics for warehouse picking}}, code revision \texttt{e169a73}, MIT.\par
+[4] M. Held and R. M. Karp. The traveling-salesman problem and minimum spanning trees. \emph{Operations Research} 18(6), 1138--1162, 1970. \href{https://doi.org/10.1287/opre.18.6.1138}{doi:10.1287/opre.18.6.1138}.\par
+[5] S. A. B. Rasmi, Y. Wang and H. Charkhgard. Wave order picking under the mixed-shelves storage strategy: A solution method and advantages. \emph{Computers \& Operations Research} 137, 105556, 2022. \href{https://doi.org/10.1016/j.cor.2021.105556}{doi:10.1016/j.cor.2021.105556}.\par
+[6] E. G. Pardo, S. Gil-Borr\'as, A. Alonso-Ayuso and A. Duarte. Order batching problems: Taxonomy and literature review. \emph{European Journal of Operational Research} 313, 1--24, 2024. \href{https://doi.org/10.1016/j.ejor.2023.02.019}{doi:10.1016/j.ejor.2023.02.019}.\par
+[7] F. Weidinger, N. Boysen and M. Schneider. Picker routing in the mixed-shelves warehouses of e-commerce retailers. \emph{European Journal of Operational Research} 274, 501--515, 2019. \href{https://doi.org/10.1016/j.ejor.2018.10.021}{doi:10.1016/j.ejor.2018.10.021}.\par
+[8] M. M. Solomon. Algorithms for the vehicle routing and scheduling problems with time window constraints. \emph{Operations Research} 35, 254--265, 1987. \href{https://doi.org/10.1287/opre.35.2.254}{doi:10.1287/opre.35.2.254}.\par}
+\end{document}

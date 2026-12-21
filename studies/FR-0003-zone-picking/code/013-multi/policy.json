@@ -1,0 +1,8 @@
+{
+    "medium": "edge24x1v0r-2@192",
+    "medium-longbatch": "edge24x1v0r-2@192",
+    "medium-fewzones": "trimskipx1v0r-2",
+    "medium-fewerzones": "trimskipx1v0r-2",
+    "large": "edge24x1v0r-2@192",
+    "large-fewzones": "trimskipx1v0r-2@192"
+}

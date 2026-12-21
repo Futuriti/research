@@ -6,6 +6,25 @@ Futuriti Research to zespół badań stosowanych w spółce Futuriti, która two
 
 ## Wyniki badań
 
+### Kompletacja zamówień · Droga o 10,16% krótsza niż w FDGA-Skip z CVRP
+
+W jednofazowym teście średniego magazynu według modelu Zalando Futuriti Research uzyskało średnio **54 998,8 jednostki drogi**. [Najlepsza metoda Grosza i Schnaarsa z tabeli 7](https://arxiv.org/pdf/2611.24529v1#page=27) uzyskała **61 215,6**. To średnio o **6 216,8 jednostki mniej (10,16%)** na pięciu syntetycznych wejściach z ich generatora. Odtworzyliśmy średni wynik z publikacji. Względem lokalnej kontroli droga na pobraną sztukę spadła o **8,49%**.
+
+**Czy krótsza trasa może zostawić więcej zamówień w kolejce?** Tak. W osobnej symulacji z napływem 2500 sztuk na fazę droga na ukończone zamówienie była o 14,19% krótsza niż przy dopełnianiu każdej partii. W ciągu 101 faz ukończyliśmy też średnio o 1975,4 zamówienia mniej. Gdy druga metoda również kończyła partię po osiągnięciu minimum, wymieniała zamówienia i zmieniała miejsca pobrań, nasza trasa na sztukę była o 4,48% krótsza przy limicie 50 zamówień i o 0,95% dłuższa przy limicie 250.
+
+**Co może zmienić planista magazynu?** Na podstawie lokalizacji towarów i terminów wysyłki może zastąpić zamówienie wymagające objazdu innym, o tej samej liczbie sztuk, przy zaplanowanej trasie. W pilotażu należy zapewnić obsługę pilnych zamówień i mierzyć drogę na wysłaną sztukę oraz liczbę opóźnionych wysyłek.
+
+**FR-0003** · Opublikowano 2026-12-21
+
+- [Opis badania — Fewer picks or less travel per item? Evidence from zone picking](studies/FR-0003-zone-picking/README.pl.md)
+- [Artykuł (PDF)](studies/FR-0003-zone-picking/paper/paper.pdf)
+- [Kod i instrukcja odtworzenia wyników](studies/FR-0003-zone-picking/code/README.pl.md)
+- [Wyniki i weryfikacja](studies/FR-0003-zone-picking/results/README.pl.md)
+- [Zenodo · DOI 10.5281/zenodo.25506010](https://doi.org/10.5281/zenodo.25506010)
+- Hexagon · Nie zgłoszono
+
+---
+
 ### Optymalizacja zapasów · Koszt o 2,50% niższy niż u zwycięzcy VN2
 
 Gdy odtworzyliśmy sześć rund konkursu VN2 Inventory Planning Challenge, nasza metoda zamawiania towaru osiągnęła łączny koszt **3 669 EUR**. [Zwycięzca konkursu uzyskał 3 763,20 EUR](https://github.com/SupChains/VN2/blob/41058c56e6e981f97f2a584a563f51ae8434d6a3/README.md). To różnica **94,20 EUR** na naszą korzyść. Symulację przeprowadziliśmy po zakończeniu konkursu, poza oficjalnym rankingiem.
