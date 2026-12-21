@@ -21,7 +21,7 @@ In the medium single-phase benchmark based on the Zalando warehouse model, Futur
 - [Code and reproduction instructions](studies/FR-0003-zone-picking/code/)
 - [Results and verification](studies/FR-0003-zone-picking/results/)
 - [Zenodo · DOI 10.5281/zenodo.25506010](https://doi.org/10.5281/zenodo.25506010)
-- Hexagon · Not submitted
+- Hexagon 2612.05659 · Submission received, processing
 
 ---
 

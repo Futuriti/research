@@ -22,6 +22,8 @@ We reproduced the published mean on five synthetic inputs from the [Grosz–Schn
 
 [DOI 10.5281/zenodo.25506010](https://doi.org/10.5281/zenodo.25506010) · [GitHub version](https://github.com/Futuriti/research/tree/FR-0003-v1.0.0/studies/FR-0003-zone-picking) · [Download ZIP](https://zenodo.org/records/25506010/files/FR-0003-v1.0.0.zip?download=1)
 
+Hexagon 2612.05659 · Submission received, processing
+
 Przemysław Lepiarz · [ORCID](https://orcid.org/0009-0005-2458-2994) · Futuriti Research · [research@futuriti.pl](mailto:research@futuriti.pl)
 
 ## Which copy should the picker take?

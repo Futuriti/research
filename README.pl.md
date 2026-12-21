@@ -21,7 +21,7 @@ W jednofazowym teście średniego magazynu według modelu Zalando Futuriti Resea
 - [Kod i instrukcja odtworzenia wyników](studies/FR-0003-zone-picking/code/README.pl.md)
 - [Wyniki i weryfikacja](studies/FR-0003-zone-picking/results/README.pl.md)
 - [Zenodo · DOI 10.5281/zenodo.25506010](https://doi.org/10.5281/zenodo.25506010)
-- Hexagon · Nie zgłoszono
+- Hexagon 2612.05659 · Zgłoszenie odebrane, trwa przetwarzanie
 
 ---
 
