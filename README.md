@@ -6,13 +6,17 @@ Futuriti Research is the applied research team within Futuriti, the company behi
 
 ## Research highlights
 
-### Warehouse picking · 10.16% less travel than FDGA-Skip with CVRP
+### Warehouse order picking · 10.16% shorter routes in a warehouse model developed by Zalando researchers
 
-In the medium single-phase benchmark based on the Zalando warehouse model, Futuriti Research averaged **54,998.8 distance units** versus [61,215.6 for Grosz and Schnaars’ best method in Table 7](https://arxiv.org/pdf/2611.24529v1#page=27). The mean saving was **6,216.8 units (10.16%)** over five synthetic inputs from their generator. We reproduced the published baseline mean. Distance per picked item fell by **8.49%** against the local baseline.
+Our algorithm reduced total travel distance by **10.16%** compared with the [best result Grosz and Schnaars reported in November 2026 for this benchmark](https://arxiv.org/pdf/2611.24529v1#page=27). We tested the medium warehouse model in a single picking phase, with up to 50 orders per batch.
 
-**Can a shorter route leave more orders waiting?** Yes. In a separate simulation with 2,500 incoming items per phase, our policy travelled 14.19% less per completed order than a policy that filled each batch. It also finished 1,975.4 fewer orders on average over 101 phases. Compared with a policy that also stopped at the quota, exchanged orders and reassigned stock, our method saved 4.48% per item at a batch limit of 50 orders and lost 0.95% at 250.
+Across five simulations, average travel distance fell from 61,215.6 to **54,998.8 distance units**, a saving of **6,216.8 units**. Travel distance per picked item also fell by **8.49%** compared with our reproduction of the published method.
 
-**What changes for a warehouse planner?** Using stock locations and shipping deadlines, a planner could swap an order that requires a detour for one of the same size along the route. A pilot should protect urgent orders and measure walking distance per shipped item alongside late dispatches.
+**How does it work?** Imagine an e-commerce warehouse with hundreds of orders waiting for fulfillment. Our algorithm uses product locations to group orders for picking. For example, it can replace an order that requires a detour with one of the same size that a picker can collect along the planned route.
+
+**What else did we discover?** Shorter routes do not always translate into higher warehouse productivity. In some simulations, part of the reduction came from completing fewer orders. A warehouse planner testing this approach should track distance per item, orders completed per hour and on-time dispatch together.
+
+We conducted this independent study using synthetic data, without involvement from Zalando.
 
 **FR-0003** · Published 2026-12-21
 

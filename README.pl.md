@@ -6,13 +6,17 @@ Futuriti Research to zespół badań stosowanych w spółce Futuriti, która two
 
 ## Wyniki badań
 
-### Kompletacja zamówień · Droga o 10,16% krótsza niż w FDGA-Skip z CVRP
+### Optymalizacja kompletacji zamówień · Trasy krótsze o 10,16% w modelu magazynowym Zalando
 
-W jednofazowym teście średniego magazynu według modelu Zalando Futuriti Research uzyskało średnio **54 998,8 jednostki drogi**. [Najlepsza metoda Grosza i Schnaarsa z tabeli 7](https://arxiv.org/pdf/2611.24529v1#page=27) uzyskała **61 215,6**. To średnio o **6 216,8 jednostki mniej (10,16%)** na pięciu syntetycznych wejściach z ich generatora. Odtworzyliśmy średni wynik z publikacji. Względem lokalnej kontroli droga na pobraną sztukę spadła o **8,49%**.
+Nasz algorytm skrócił łączną drogę kompletacji o **10,16%** względem [najlepszego wyniku, jaki Grosz i Schnaars opublikowali w listopadzie 2026 roku dla tego wariantu](https://arxiv.org/pdf/2611.24529v1#page=27). Badaliśmy model średniego magazynu z jedną fazą kompletacji i limitem 50 zamówień w partii.
 
-**Czy krótsza trasa może zostawić więcej zamówień w kolejce?** Tak. W osobnej symulacji z napływem 2500 sztuk na fazę droga na ukończone zamówienie była o 14,19% krótsza niż przy dopełnianiu każdej partii. W ciągu 101 faz ukończyliśmy też średnio o 1975,4 zamówienia mniej. Gdy druga metoda również kończyła partię po osiągnięciu minimum, wymieniała zamówienia i zmieniała miejsca pobrań, nasza trasa na sztukę była o 4,48% krótsza przy limicie 50 zamówień i o 0,95% dłuższa przy limicie 250.
+W pięciu symulacjach średnia długość tras spadła z 61 215,6 do **54 998,8 jednostki odległości**. To o **6 216,8 jednostki mniej**. Droga na jedną pobraną sztukę zmniejszyła się o **8,49%** względem odtworzonej przez nas metody z publikacji.
 
-**Co może zmienić planista magazynu?** Na podstawie lokalizacji towarów i terminów wysyłki może zastąpić zamówienie wymagające objazdu innym, o tej samej liczbie sztuk, przy zaplanowanej trasie. W pilotażu należy zapewnić obsługę pilnych zamówień i mierzyć drogę na wysłaną sztukę oraz liczbę opóźnionych wysyłek.
+**Jak to działa?** Wyobraźmy sobie magazyn e-commerce, w którym setki zamówień czekają na realizację. Nasz algorytm dobiera zamówienia do wspólnej kompletacji na podstawie rozmieszczenia produktów. Może na przykład zastąpić zamówienie wymagające objazdu innym, o tej samej liczbie sztuk, które magazynier zbierze po drodze.
+
+**Co jeszcze odkryliśmy?** Krótsze trasy nie zawsze oznaczają większą wydajność magazynu. W niektórych symulacjach część poprawy wynikała z realizacji mniejszej liczby zamówień. Dlatego podczas pilotażu planista powinien mierzyć jednocześnie drogę na sztukę, liczbę zamówień zrealizowanych w ciągu godziny i terminowość wysyłek.
+
+Badanie przeprowadziliśmy na danych syntetycznych, niezależnie od Zalando.
 
 **FR-0003** · Opublikowano 2026-12-21
 
