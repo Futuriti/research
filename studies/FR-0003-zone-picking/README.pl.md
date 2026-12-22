@@ -22,7 +22,7 @@ Na pięciu syntetycznych wejściach z [generatora Grosza i Schnaarsa](https://gi
 
 [DOI 10.5281/zenodo.25506010](https://doi.org/10.5281/zenodo.25506010) · [Wersja w GitHub](https://github.com/Futuriti/research/blob/FR-0003-v1.0.0/studies/FR-0003-zone-picking/README.pl.md) · [Archiwum ZIP](https://zenodo.org/records/25506010/files/FR-0003-v1.0.0.zip?download=1)
 
-Hexagon 2612.05659 · W moderacji
+[Hexagon 2612.05659v1](https://hexagonmath.org/2612.05659v1) · Opublikowano
 
 Przemysław Lepiarz · [ORCID](https://orcid.org/0009-0005-2458-2994) · Futuriti Research · [research@futuriti.pl](mailto:research@futuriti.pl)
 

@@ -25,7 +25,7 @@ We conducted this independent study using synthetic data, without involvement fr
 - [Code and reproduction instructions](studies/FR-0003-zone-picking/code/)
 - [Results and verification](studies/FR-0003-zone-picking/results/)
 - [Zenodo · DOI 10.5281/zenodo.25506010](https://doi.org/10.5281/zenodo.25506010)
-- Hexagon 2612.05659 · In moderation
+- [Hexagon 2612.05659v1](https://hexagonmath.org/2612.05659v1) · Published
 
 ---
 

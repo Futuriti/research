@@ -25,7 +25,7 @@ Badanie przeprowadziliśmy na danych syntetycznych, niezależnie od Zalando.
 - [Kod i instrukcja odtworzenia wyników](studies/FR-0003-zone-picking/code/README.pl.md)
 - [Wyniki i weryfikacja](studies/FR-0003-zone-picking/results/README.pl.md)
 - [Zenodo · DOI 10.5281/zenodo.25506010](https://doi.org/10.5281/zenodo.25506010)
-- Hexagon 2612.05659 · W moderacji
+- [Hexagon 2612.05659v1](https://hexagonmath.org/2612.05659v1) · Opublikowano
 
 ---
 
