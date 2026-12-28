@@ -23,7 +23,7 @@ Choosing the cheapest available plan per file in hindsight gives 34,780. The joi
 
 [DOI 10.5281/zenodo.25719181](https://doi.org/10.5281/zenodo.25719181) · [FR-0004-v1.0.0](https://github.com/Futuriti/research/tree/FR-0004-v1.0.0/studies/FR-0004-replenishment-routing) · [Code](code/) · [Results](results/) · [Research highlights](https://github.com/Futuriti/research/blob/main/README.md)
 
-Hexagon · Submission in preparation
+Hexagon 2612.10386 · Awaiting moderator review
 
 ## Illustrative example from a small file
 

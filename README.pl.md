@@ -25,7 +25,7 @@ Badanie przeprowadziliśmy samodzielnie na danych syntetycznych. Nie badaliśmy 
 - [Kod i instrukcja odtworzenia](studies/FR-0004-replenishment-routing/code/README.pl.md)
 - [Wyniki i weryfikacja](studies/FR-0004-replenishment-routing/results/README.pl.md)
 - [Zenodo · DOI 10.5281/zenodo.25719181](https://doi.org/10.5281/zenodo.25719181)
-- Hexagon · Przygotowanie zgłoszenia
+- Hexagon 2612.10386 · Oczekuje na decyzję moderatora
 
 ---
 
