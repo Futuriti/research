@@ -1,0 +1,15 @@
+{
+  "instance": "123",
+  "reference_ticks": 1472,
+  "cutoff_ticks": 1470,
+  "better_plan_ticks": null,
+  "seconds_limit": 360.0,
+  "total_seconds": 108.4743,
+  "variables": 43521,
+  "scip_status": "infeasible",
+  "scip_seconds": 108.0,
+  "scip_nodes": 7,
+  "scip_version": "10.1.1",
+  "pyscipopt_version": "6.4.0",
+  "scip_bound": null
+}

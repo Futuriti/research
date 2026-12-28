@@ -1,0 +1,110 @@
+{
+  "data": {
+    "items": [
+      {
+        "x": 0,
+        "y": 4,
+        "stock": 1,
+        "cap": 2,
+        "arrivals": [
+          6,
+          0,
+          0
+        ],
+        "reserve": 0,
+        "demand": [
+          2,
+          2,
+          0
+        ]
+      },
+      {
+        "x": 5,
+        "y": 8,
+        "stock": 1,
+        "cap": 2,
+        "arrivals": [
+          6,
+          0,
+          0
+        ],
+        "reserve": 0,
+        "demand": [
+          2,
+          2,
+          0
+        ]
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "stock": 1,
+        "cap": 2,
+        "arrivals": [
+          6,
+          0,
+          0
+        ],
+        "reserve": 0,
+        "demand": [
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "x": 10,
+        "y": 4,
+        "stock": 1,
+        "cap": 2,
+        "arrivals": [
+          6,
+          0,
+          0
+        ],
+        "reserve": 0,
+        "demand": [
+          0,
+          2,
+          0
+        ]
+      }
+    ],
+    "load": 5,
+    "limit": 500,
+    "height": 10,
+    "service": 30
+  },
+  "layer_plan": {
+    "cost": 258,
+    "routes": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        1
+      ],
+      []
+    ]
+  },
+  "cheaper_plan": {
+    "cost": 254,
+    "routes": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        3
+      ],
+      []
+    ]
+  }
+}

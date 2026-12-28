@@ -6,6 +6,29 @@ Futuriti Research to zespół badań stosowanych w spółce Futuriti, która two
 
 ## Wyniki badań
 
+### Uzupełnianie zapasów · Trasy krótsze o 1,51% na danych Uniwersytetu w Bath
+
+Kiedy uzupełnić zapas, żeby pracownik pokonał jak najkrótszą trasę? Na 40 zestawach [danych Uniwersytetu w Bath z 2021 roku](https://doi.org/10.15125/BATH-00976) wyznaczyliśmy minimalną długość tras w granicach dokładności obliczeń. Łączna droga spadła z 34 780 do **34 254 jednostek odległości**. To o **526 jednostek mniej (1,51%)**. W każdym teście trasa była krótsza.
+
+Punktem odniesienia był najkrótszy z czterech planów, wybrany po obliczeniach osobno dla każdego zestawu danych. Plany przygotowaliśmy na podstawie [metody Çelika, Archetti i Sürala z 2022 roku](https://doi.org/10.1016/j.ejor.2021.11.056). Autorzy podali wyniki zbiorcze. Nie znamy ich tras dla każdego testu, więc porównanie dotyczy naszej rekonstrukcji.
+
+**Jak to działa?** Przed trzecią falą pobrań w jednej z lokalizacji zabraknie towaru. Jeśli pracownik przechodzi obok niej już w drugiej fali, może uzupełnić zapas wcześniej i uniknąć osobnego powrotu. Plan uwzględnia dostępność towaru i wolne miejsce na wózku.
+
+**Co jeszcze odkryliśmy?** Dwa harmonogramy mogą dać tę samą odległość przy ustalonej kolejności wizyt. Po zmianie kolejności jeden z nich może okazać się krótszy. W pilotażu warto mierzyć także czas pracy, braki i opóźnienia fal.
+
+Badanie przeprowadziliśmy samodzielnie na danych syntetycznych. Nie badaliśmy efektów wdrożenia w działającym magazynie.
+
+**FR-0004** · Opublikowano 2026-12-28
+
+- [Badanie — Exact replenishment routing on a sparse warehouse benchmark](studies/FR-0004-replenishment-routing/README.pl.md)
+- [Artykuł (PDF)](studies/FR-0004-replenishment-routing/paper/SRRP-preprint.pdf)
+- [Kod i instrukcja odtworzenia](studies/FR-0004-replenishment-routing/code/README.pl.md)
+- [Wyniki i weryfikacja](studies/FR-0004-replenishment-routing/results/README.pl.md)
+- [Zenodo · DOI 10.5281/zenodo.25719181](https://doi.org/10.5281/zenodo.25719181)
+- Hexagon · Przygotowanie zgłoszenia
+
+---
+
 ### Optymalizacja kompletacji zamówień · Trasy krótsze o 10,16% w modelu magazynowym Zalando
 
 Nasz algorytm skrócił łączną drogę kompletacji o **10,16%** względem [najlepszego wyniku, jaki Grosz i Schnaars opublikowali w listopadzie 2026 roku dla tego wariantu](https://arxiv.org/pdf/2611.24529v1#page=27). Badaliśmy model średniego magazynu z jedną fazą kompletacji i limitem 50 zamówień w partii.

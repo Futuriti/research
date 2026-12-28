@@ -1,0 +1,63 @@
+Running HiGHS 1.12.0 (git hash: 4f96ee8): Copyright (c) 2025 HiGHS under MIT licence terms
+MIP has 29215 rows; 82528 cols; 296371 nonzeros; 1080 integer variables (1080 binary)
+Coefficient ranges:
+  Matrix  [1e+00, 3e+02]
+  Cost    [2e+00, 6e+01]
+  Bound   [1e+00, 1e+00]
+  RHS     [1e+00, 2e+03]
+Presolving model
+20902 rows, 58036 cols, 201457 nonzeros  0s
+13575 rows, 50715 cols, 185451 nonzeros  0s
+11514 rows, 46733 cols, 169523 nonzeros  0s
+Presolve reductions: rows 11514(-17701); columns 46733(-35795); nonzeros 169523(-126848) 
+
+Solving MIP model with:
+   11514 rows
+   46733 cols (727 binary, 0 integer, 11 implied int., 45995 continuous, 0 domain fixed)
+   169523 nonzeros
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic;
+     I => Shifting; J => Feasibility jump; L => Sub-MIP; P => Empty MIP; R => Randomized rounding;
+     S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution; Y => HiGHS solution;
+     Z => ZI Round; l => Trivial lower; p => Trivial point; u => Trivial upper; z => Trivial zero
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   -19980          inf                  inf        0      0      0         0     1.2s
+         0       0         0   0.00%   1801.351688     inf                  inf        0      0      0     20779     6.4s
+         0       0         0   0.00%   1801.381898     inf                  inf       44      7    230     20823    11.6s
+         0       0         0   0.00%   1801.391878     inf                  inf      143     20    300     20899    16.8s
+         0       0         0   0.00%   1801.393277     inf                  inf      158     10    466    218322   112.9s
+
+0.6% inactive integer columns, restarting
+Model after restart has 10787 rows, 39488 cols (713 bin., 0 int., 10 impl., 38765 cont., 0 dom.fix.), and 141799 nonzeros
+
+         0       0         0   0.00%   1801.393277     inf                  inf       10      0      0    218322   113.3s
+         0       0         0   0.00%   1801.393277     inf                  inf       10     10      0    223158   115.3s
+         0       0         0   0.00%   1801.393277     inf                  inf       10     10    251    442268   238.8s
+         2       0         1  50.00%   1801.393277     inf                  inf       27     10    271    496429   263.5s
+         8       1         2  51.56%   1801.393277     inf                  inf       37     10    287    509682   271.3s
+ T      13       0         5  60.94%   1801.393277     1878               4.08%       48     10    301    517494   276.7s
+        16       0         7 100.00%   1878            1878               0.00%       51     10    302    520977   277.1s
+
+Solving report
+  Status            Optimal
+  Primal bound      1878
+  Dual bound        1878
+  Gap               0%
+  P-D integral      0.0201010562288
+  Solution status   feasible
+                    1878 (objective)
+                    0 (bound viol.)
+                    9.8535215075e-14 (int. viol.)
+                    0 (row viol.)
+  Timing            277.15
+  Max sub-MIP depth 5
+  Nodes             16
+  Repair LPs        0
+  LP iterations     520977
+                    67888 (strong br.)
+                    140 (separation)
+                    416513 (heuristics)
+149 0 1878 1877.9999999999995 277.5413

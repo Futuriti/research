@@ -1,0 +1,95 @@
+id,path,units,status,seconds,variables
+120,"Large instances/25 items per cycle, 20-40 demand/450-15_inst0001.txt",845,optimal,40.5366,51724
+121,"Large instances/25 items per cycle, 20-40 demand/450-15_inst0002.txt",995,optimal,78.1839,57138
+122,"Large instances/25 items per cycle, 20-40 demand/450-15_inst0003.txt",1149,optimal,40.1793,50832
+123,"Large instances/25 items per cycle, 20-40 demand/450-15_inst0004.txt",736,optimal,119.2359,43521
+124,"Large instances/25 items per cycle, 20-40 demand/450-15_inst0005.txt",714,cutoff infeasible,120.1185,42265
+125,"Large instances/25 items per cycle, 20-40 demand/450-15_inst0006.txt",734,optimal,22.6131,58937
+126,"Large instances/25 items per cycle, 20-40 demand/450-15_inst0007.txt",754,optimal,19.9257,52544
+127,"Large instances/25 items per cycle, 20-40 demand/450-15_inst0008.txt",927,optimal,27.6807,49789
+128,"Large instances/25 items per cycle, 20-40 demand/450-15_inst0009.txt",919,optimal,8.1154,54962
+129,"Large instances/25 items per cycle, 20-40 demand/450-15_inst0010.txt",850,optimal,37.9196,49389
+130,"Large instances/25 items per cycle, 20-60 demand/450-15_inst0001.txt",880,optimal,57.8541,55870
+131,"Large instances/25 items per cycle, 20-60 demand/450-15_inst0002.txt",871,optimal,15.7754,47809
+132,"Large instances/25 items per cycle, 20-60 demand/450-15_inst0003.txt",720,optimal,8.6066,50825
+133,"Large instances/25 items per cycle, 20-60 demand/450-15_inst0004.txt",876,optimal,38.8881,47924
+134,"Large instances/25 items per cycle, 20-60 demand/450-15_inst0005.txt",835,optimal,49.9176,51551
+135,"Large instances/25 items per cycle, 20-60 demand/450-15_inst0006.txt",808,optimal,28.0222,46535
+136,"Large instances/25 items per cycle, 20-60 demand/450-15_inst0007.txt",1050,optimal,33.3427,56212
+137,"Large instances/25 items per cycle, 20-60 demand/450-15_inst0008.txt",850,optimal,95.355,53012
+138,"Large instances/25 items per cycle, 20-60 demand/450-15_inst0009.txt",664,optimal,42.3034,49265
+139,"Large instances/25 items per cycle, 20-60 demand/450-15_inst0010.txt",765,optimal,23.039,47857
+140,"Large instances/25 items per cycle, 20-80 demand/450-15_inst0001.txt",682,optimal,15.9222,41368
+141,"Large instances/25 items per cycle, 20-80 demand/450-15_inst0002.txt",664,optimal,110.3358,41204
+142,"Large instances/25 items per cycle, 20-80 demand/450-15_inst0003.txt",699,optimal,45.9439,35531
+143,"Large instances/25 items per cycle, 20-80 demand/450-15_inst0004.txt",755,optimal,46.7458,42406
+144,"Large instances/25 items per cycle, 20-80 demand/450-15_inst0005.txt",846,optimal,2.5318,49897
+145,"Large instances/25 items per cycle, 20-80 demand/450-15_inst0006.txt",674,optimal,6.5713,40987
+146,"Large instances/25 items per cycle, 20-80 demand/450-15_inst0007.txt",677,optimal,26.0067,40264
+147,"Large instances/25 items per cycle, 20-80 demand/450-15_inst0008.txt",740,optimal,21.7373,45297
+148,"Large instances/25 items per cycle, 20-80 demand/450-15_inst0009.txt",727,optimal,35.0617,37373
+149,"Large instances/25 items per cycle, 20-80 demand/450-15_inst0010.txt",903,optimal,87.5749,42013
+150,"Large instances/25 items per cycle, uniform demand/450-15_inst0001.txt",1059,optimal,22.2807,54933
+151,"Large instances/25 items per cycle, uniform demand/450-15_inst0002.txt",963,optimal,2.4838,48298
+152,"Large instances/25 items per cycle, uniform demand/450-15_inst0003.txt",1314,optimal,60.8565,54862
+153,"Large instances/25 items per cycle, uniform demand/450-15_inst0004.txt",963,optimal,27.872,53681
+154,"Large instances/25 items per cycle, uniform demand/450-15_inst0005.txt",954,optimal,37.1084,47480
+155,"Large instances/25 items per cycle, uniform demand/450-15_inst0006.txt",958,optimal,26.8318,52383
+156,"Large instances/25 items per cycle, uniform demand/450-15_inst0007.txt",1055,optimal,17.164,58880
+157,"Large instances/25 items per cycle, uniform demand/450-15_inst0008.txt",929,optimal,41.0392,47646
+158,"Large instances/25 items per cycle, uniform demand/450-15_inst0009.txt",853,optimal,52.8296,52126
+159,"Large instances/25 items per cycle, uniform demand/450-15_inst0010.txt",897,optimal,38.7575,49691
+470,Small instances/i25-t03-01.dat,823,optimal,2.63,3553
+471,Small instances/i25-t03-02.dat,920,optimal,1.8901,3761
+472,Small instances/i25-t03-03.dat,756,optimal,2.6258,3423
+473,Small instances/i25-t03-04.dat,799,optimal,2.2333,3332
+474,Small instances/i25-t03-05.dat,694,optimal,2.6366,3765
+475,Small instances/i25-t03-06.dat,894,optimal,1.8052,3429
+476,Small instances/i25-t03-07.dat,695,optimal,3.5305,3707
+477,Small instances/i25-t03-08.dat,641,optimal,1.3139,3879
+478,Small instances/i25-t03-09.dat,789,optimal,0.4323,3086
+479,Small instances/i25-t03-10.dat,729,optimal,2.7598,3504
+480,Small instances/i25-t06-01.dat,1808,optimal,16.9028,7024
+481,Small instances/i25-t06-02.dat,1604,optimal,3.3886,6661
+482,Small instances/i25-t06-03.dat,1527,optimal,9.5018,7048
+483,Small instances/i25-t06-04.dat,1868,optimal,15.1525,7036
+484,Small instances/i25-t06-05.dat,1925,optimal,8.3987,7361
+485,Small instances/i25-t06-06.dat,1610,optimal,26.615,7051
+486,Small instances/i25-t06-07.dat,1333,optimal,6.7382,6488
+487,Small instances/i25-t06-08.dat,1846,optimal,23.1662,6653
+488,Small instances/i25-t06-09.dat,1881,optimal,33.1207,7667
+489,Small instances/i25-t06-10.dat,1551,optimal,16.4588,7034
+490,Small instances/i25-t09-01.dat,2665,optimal,22.6007,10497
+491,Small instances/i25-t09-02.dat,2784,optimal,30.0029,10702
+492,Small instances/i25-t09-03.dat,2150,optimal,18.3549,11129
+493,Small instances/i25-t09-04.dat,2689,optimal,19.0674,10598
+494,Small instances/i25-t09-05.dat,2388,optimal,16.9035,11303
+495,Small instances/i25-t09-06.dat,2363,optimal,2.2637,10878
+496,Small instances/i25-t09-07.dat,2273,optimal,54.7571,10497
+497,Small instances/i25-t09-08.dat,2320,optimal,12.3933,10354
+498,Small instances/i25-t09-09.dat,2006,optimal,52.5646,11268
+499,Small instances/i25-t09-10.dat,2574,optimal,12.1762,10458
+504,Small instances/i25-t12-05.dat,3082,optimal,69.3051,13599
+505,Small instances/i25-t12-06.dat,2937,optimal,3.1568,13482
+508,Small instances/i25-t12-09.dat,3223,optimal,3.0592,14611
+509,Small instances/i25-t12-10.dat,3370,optimal,1.6356,13709
+520,Small instances/i50-t03-01.dat,1120,optimal,7.7588,6177
+521,Small instances/i50-t03-02.dat,1152,optimal,6.0312,6121
+522,Small instances/i50-t03-03.dat,1060,optimal,6.5607,6502
+523,Small instances/i50-t03-04.dat,980,optimal,6.3545,6613
+524,Small instances/i50-t03-05.dat,1214,optimal,4.1368,6326
+525,Small instances/i50-t03-06.dat,1046,optimal,16.4792,6727
+526,Small instances/i50-t03-07.dat,967,optimal,8.0639,6108
+527,Small instances/i50-t03-08.dat,1080,optimal,7.4041,6080
+528,Small instances/i50-t03-09.dat,1166,optimal,7.7643,6083
+529,Small instances/i50-t03-10.dat,1106,optimal,7.6132,6812
+570,Small instances/i75-t03-01.dat,1314,optimal,0.395,8687
+571,Small instances/i75-t03-02.dat,1310,optimal,6.3801,9025
+572,Small instances/i75-t03-03.dat,1159,optimal,5.7521,8502
+573,Small instances/i75-t03-04.dat,1383,optimal,7.9188,8546
+574,Small instances/i75-t03-05.dat,1350,optimal,6.7341,8888
+575,Small instances/i75-t03-06.dat,1156,optimal,6.3105,8379
+576,Small instances/i75-t03-07.dat,1304,optimal,5.2726,8414
+577,Small instances/i75-t03-08.dat,1390,optimal,6.369,8521
+578,Small instances/i75-t03-09.dat,1399,optimal,12.101,8169
+579,Small instances/i75-t03-10.dat,1396,optimal,3.4038,8581

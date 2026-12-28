@@ -1,0 +1,52 @@
+Running HiGHS 1.12.0 (git hash: 4f96ee8): Copyright (c) 2025 HiGHS under MIT licence terms
+MIP has 31149 rows; 93029 cols; 337636 nonzeros; 1185 integer variables (1185 binary)
+Coefficient ranges:
+  Matrix  [1e+00, 3e+02]
+  Cost    [2e+00, 6e+01]
+  Bound   [1e+00, 1e+00]
+  RHS     [1e+00, 2e+03]
+Presolving model
+22710 rows, 67773 cols, 240320 nonzeros  0s
+14698 rows, 59764 cols, 222548 nonzeros  0s
+12287 rows, 55847 cols, 208408 nonzeros  1s
+Presolve reductions: rows 12287(-18862); columns 55847(-37182); nonzeros 208408(-129228) 
+
+Solving MIP model with:
+   12287 rows
+   55847 cols (866 binary, 0 integer, 13 implied int., 54968 continuous, 0 domain fixed)
+   208408 nonzeros
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic;
+     I => Shifting; J => Feasibility jump; L => Sub-MIP; P => Empty MIP; R => Randomized rounding;
+     S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution; Y => HiGHS solution;
+     Z => ZI Round; l => Trivial lower; p => Trivial point; u => Trivial upper; z => Trivial zero
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   -22152          inf                  inf        0      0      0         0     1.9s
+         0       0         0   0.00%   1765.040462     inf                  inf        0      0      0     28536    11.0s
+ C       0       0         0   0.00%   1766.8          1780               0.74%       66      9     82     29481    16.9s
+ L       0       0         0   0.00%   1768            1768               0.00%       66      9     82     29516    17.5s
+         1       0         1 100.00%   1768            1768               0.00%       66      9     82     31136    17.5s
+
+Solving report
+  Status            Optimal
+  Primal bound      1768
+  Dual bound        1768
+  Gap               0%
+  P-D integral      0.00385910028822
+  Solution status   feasible
+                    1768 (objective)
+                    0 (bound viol.)
+                    0 (int. viol.)
+                    0 (row viol.)
+  Timing            17.52
+  Max sub-MIP depth 1
+  Nodes             1
+  Repair LPs        0
+  LP iterations     31136
+                    0 (strong br.)
+                    945 (separation)
+                    1620 (heuristics)
+144 0 1768 1767.9999999999995 17.9861

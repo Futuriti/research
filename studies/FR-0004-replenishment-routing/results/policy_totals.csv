@@ -1,0 +1,6 @@
+policy,stage_one,rerouted,difference,percent,minimum,maximum,wins
+lg_active,36138,35208,954,2.70961,6,44,40
+lg_demand,36490,35430,1176,3.31922,5,66,40
+rr_active,35588,35075,821,2.3407,6,37,40
+rr_demand,36591,35309,1055,2.98791,4,67,40
+local,36138,35079,825,2.35183,6,44,40

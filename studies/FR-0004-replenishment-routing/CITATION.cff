@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Please cite the preprint and identify the software version used."
+type: software
+title: "Exact replenishment routing on a sparse warehouse benchmark"
+version: "1.0.0"
+license: MIT
+date-released: "2026-12-28"
+doi: "10.5281/zenodo.25719181"
+url: "https://github.com/Futuriti/research/tree/FR-0004-v1.0.0/studies/FR-0004-replenishment-routing"
+authors:
+  - family-names: "Lepiarz"
+    given-names: "Przemysław"
+    affiliation: "Futuriti Research"
+    email: "research@futuriti.pl"
+    orcid: "https://orcid.org/0009-0005-2458-2994"
+preferred-citation:
+  type: generic
+  title: "Exact replenishment routing on a sparse warehouse benchmark"
+  authors:
+    - family-names: "Lepiarz"
+      given-names: "Przemysław"
+      affiliation: "Futuriti Research"
+      orcid: "https://orcid.org/0009-0005-2458-2994"
+  year: 2026
+  version: "1.0.0"
+  license: CC-BY-4.0
+  doi: "10.5281/zenodo.25719181"
+  notes: "Futuriti Research. FR-0004, preprint 1.0.0, 2026-12-28."

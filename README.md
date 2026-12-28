@@ -6,6 +6,29 @@ Futuriti Research is the applied research team within Futuriti, the company behi
 
 ## Research highlights
 
+### Warehouse replenishment · 1.51% less travel on the University of Bath benchmark
+
+When should a worker refill each slot to keep walking distance to a minimum? We found a minimum within numerical tolerances for 40 cases from the [2021 University of Bath dataset](https://doi.org/10.15125/BATH-00976). Total travel fell from 34,780 to **34,254 distance units**, a reduction of **526 units (1.51%)**. Travel fell in every case.
+
+We compared our plans with the shortest of four alternatives selected after the calculations for each case. We built those alternatives from the [method published by Çelik, Archetti and Süral in 2022](https://doi.org/10.1016/j.ejor.2021.11.056). The authors reported group results. Without their individual routes, we can compare plans directly only against our reconstruction.
+
+**How does it work?** A slot will run short before the third picking wave. If a worker already passes it during the second wave, an earlier refill can avoid a return trip. The plan checks available stock and spare cart capacity before moving the visit.
+
+**What else did we discover?** Two schedules can tie when visits follow a fixed order. Once the worker can change the order, one schedule may give a shorter route. A warehouse pilot should also track labor time, shortages and late waves.
+
+We conducted this independent study using synthetic data. We did not measure the effects of deployment in a working warehouse.
+
+**FR-0004** · Published 2026-12-28
+
+- [Study — Exact replenishment routing on a sparse warehouse benchmark](studies/FR-0004-replenishment-routing/)
+- [Paper (PDF)](studies/FR-0004-replenishment-routing/paper/SRRP-preprint.pdf)
+- [Code and reproduction instructions](studies/FR-0004-replenishment-routing/code/)
+- [Results and verification](studies/FR-0004-replenishment-routing/results/)
+- [Zenodo · DOI 10.5281/zenodo.25719181](https://doi.org/10.5281/zenodo.25719181)
+- Hexagon · Submission in preparation
+
+---
+
 ### Warehouse order picking · 10.16% shorter routes in a warehouse model developed by Zalando researchers
 
 Our algorithm reduced total travel distance by **10.16%** compared with the [best result Grosz and Schnaars reported in November 2026 for this benchmark](https://arxiv.org/pdf/2611.24529v1#page=27). We tested the medium warehouse model in a single picking phase, with up to 50 orders per batch.

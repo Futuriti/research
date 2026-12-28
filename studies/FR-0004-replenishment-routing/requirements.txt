@@ -1,0 +1,7 @@
+# Tested with CPython 3.14.3. Basic replay requires only the standard library.
+numpy==2.5.3
+scipy==1.18.1
+PyMuPDF==1.27.2.2
+reportlab==5.2.0
+# Optional second solver for the cutoff experiment
+pyscipopt==6.4.0

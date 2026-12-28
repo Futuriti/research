@@ -1,0 +1,621 @@
+id,name,cost,units,stops,min_stock,min_reserve,peak,Q,longest,L
+0,"Large instances/100 items per cycle, 20-40 demand/450-15_inst0001.txt",2973.0,60292,631,0,49,5996,6000,294.0,750
+1,"Large instances/100 items per cycle, 20-40 demand/450-15_inst0002.txt",3218.0,65138,712,0,50,5898,6000,360.0,750
+2,"Large instances/100 items per cycle, 20-40 demand/450-15_inst0003.txt",2638.0,59506,650,0,40,5977,6000,344.0,750
+3,"Large instances/100 items per cycle, 20-40 demand/450-15_inst0004.txt",3022.0,58410,616,0,34,5921,6000,411.0,750
+4,"Large instances/100 items per cycle, 20-40 demand/450-15_inst0005.txt",3054.0,59463,609,0,36,5948,6000,377.0,750
+5,"Large instances/100 items per cycle, 20-40 demand/450-15_inst0006.txt",2991.0,59722,615,0,36,5975,6000,403.0,750
+6,"Large instances/100 items per cycle, 20-40 demand/450-15_inst0007.txt",2970.0,60361,684,0,33,5438,6000,345.0,750
+7,"Large instances/100 items per cycle, 20-40 demand/450-15_inst0008.txt",2990.0,53924,622,0,31,5816,6000,302.0,750
+8,"Large instances/100 items per cycle, 20-40 demand/450-15_inst0009.txt",2874.0,55606,588,0,32,5788,6000,325.0,750
+9,"Large instances/100 items per cycle, 20-40 demand/450-15_inst0010.txt",2758.0,60595,700,0,43,5968,6000,351.0,750
+10,"Large instances/100 items per cycle, 20-60 demand/450-15_inst0001.txt",2726.0,61605,602,0,33,5873,6000,405.0,750
+11,"Large instances/100 items per cycle, 20-60 demand/450-15_inst0002.txt",2622.0,61618,707,0,40,5984,6000,396.0,750
+12,"Large instances/100 items per cycle, 20-60 demand/450-15_inst0003.txt",2837.0,64263,657,0,31,5870,6000,363.0,750
+13,"Large instances/100 items per cycle, 20-60 demand/450-15_inst0004.txt",2518.0,61122,583,0,37,5962,6000,419.0,750
+14,"Large instances/100 items per cycle, 20-60 demand/450-15_inst0005.txt",2711.0,59116,637,0,41,5432,6000,427.0,750
+15,"Large instances/100 items per cycle, 20-60 demand/450-15_inst0006.txt",2936.0,58755,618,0,38,5950,6000,349.0,750
+16,"Large instances/100 items per cycle, 20-60 demand/450-15_inst0007.txt",2858.0,68667,739,0,30,5977,6000,395.0,750
+17,"Large instances/100 items per cycle, 20-60 demand/450-15_inst0008.txt",2557.0,59708,688,0,34,5878,6000,394.0,750
+18,"Large instances/100 items per cycle, 20-60 demand/450-15_inst0009.txt",2796.0,58988,629,0,37,5957,6000,423.0,750
+19,"Large instances/100 items per cycle, 20-60 demand/450-15_inst0010.txt",2883.0,62386,665,0,39,5986,6000,392.0,750
+20,"Large instances/100 items per cycle, 20-80 demand/450-15_inst0001.txt",2561.0,64585,727,0,33,5921,6000,275.0,750
+21,"Large instances/100 items per cycle, 20-80 demand/450-15_inst0002.txt",2618.0,70370,721,0,38,5976,6000,435.0,750
+22,"Large instances/100 items per cycle, 20-80 demand/450-15_inst0003.txt",2714.0,60845,622,0,37,5907,6000,360.0,750
+23,"Large instances/100 items per cycle, 20-80 demand/450-15_inst0004.txt",2392.0,64302,588,0,48,5961,6000,352.0,750
+24,"Large instances/100 items per cycle, 20-80 demand/450-15_inst0005.txt",2691.0,63798,657,0,28,5866,6000,281.0,750
+25,"Large instances/100 items per cycle, 20-80 demand/450-15_inst0006.txt",2525.0,64000,643,0,39,5990,6000,244.0,750
+26,"Large instances/100 items per cycle, 20-80 demand/450-15_inst0007.txt",2452.0,64373,596,0,22,5948,6000,310.0,750
+27,"Large instances/100 items per cycle, 20-80 demand/450-15_inst0008.txt",2640.0,63426,657,0,31,5729,6000,358.0,750
+28,"Large instances/100 items per cycle, 20-80 demand/450-15_inst0009.txt",2485.0,67162,719,0,38,5938,6000,278.0,750
+29,"Large instances/100 items per cycle, 20-80 demand/450-15_inst0010.txt",2690.0,60304,635,0,33,5835,6000,336.0,750
+30,"Large instances/100 items per cycle, uniform demand/450-15_inst0001.txt",3302.0,57274,596,0,37,5998,6000,342.0,750
+31,"Large instances/100 items per cycle, uniform demand/450-15_inst0002.txt",3664.0,59768,615,0,42,5965,6000,405.0,750
+32,"Large instances/100 items per cycle, uniform demand/450-15_inst0003.txt",3230.0,54866,609,0,50,5606,6000,328.0,750
+33,"Large instances/100 items per cycle, uniform demand/450-15_inst0004.txt",3255.0,60156,677,0,46,5930,6000,329.0,750
+34,"Large instances/100 items per cycle, uniform demand/450-15_inst0005.txt",3229.0,55468,623,0,49,5969,6000,358.0,750
+35,"Large instances/100 items per cycle, uniform demand/450-15_inst0006.txt",3044.0,55653,585,0,48,5958,6000,377.0,750
+36,"Large instances/100 items per cycle, uniform demand/450-15_inst0007.txt",3230.0,57180,597,0,39,5989,6000,320.0,750
+37,"Large instances/100 items per cycle, uniform demand/450-15_inst0008.txt",3338.0,58289,703,0,18,5997,6000,387.0,750
+38,"Large instances/100 items per cycle, uniform demand/450-15_inst0009.txt",3459.0,57752,630,0,40,6000,6000,389.0,750
+39,"Large instances/100 items per cycle, uniform demand/450-15_inst0010.txt",3283.0,55393,606,0,36,5948,6000,334.0,750
+40,"Large instances/150 items per cycle, 20-40 demand/450-15_inst0001.txt",4143.0,99561,1070,0,33,8801,9000,441.0,1000
+41,"Large instances/150 items per cycle, 20-40 demand/450-15_inst0002.txt",4006.0,110943,1156,0,30,8812,9000,382.0,1000
+42,"Large instances/150 items per cycle, 20-40 demand/450-15_inst0003.txt",3811.0,92167,934,0,35,8922,9000,424.0,1000
+43,"Large instances/150 items per cycle, 20-40 demand/450-15_inst0004.txt",3879.0,99651,949,0,35,8987,9000,397.0,1000
+44,"Large instances/150 items per cycle, 20-40 demand/450-15_inst0005.txt",3918.0,96799,996,0,44,8727,9000,379.0,1000
+45,"Large instances/150 items per cycle, 20-40 demand/450-15_inst0006.txt",4034.0,100225,1017,0,34,8917,9000,369.0,1000
+46,"Large instances/150 items per cycle, 20-40 demand/450-15_inst0007.txt",3847.0,101487,996,0,45,8897,9000,403.0,1000
+47,"Large instances/150 items per cycle, 20-40 demand/450-15_inst0008.txt",4090.0,94191,958,0,29,8986,9000,425.0,1000
+48,"Large instances/150 items per cycle, 20-40 demand/450-15_inst0009.txt",3817.0,94351,993,0,31,8960,9000,400.0,1000
+49,"Large instances/150 items per cycle, 20-40 demand/450-15_inst0010.txt",4012.0,100159,1013,0,32,8987,9000,401.0,1000
+50,"Large instances/150 items per cycle, 20-60 demand/450-15_inst0001.txt",3804.0,95551,985,0,26,8980,9000,463.0,1000
+51,"Large instances/150 items per cycle, 20-60 demand/450-15_inst0002.txt",3712.0,102278,955,0,42,8985,9000,423.0,1000
+52,"Large instances/150 items per cycle, 20-60 demand/450-15_inst0003.txt",3656.0,91172,955,0,25,8988,9000,419.0,1000
+53,"Large instances/150 items per cycle, 20-60 demand/450-15_inst0004.txt",3638.0,97839,962,0,36,8983,9000,362.0,1000
+54,"Large instances/150 items per cycle, 20-60 demand/450-15_inst0005.txt",3805.0,95253,1007,0,40,8652,9000,369.0,1000
+55,"Large instances/150 items per cycle, 20-60 demand/450-15_inst0006.txt",3579.0,101603,928,0,44,8982,9000,379.0,1000
+56,"Large instances/150 items per cycle, 20-60 demand/450-15_inst0007.txt",3954.0,101519,988,0,34,8807,9000,411.0,1000
+57,"Large instances/150 items per cycle, 20-60 demand/450-15_inst0008.txt",3693.0,96250,949,0,37,8967,9000,434.0,1000
+58,"Large instances/150 items per cycle, 20-60 demand/450-15_inst0009.txt",3657.0,101665,1162,0,29,8933,9000,340.0,1000
+59,"Large instances/150 items per cycle, 20-60 demand/450-15_inst0010.txt",3910.0,97097,1005,0,33,8957,9000,422.0,1000
+60,"Large instances/150 items per cycle, 20-80 demand/450-15_inst0001.txt",3608.0,99308,942,0,24,8961,9000,409.0,1000
+61,"Large instances/150 items per cycle, 20-80 demand/450-15_inst0002.txt",3508.0,106039,1108,0,32,8994,9000,407.0,1000
+62,"Large instances/150 items per cycle, 20-80 demand/450-15_inst0003.txt",3416.0,92824,1061,0,26,8824,9000,305.0,1000
+63,"Large instances/150 items per cycle, 20-80 demand/450-15_inst0004.txt",3559.0,100333,927,0,39,8937,9000,348.0,1000
+64,"Large instances/150 items per cycle, 20-80 demand/450-15_inst0005.txt",3520.0,96806,909,0,33,8880,9000,363.0,1000
+65,"Large instances/150 items per cycle, 20-80 demand/450-15_inst0006.txt",3724.0,103772,1007,0,39,8922,9000,385.0,1000
+66,"Large instances/150 items per cycle, 20-80 demand/450-15_inst0007.txt",3639.0,104032,983,0,38,8987,9000,489.0,1000
+67,"Large instances/150 items per cycle, 20-80 demand/450-15_inst0008.txt",3447.0,98733,1044,0,36,8646,9000,365.0,1000
+68,"Large instances/150 items per cycle, 20-80 demand/450-15_inst0009.txt",3620.0,103612,1104,0,21,8768,9000,457.0,1000
+69,"Large instances/150 items per cycle, 20-80 demand/450-15_inst0010.txt",3445.0,97034,941,0,39,8970,9000,342.0,1000
+70,"Large instances/150 items per cycle, uniform demand/450-15_inst0001.txt",4889.0,101555,1047,0,25,8817,9000,455.0,1000
+71,"Large instances/150 items per cycle, uniform demand/450-15_inst0002.txt",4286.0,98806,979,0,30,8952,9000,356.0,1000
+72,"Large instances/150 items per cycle, uniform demand/450-15_inst0003.txt",4375.0,91001,931,0,35,8971,9000,443.0,1000
+73,"Large instances/150 items per cycle, uniform demand/450-15_inst0004.txt",4376.0,100164,1004,0,37,8998,9000,414.0,1000
+74,"Large instances/150 items per cycle, uniform demand/450-15_inst0005.txt",4537.0,96450,1055,0,32,8978,9000,405.0,1000
+75,"Large instances/150 items per cycle, uniform demand/450-15_inst0006.txt",4517.0,95869,988,0,36,8757,9000,400.0,1000
+76,"Large instances/150 items per cycle, uniform demand/450-15_inst0007.txt",4491.0,104058,974,0,43,8938,9000,357.0,1000
+77,"Large instances/150 items per cycle, uniform demand/450-15_inst0008.txt",4521.0,97481,969,0,30,8957,9000,404.0,1000
+78,"Large instances/150 items per cycle, uniform demand/450-15_inst0009.txt",4533.0,98231,1005,0,38,8990,9000,427.0,1000
+79,"Large instances/150 items per cycle, uniform demand/450-15_inst0010.txt",4346.0,103247,997,0,45,8999,9000,415.0,1000
+80,"Large instances/200 items per cycle, 20-40 demand/450-15_inst0001.txt",5110.0,135710,1376,0,28,11720,12000,406.0,1250
+81,"Large instances/200 items per cycle, 20-40 demand/450-15_inst0002.txt",5230.0,146661,1386,0,32,11902,12000,434.0,1250
+82,"Large instances/200 items per cycle, 20-40 demand/450-15_inst0003.txt",4867.0,132750,1420,0,32,11676,12000,407.0,1250
+83,"Large instances/200 items per cycle, 20-40 demand/450-15_inst0004.txt",5092.0,141359,1358,0,29,11968,12000,417.0,1250
+84,"Large instances/200 items per cycle, 20-40 demand/450-15_inst0005.txt",4733.0,135960,1344,0,31,11996,12000,431.0,1250
+85,"Large instances/200 items per cycle, 20-40 demand/450-15_inst0006.txt",4894.0,142909,1363,0,31,11953,12000,429.0,1250
+86,"Large instances/200 items per cycle, 20-40 demand/450-15_inst0007.txt",5144.0,147782,1564,0,37,11967,12000,441.0,1250
+87,"Large instances/200 items per cycle, 20-40 demand/450-15_inst0008.txt",5024.0,134061,1320,0,29,11939,12000,423.0,1250
+88,"Large instances/200 items per cycle, 20-40 demand/450-15_inst0009.txt",4963.0,136466,1372,0,28,11636,12000,419.0,1250
+89,"Large instances/200 items per cycle, 20-40 demand/450-15_inst0010.txt",5014.0,139554,1376,0,32,11960,12000,455.0,1250
+90,"Large instances/200 items per cycle, 20-60 demand/450-15_inst0001.txt",4638.0,135834,1314,0,26,11906,12000,473.0,1250
+91,"Large instances/200 items per cycle, 20-60 demand/450-15_inst0002.txt",4886.0,144252,1410,0,30,11699,12000,416.0,1250
+92,"Large instances/200 items per cycle, 20-60 demand/450-15_inst0003.txt",4624.0,124693,1365,0,30,11889,12000,449.0,1250
+93,"Large instances/200 items per cycle, 20-60 demand/450-15_inst0004.txt",4800.0,137678,1389,0,29,11653,12000,398.0,1250
+94,"Large instances/200 items per cycle, 20-60 demand/450-15_inst0005.txt",4944.0,135792,1384,0,37,11821,12000,449.0,1250
+95,"Large instances/200 items per cycle, 20-60 demand/450-15_inst0006.txt",4655.0,147577,1498,0,33,11993,12000,381.0,1250
+96,"Large instances/200 items per cycle, 20-60 demand/450-15_inst0007.txt",4675.0,147445,1460,0,26,11892,12000,376.0,1250
+97,"Large instances/200 items per cycle, 20-60 demand/450-15_inst0008.txt",4757.0,135131,1406,0,28,10894,12000,399.0,1250
+98,"Large instances/200 items per cycle, 20-60 demand/450-15_inst0009.txt",4707.0,132334,1359,0,28,11917,12000,414.0,1250
+99,"Large instances/200 items per cycle, 20-60 demand/450-15_inst0010.txt",4978.0,140539,1373,0,35,11916,12000,463.0,1250
+100,"Large instances/200 items per cycle, 20-80 demand/450-15_inst0001.txt",4522.0,143946,1540,0,33,11855,12000,380.0,1000
+101,"Large instances/200 items per cycle, 20-80 demand/450-15_inst0002.txt",4612.0,145671,1330,0,26,11991,12000,429.0,1000
+102,"Large instances/200 items per cycle, 20-80 demand/450-15_inst0003.txt",4590.0,129450,1306,0,36,10977,12000,420.0,1000
+103,"Large instances/200 items per cycle, 20-80 demand/450-15_inst0004.txt",4569.0,143524,1453,0,30,11963,12000,367.0,1000
+104,"Large instances/200 items per cycle, 20-80 demand/450-15_inst0005.txt",4648.0,136214,1420,0,32,11453,12000,419.0,1000
+105,"Large instances/200 items per cycle, 20-80 demand/450-15_inst0006.txt",4509.0,144684,1277,0,26,11973,12000,388.0,1000
+106,"Large instances/200 items per cycle, 20-80 demand/450-15_inst0007.txt",4664.0,142597,1408,0,18,11992,12000,473.0,1000
+107,"Large instances/200 items per cycle, 20-80 demand/450-15_inst0008.txt",4659.0,138950,1326,0,32,11614,12000,477.0,1000
+108,"Large instances/200 items per cycle, 20-80 demand/450-15_inst0009.txt",4634.0,136613,1306,0,21,11950,12000,391.0,1000
+109,"Large instances/200 items per cycle, 20-80 demand/450-15_inst0010.txt",4578.0,136042,1338,0,31,11840,12000,387.0,1000
+110,"Large instances/200 items per cycle, uniform demand/450-15_inst0001.txt",5250.0,136994,1303,0,34,11930,12000,435.0,1250
+111,"Large instances/200 items per cycle, uniform demand/450-15_inst0002.txt",5072.0,137785,1302,0,29,11958,12000,403.0,1250
+112,"Large instances/200 items per cycle, uniform demand/450-15_inst0003.txt",5051.0,141997,1406,0,16,11897,12000,402.0,1250
+113,"Large instances/200 items per cycle, uniform demand/450-15_inst0004.txt",5071.0,139417,1306,0,37,11922,12000,412.0,1250
+114,"Large instances/200 items per cycle, uniform demand/450-15_inst0005.txt",5210.0,140243,1320,0,40,11951,12000,403.0,1250
+115,"Large instances/200 items per cycle, uniform demand/450-15_inst0006.txt",5042.0,138139,1462,0,29,11945,12000,469.0,1250
+116,"Large instances/200 items per cycle, uniform demand/450-15_inst0007.txt",5283.0,138011,1323,0,23,11640,12000,399.0,1250
+117,"Large instances/200 items per cycle, uniform demand/450-15_inst0008.txt",5222.0,133391,1368,0,37,11967,12000,429.0,1250
+118,"Large instances/200 items per cycle, uniform demand/450-15_inst0009.txt",5245.0,132630,1283,0,22,11734,12000,436.0,1250
+119,"Large instances/200 items per cycle, uniform demand/450-15_inst0010.txt",5323.0,138853,1324,0,24,11917,12000,409.0,1250
+120,"Large instances/25 items per cycle, 20-40 demand/450-15_inst0001.txt",845.0,7305,100,0,60,1483,1500,230.0,500
+121,"Large instances/25 items per cycle, 20-40 demand/450-15_inst0002.txt",995.0,8627,109,0,55,1493,1500,245.0,500
+122,"Large instances/25 items per cycle, 20-40 demand/450-15_inst0003.txt",1149.0,7857,108,0,50,1407,1500,279.0,500
+123,"Large instances/25 items per cycle, 20-40 demand/450-15_inst0004.txt",736.0,7557,101,0,43,1478,1500,180.0,500
+124,"Large instances/25 items per cycle, 20-40 demand/450-15_inst0005.txt",714.0,6427,90,0,55,1470,1500,202.0,500
+125,"Large instances/25 items per cycle, 20-40 demand/450-15_inst0006.txt",734.0,6451,100,0,50,1421,1500,207.0,500
+126,"Large instances/25 items per cycle, 20-40 demand/450-15_inst0007.txt",754.0,7152,101,0,50,1432,1500,200.0,500
+127,"Large instances/25 items per cycle, 20-40 demand/450-15_inst0008.txt",927.0,6774,97,0,50,1486,1500,198.0,500
+128,"Large instances/25 items per cycle, 20-40 demand/450-15_inst0009.txt",919.0,8210,109,0,60,1486,1500,209.0,500
+129,"Large instances/25 items per cycle, 20-40 demand/450-15_inst0010.txt",850.0,6732,95,0,50,1456,1500,194.0,500
+130,"Large instances/25 items per cycle, 20-60 demand/450-15_inst0001.txt",880.0,10372,120,0,60,1466,1500,168.0,500
+131,"Large instances/25 items per cycle, 20-60 demand/450-15_inst0002.txt",871.0,10032,119,0,46,1465,1500,142.0,500
+132,"Large instances/25 items per cycle, 20-60 demand/450-15_inst0003.txt",720.0,7820,101,0,52,1485,1500,266.0,500
+133,"Large instances/25 items per cycle, 20-60 demand/450-15_inst0004.txt",876.0,9068,119,0,60,1491,1500,175.0,500
+134,"Large instances/25 items per cycle, 20-60 demand/450-15_inst0005.txt",835.0,10909,129,0,50,1485,1500,152.0,500
+135,"Large instances/25 items per cycle, 20-60 demand/450-15_inst0006.txt",808.0,7343,105,0,50,1284,1500,170.0,500
+136,"Large instances/25 items per cycle, 20-60 demand/450-15_inst0007.txt",1050.0,10558,136,0,42,1490,1500,183.0,500
+137,"Large instances/25 items per cycle, 20-60 demand/450-15_inst0008.txt",850.0,9201,124,0,50,1469,1500,244.0,500
+138,"Large instances/25 items per cycle, 20-60 demand/450-15_inst0009.txt",664.0,10296,105,1,55,1474,1500,143.0,500
+139,"Large instances/25 items per cycle, 20-60 demand/450-15_inst0010.txt",765.0,10778,116,0,55,1386,1500,147.0,500
+140,"Large instances/25 items per cycle, 20-80 demand/450-15_inst0001.txt",682.0,11917,133,0,50,1492,1500,269.0,500
+141,"Large instances/25 items per cycle, 20-80 demand/450-15_inst0002.txt",664.0,11342,128,0,55,1489,1500,237.0,500
+142,"Large instances/25 items per cycle, 20-80 demand/450-15_inst0003.txt",699.0,11315,120,0,39,1500,1500,163.0,500
+143,"Large instances/25 items per cycle, 20-80 demand/450-15_inst0004.txt",755.0,12009,143,0,60,1499,1500,273.0,500
+144,"Large instances/25 items per cycle, 20-80 demand/450-15_inst0005.txt",846.0,11652,157,0,53,1488,1500,180.0,500
+145,"Large instances/25 items per cycle, 20-80 demand/450-15_inst0006.txt",674.0,10150,115,0,60,1486,1500,177.0,500
+146,"Large instances/25 items per cycle, 20-80 demand/450-15_inst0007.txt",677.0,9649,115,0,42,1495,1500,293.0,500
+147,"Large instances/25 items per cycle, 20-80 demand/450-15_inst0008.txt",740.0,11480,144,0,50,1474,1500,139.0,500
+148,"Large instances/25 items per cycle, 20-80 demand/450-15_inst0009.txt",727.0,11690,141,0,55,1420,1500,120.0,500
+149,"Large instances/25 items per cycle, 20-80 demand/450-15_inst0010.txt",903.0,13490,151,0,60,1495,1500,178.0,500
+150,"Large instances/25 items per cycle, uniform demand/450-15_inst0001.txt",1059.0,7721,110,0,55,1425,1500,262.0,500
+151,"Large instances/25 items per cycle, uniform demand/450-15_inst0002.txt",963.0,6537,88,0,43,1470,1500,280.0,500
+152,"Large instances/25 items per cycle, uniform demand/450-15_inst0003.txt",1314.0,7330,105,0,50,1494,1500,261.0,500
+153,"Large instances/25 items per cycle, uniform demand/450-15_inst0004.txt",963.0,6772,91,0,55,1458,1500,238.0,500
+154,"Large instances/25 items per cycle, uniform demand/450-15_inst0005.txt",954.0,6710,94,0,60,1497,1500,219.0,500
+155,"Large instances/25 items per cycle, uniform demand/450-15_inst0006.txt",958.0,4918,91,0,50,1485,1500,307.0,500
+156,"Large instances/25 items per cycle, uniform demand/450-15_inst0007.txt",1055.0,7544,106,0,60,1467,1500,270.0,500
+157,"Large instances/25 items per cycle, uniform demand/450-15_inst0008.txt",929.0,5495,85,0,39,1481,1500,284.0,500
+158,"Large instances/25 items per cycle, uniform demand/450-15_inst0009.txt",853.0,5970,92,0,55,1494,1500,200.0,500
+159,"Large instances/25 items per cycle, uniform demand/450-15_inst0010.txt",897.0,5705,87,0,55,1434,1500,303.0,500
+160,"Large instances/250 items per cycle, 20-40 demand/450-15_inst0001.txt",5673.0,174526,1638,0,20,14920,15000,477.0,1500
+161,"Large instances/250 items per cycle, 20-40 demand/450-15_inst0002.txt",5813.0,185309,1770,0,33,14943,15000,464.0,1500
+162,"Large instances/250 items per cycle, 20-40 demand/450-15_inst0003.txt",5635.0,173160,1787,0,31,14840,15000,461.0,1500
+163,"Large instances/250 items per cycle, 20-40 demand/450-15_inst0004.txt",5897.0,179974,1745,0,27,14535,15000,445.0,1500
+164,"Large instances/250 items per cycle, 20-40 demand/450-15_inst0005.txt",5774.0,173215,1788,0,33,14681,15000,489.0,1500
+165,"Large instances/250 items per cycle, 20-40 demand/450-15_inst0006.txt",5667.0,188614,1953,0,24,14983,15000,432.0,1500
+166,"Large instances/250 items per cycle, 20-40 demand/450-15_inst0007.txt",5569.0,189833,1923,0,32,14982,15000,445.0,1500
+167,"Large instances/250 items per cycle, 20-40 demand/450-15_inst0008.txt",5812.0,181741,1988,0,20,14944,15000,478.0,1500
+168,"Large instances/250 items per cycle, 20-40 demand/450-15_inst0009.txt",5990.0,181294,2069,0,25,14961,15000,449.0,1500
+169,"Large instances/250 items per cycle, 20-40 demand/450-15_inst0010.txt",5791.0,188401,2022,0,32,14973,15000,447.0,1500
+170,"Large instances/250 items per cycle, 20-60 demand/450-15_inst0001.txt",5599.0,176728,1682,0,27,14949,15000,459.0,1500
+171,"Large instances/250 items per cycle, 20-60 demand/450-15_inst0002.txt",5555.0,184789,1680,0,23,14986,15000,426.0,1500
+172,"Large instances/250 items per cycle, 20-60 demand/450-15_inst0003.txt",5253.0,164159,1641,0,28,14680,15000,431.0,1500
+173,"Large instances/250 items per cycle, 20-60 demand/450-15_inst0004.txt",5344.0,179947,1674,0,30,14903,15000,445.0,1500
+174,"Large instances/250 items per cycle, 20-60 demand/450-15_inst0005.txt",5364.0,175258,1818,0,37,14784,15000,435.0,1500
+175,"Large instances/250 items per cycle, 20-60 demand/450-15_inst0006.txt",5541.0,182806,1699,0,29,14961,15000,471.0,1500
+176,"Large instances/250 items per cycle, 20-60 demand/450-15_inst0007.txt",5422.0,185877,1657,0,35,14969,15000,413.0,1500
+177,"Large instances/250 items per cycle, 20-60 demand/450-15_inst0008.txt",5660.0,175207,1725,0,35,14862,15000,448.0,1500
+178,"Large instances/250 items per cycle, 20-60 demand/450-15_inst0009.txt",5370.0,169224,1668,0,26,14637,15000,485.0,1500
+179,"Large instances/250 items per cycle, 20-60 demand/450-15_inst0010.txt",5457.0,170345,1667,0,31,14799,15000,435.0,1500
+180,"Large instances/250 items per cycle, 20-80 demand/450-15_inst0001.txt",5305.0,173790,1679,0,26,14817,15000,481.0,1000
+181,"Large instances/250 items per cycle, 20-80 demand/450-15_inst0002.txt",5163.0,185142,1749,0,25,14989,15000,437.0,1000
+182,"Large instances/250 items per cycle, 20-80 demand/450-15_inst0003.txt",5353.0,169619,1666,0,26,14843,15000,429.0,1000
+183,"Large instances/250 items per cycle, 20-80 demand/450-15_inst0004.txt",5604.0,181086,1669,0,34,14855,15000,463.0,1000
+184,"Large instances/250 items per cycle, 20-80 demand/450-15_inst0005.txt",5508.0,178522,1750,0,26,14871,15000,471.0,1000
+185,"Large instances/250 items per cycle, 20-80 demand/450-15_inst0006.txt",5851.0,182516,1798,0,36,15000,15000,485.0,1000
+186,"Large instances/250 items per cycle, 20-80 demand/450-15_inst0007.txt",5376.0,186172,1843,0,27,14900,15000,440.0,1000
+187,"Large instances/250 items per cycle, 20-80 demand/450-15_inst0008.txt",5472.0,176305,1763,0,32,14869,15000,447.0,1000
+188,"Large instances/250 items per cycle, 20-80 demand/450-15_inst0009.txt",5578.0,179871,2002,0,25,14407,15000,438.0,1000
+189,"Large instances/250 items per cycle, 20-80 demand/450-15_inst0010.txt",5462.0,185999,1960,0,29,14944,15000,449.0,1000
+190,"Large instances/250 items per cycle, uniform demand/450-15_inst0001.txt",6195.0,180114,1837,0,37,14989,15000,479.0,1500
+191,"Large instances/250 items per cycle, uniform demand/450-15_inst0002.txt",5880.0,177213,1627,0,34,14980,15000,463.0,1500
+192,"Large instances/250 items per cycle, uniform demand/450-15_inst0003.txt",5774.0,172530,1638,0,36,14991,15000,425.0,1500
+193,"Large instances/250 items per cycle, uniform demand/450-15_inst0004.txt",5953.0,183386,1748,0,30,14984,15000,464.0,1500
+194,"Large instances/250 items per cycle, uniform demand/450-15_inst0005.txt",5832.0,172917,1671,0,32,14872,15000,451.0,1500
+195,"Large instances/250 items per cycle, uniform demand/450-15_inst0006.txt",5850.0,184174,1668,0,27,14747,15000,427.0,1500
+196,"Large instances/250 items per cycle, uniform demand/450-15_inst0007.txt",5943.0,175617,1765,0,32,14967,15000,493.0,1500
+197,"Large instances/250 items per cycle, uniform demand/450-15_inst0008.txt",5799.0,173653,1638,0,26,14780,15000,479.0,1500
+198,"Large instances/250 items per cycle, uniform demand/450-15_inst0009.txt",5914.0,175717,1669,0,29,14920,15000,463.0,1500
+199,"Large instances/250 items per cycle, uniform demand/450-15_inst0010.txt",5991.0,175062,1966,0,33,14670,15000,483.0,1500
+200,"Large instances/300 items per cycle, 20-40 demand/450-15_inst0001.txt",6355.0,213261,2058,0,22,17966,18000,521.0,1750
+201,"Large instances/300 items per cycle, 20-40 demand/450-15_inst0002.txt",6379.0,225388,2150,0,30,17802,18000,483.0,1750
+202,"Large instances/300 items per cycle, 20-40 demand/450-15_inst0003.txt",6394.0,215093,2371,0,29,17735,18000,495.0,1750
+203,"Large instances/300 items per cycle, 20-40 demand/450-15_inst0004.txt",6209.0,227116,2277,0,29,17919,18000,470.0,1750
+204,"Large instances/300 items per cycle, 20-40 demand/450-15_inst0005.txt",6404.0,222442,2408,0,33,17837,18000,468.0,1750
+205,"Large instances/300 items per cycle, 20-40 demand/450-15_inst0006.txt",6506.0,220214,2146,0,24,17948,18000,490.0,1750
+206,"Large instances/300 items per cycle, 20-40 demand/450-15_inst0007.txt",6059.0,222461,2002,0,29,17631,18000,451.0,1750
+207,"Large instances/300 items per cycle, 20-40 demand/450-15_inst0008.txt",6439.0,213108,2092,0,24,17998,18000,505.0,1750
+208,"Large instances/300 items per cycle, 20-40 demand/450-15_inst0009.txt",6493.0,212453,2043,0,25,17769,18000,477.0,1750
+209,"Large instances/300 items per cycle, 20-40 demand/450-15_inst0010.txt",6283.0,212375,2082,0,27,17979,18000,511.0,1750
+210,"Large instances/300 items per cycle, 20-60 demand/450-15_inst0001.txt",5931.0,213357,1935,0,21,17917,18000,503.0,1750
+211,"Large instances/300 items per cycle, 20-60 demand/450-15_inst0002.txt",6532.0,213616,2138,0,37,17793,18000,505.0,1750
+212,"Large instances/300 items per cycle, 20-60 demand/450-15_inst0003.txt",6522.0,211094,2131,0,24,17751,18000,539.0,1750
+213,"Large instances/300 items per cycle, 20-60 demand/450-15_inst0004.txt",6194.0,219326,1974,0,30,18000,18000,475.0,1750
+214,"Large instances/300 items per cycle, 20-60 demand/450-15_inst0005.txt",6009.0,222462,2101,0,26,17990,18000,481.0,1750
+215,"Large instances/300 items per cycle, 20-60 demand/450-15_inst0006.txt",6133.0,219965,2030,0,28,17996,18000,527.0,1750
+216,"Large instances/300 items per cycle, 20-60 demand/450-15_inst0007.txt",6121.0,219916,1986,0,23,17987,18000,477.0,1750
+217,"Large instances/300 items per cycle, 20-60 demand/450-15_inst0008.txt",6291.0,217221,2031,0,21,17378,18000,493.0,1750
+218,"Large instances/300 items per cycle, 20-60 demand/450-15_inst0009.txt",6176.0,207641,2082,0,31,17768,18000,489.0,1750
+219,"Large instances/300 items per cycle, 20-60 demand/450-15_inst0010.txt",6331.0,213383,1999,0,32,17691,18000,503.0,1750
+220,"Large instances/300 items per cycle, 20-80 demand/450-15_inst0001.txt",6195.0,213082,1961,0,26,17928,18000,509.0,1000
+221,"Large instances/300 items per cycle, 20-80 demand/450-15_inst0002.txt",6142.0,228426,1948,0,20,17968,18000,472.0,1000
+222,"Large instances/300 items per cycle, 20-80 demand/450-15_inst0003.txt",6208.0,210734,2064,0,25,17990,18000,489.0,1000
+223,"Large instances/300 items per cycle, 20-80 demand/450-15_inst0004.txt",6142.0,218326,2049,0,29,17956,18000,475.0,1000
+224,"Large instances/300 items per cycle, 20-80 demand/450-15_inst0005.txt",6335.0,217308,2027,0,29,17871,18000,504.0,1000
+225,"Large instances/300 items per cycle, 20-80 demand/450-15_inst0006.txt",6114.0,228144,2295,0,24,17983,18000,469.0,1000
+226,"Large instances/300 items per cycle, 20-80 demand/450-15_inst0007.txt",6121.0,228059,2275,0,23,17998,18000,495.0,1000
+227,"Large instances/300 items per cycle, 20-80 demand/450-15_inst0008.txt",6101.0,218656,2087,0,35,17922,18000,483.0,1000
+228,"Large instances/300 items per cycle, 20-80 demand/450-15_inst0009.txt",6301.0,209384,2048,0,27,17864,18000,484.0,1000
+229,"Large instances/300 items per cycle, 20-80 demand/450-15_inst0010.txt",6161.0,220956,2012,0,36,17675,18000,497.0,1000
+230,"Large instances/300 items per cycle, uniform demand/450-15_inst0001.txt",6552.0,212771,2147,0,23,17987,18000,485.0,1750
+231,"Large instances/300 items per cycle, uniform demand/450-15_inst0002.txt",6810.0,208973,2222,0,17,17747,18000,503.0,1750
+232,"Large instances/300 items per cycle, uniform demand/450-15_inst0003.txt",6310.0,225164,2327,0,26,17978,18000,463.0,1750
+233,"Large instances/300 items per cycle, uniform demand/450-15_inst0004.txt",6391.0,216264,2081,0,31,17475,18000,475.0,1750
+234,"Large instances/300 items per cycle, uniform demand/450-15_inst0005.txt",6682.0,218501,2060,0,20,17971,18000,498.0,1750
+235,"Large instances/300 items per cycle, uniform demand/450-15_inst0006.txt",6812.0,225244,2431,0,34,17954,18000,493.0,1750
+236,"Large instances/300 items per cycle, uniform demand/450-15_inst0007.txt",6579.0,221792,2388,0,31,17797,18000,511.0,1750
+237,"Large instances/300 items per cycle, uniform demand/450-15_inst0008.txt",6356.0,219767,2159,0,28,17972,18000,465.0,1750
+238,"Large instances/300 items per cycle, uniform demand/450-15_inst0009.txt",6529.0,215228,2038,0,29,17845,18000,511.0,1750
+239,"Large instances/300 items per cycle, uniform demand/450-15_inst0010.txt",6555.0,225093,2061,0,28,17948,18000,485.0,1750
+240,"Large instances/50 items per cycle, 20-40 demand/450-15_inst0001.txt",1433.0,19840,240,0,49,2993,3000,278.0,500
+241,"Large instances/50 items per cycle, 20-40 demand/450-15_inst0002.txt",1617.0,22410,270,0,50,2978,3000,341.0,500
+242,"Large instances/50 items per cycle, 20-40 demand/450-15_inst0003.txt",1629.0,23655,270,0,41,2982,3000,338.0,500
+243,"Large instances/50 items per cycle, 20-40 demand/450-15_inst0004.txt",1554.0,20617,246,0,40,2815,3000,263.0,500
+244,"Large instances/50 items per cycle, 20-40 demand/450-15_inst0005.txt",1583.0,21872,269,0,55,2997,3000,395.0,500
+245,"Large instances/50 items per cycle, 20-40 demand/450-15_inst0006.txt",1722.0,22970,289,0,50,2933,3000,315.0,500
+246,"Large instances/50 items per cycle, 20-40 demand/450-15_inst0007.txt",1567.0,22941,288,0,50,2949,3000,235.0,500
+247,"Large instances/50 items per cycle, 20-40 demand/450-15_inst0008.txt",1610.0,22669,236,0,55,2974,3000,366.0,500
+248,"Large instances/50 items per cycle, 20-40 demand/450-15_inst0009.txt",1542.0,22245,295,0,41,2952,3000,252.0,500
+249,"Large instances/50 items per cycle, 20-40 demand/450-15_inst0010.txt",1715.0,22496,252,0,53,2987,3000,318.0,500
+250,"Large instances/50 items per cycle, 20-60 demand/450-15_inst0001.txt",1585.0,26963,283,0,55,2986,3000,293.0,500
+251,"Large instances/50 items per cycle, 20-60 demand/450-15_inst0002.txt",1609.0,24470,260,0,50,2856,3000,241.0,500
+252,"Large instances/50 items per cycle, 20-60 demand/450-15_inst0003.txt",1521.0,25181,304,0,49,2973,3000,280.0,500
+253,"Large instances/50 items per cycle, 20-60 demand/450-15_inst0004.txt",1602.0,26893,308,0,42,2999,3000,226.0,500
+254,"Large instances/50 items per cycle, 20-60 demand/450-15_inst0005.txt",1680.0,27510,325,0,32,3000,3000,232.0,500
+255,"Large instances/50 items per cycle, 20-60 demand/450-15_inst0006.txt",1589.0,24413,252,0,50,2950,3000,247.0,500
+256,"Large instances/50 items per cycle, 20-60 demand/450-15_inst0007.txt",1672.0,28393,340,0,37,2993,3000,255.0,500
+257,"Large instances/50 items per cycle, 20-60 demand/450-15_inst0008.txt",1552.0,24478,301,0,35,2997,3000,284.0,500
+258,"Large instances/50 items per cycle, 20-60 demand/450-15_inst0009.txt",1483.0,27234,307,0,39,2868,3000,327.0,500
+259,"Large instances/50 items per cycle, 20-60 demand/450-15_inst0010.txt",1408.0,24623,285,0,50,2998,3000,387.0,500
+260,"Large instances/50 items per cycle, 20-80 demand/450-15_inst0001.txt",1455.0,26881,321,0,48,2868,3000,326.0,500
+261,"Large instances/50 items per cycle, 20-80 demand/450-15_inst0002.txt",1319.0,27993,275,0,50,2887,3000,308.0,500
+262,"Large instances/50 items per cycle, 20-80 demand/450-15_inst0003.txt",1330.0,29199,300,0,39,2995,3000,243.0,500
+263,"Large instances/50 items per cycle, 20-80 demand/450-15_inst0004.txt",1359.0,30418,299,0,38,2977,3000,403.0,500
+264,"Large instances/50 items per cycle, 20-80 demand/450-15_inst0005.txt",1430.0,24910,281,0,44,2999,3000,280.0,500
+265,"Large instances/50 items per cycle, 20-80 demand/450-15_inst0006.txt",1431.0,28836,359,0,46,2973,3000,381.0,500
+266,"Large instances/50 items per cycle, 20-80 demand/450-15_inst0007.txt",1320.0,27342,277,0,34,2998,3000,348.0,500
+267,"Large instances/50 items per cycle, 20-80 demand/450-15_inst0008.txt",1369.0,27610,291,0,39,2971,3000,251.0,500
+268,"Large instances/50 items per cycle, 20-80 demand/450-15_inst0009.txt",1369.0,28350,324,0,43,2745,3000,338.0,500
+269,"Large instances/50 items per cycle, 20-80 demand/450-15_inst0010.txt",1372.0,27605,293,0,46,2889,3000,278.0,500
+270,"Large instances/50 items per cycle, uniform demand/450-15_inst0001.txt",1784.0,20081,253,0,41,2999,3000,351.0,500
+271,"Large instances/50 items per cycle, uniform demand/450-15_inst0002.txt",1840.0,20303,243,0,46,2739,3000,228.0,500
+272,"Large instances/50 items per cycle, uniform demand/450-15_inst0003.txt",1889.0,20865,254,0,50,2634,3000,315.0,500
+273,"Large instances/50 items per cycle, uniform demand/450-15_inst0004.txt",1843.0,20848,260,0,46,3000,3000,334.0,500
+274,"Large instances/50 items per cycle, uniform demand/450-15_inst0005.txt",1856.0,20861,270,0,49,2977,3000,331.0,500
+275,"Large instances/50 items per cycle, uniform demand/450-15_inst0006.txt",1743.0,19591,252,0,50,2906,3000,323.0,500
+276,"Large instances/50 items per cycle, uniform demand/450-15_inst0007.txt",1694.0,22840,243,0,50,2988,3000,308.0,500
+277,"Large instances/50 items per cycle, uniform demand/450-15_inst0008.txt",1876.0,19763,247,0,39,2990,3000,320.0,500
+278,"Large instances/50 items per cycle, uniform demand/450-15_inst0009.txt",1849.0,19510,253,0,40,2969,3000,347.0,500
+279,"Large instances/50 items per cycle, uniform demand/450-15_inst0010.txt",1879.0,20805,234,0,50,2953,3000,212.0,500
+280,"Large instances/75 items per cycle, 20-40 demand/450-15_inst0001.txt",2318.0,39221,419,0,39,3936,4500,300.0,750
+281,"Large instances/75 items per cycle, 20-40 demand/450-15_inst0002.txt",2270.0,36169,398,0,36,4276,4500,280.0,750
+282,"Large instances/75 items per cycle, 20-40 demand/450-15_inst0003.txt",2393.0,42042,435,0,50,4459,4500,308.0,750
+283,"Large instances/75 items per cycle, 20-40 demand/450-15_inst0004.txt",2204.0,39313,438,0,34,4381,4500,294.0,750
+284,"Large instances/75 items per cycle, 20-40 demand/450-15_inst0005.txt",2447.0,37344,437,0,34,4476,4500,351.0,750
+285,"Large instances/75 items per cycle, 20-40 demand/450-15_inst0006.txt",2396.0,38796,436,0,50,4492,4500,373.0,750
+286,"Large instances/75 items per cycle, 20-40 demand/450-15_inst0007.txt",2212.0,38137,428,0,60,4479,4500,309.0,750
+287,"Large instances/75 items per cycle, 20-40 demand/450-15_inst0008.txt",2281.0,45587,514,0,55,4471,4500,390.0,750
+288,"Large instances/75 items per cycle, 20-40 demand/450-15_inst0009.txt",2100.0,37849,425,0,44,4487,4500,416.0,750
+289,"Large instances/75 items per cycle, 20-40 demand/450-15_inst0010.txt",2480.0,39823,446,0,39,4499,4500,330.0,750
+290,"Large instances/75 items per cycle, 20-60 demand/450-15_inst0001.txt",2001.0,42677,427,0,37,4440,4500,438.0,750
+291,"Large instances/75 items per cycle, 20-60 demand/450-15_inst0002.txt",2080.0,46376,466,0,42,4483,4500,340.0,750
+292,"Large instances/75 items per cycle, 20-60 demand/450-15_inst0003.txt",2115.0,40443,450,0,40,4310,4500,277.0,750
+293,"Large instances/75 items per cycle, 20-60 demand/450-15_inst0004.txt",2238.0,43320,485,0,41,4352,4500,421.0,750
+294,"Large instances/75 items per cycle, 20-60 demand/450-15_inst0005.txt",2265.0,45172,501,0,30,4459,4500,398.0,750
+295,"Large instances/75 items per cycle, 20-60 demand/450-15_inst0006.txt",2150.0,40830,423,0,40,4472,4500,337.0,750
+296,"Large instances/75 items per cycle, 20-60 demand/450-15_inst0007.txt",2132.0,41838,445,0,42,4490,4500,289.0,750
+297,"Large instances/75 items per cycle, 20-60 demand/450-15_inst0008.txt",2046.0,38527,412,0,50,4191,4500,346.0,750
+298,"Large instances/75 items per cycle, 20-60 demand/450-15_inst0009.txt",2138.0,43377,496,0,37,4297,4500,437.0,750
+299,"Large instances/75 items per cycle, 20-60 demand/450-15_inst0010.txt",2067.0,40087,431,0,33,4485,4500,346.0,750
+300,"Large instances/75 items per cycle, 20-80 demand/450-15_inst0001.txt",1839.0,44410,452,0,35,4496,4500,355.0,750
+301,"Large instances/75 items per cycle, 20-80 demand/450-15_inst0002.txt",2131.0,45799,468,0,50,4435,4500,370.0,750
+302,"Large instances/75 items per cycle, 20-80 demand/450-15_inst0003.txt",1769.0,48717,441,0,18,4496,4500,229.0,750
+303,"Large instances/75 items per cycle, 20-80 demand/450-15_inst0004.txt",1982.0,47440,467,0,38,4494,4500,376.0,750
+304,"Large instances/75 items per cycle, 20-80 demand/450-15_inst0005.txt",2113.0,44252,501,0,38,4352,4500,370.0,750
+305,"Large instances/75 items per cycle, 20-80 demand/450-15_inst0006.txt",2121.0,44572,447,0,31,4482,4500,307.0,750
+306,"Large instances/75 items per cycle, 20-80 demand/450-15_inst0007.txt",1932.0,44167,447,0,33,4470,4500,257.0,750
+307,"Large instances/75 items per cycle, 20-80 demand/450-15_inst0008.txt",1758.0,42275,474,0,27,4497,4500,347.0,750
+308,"Large instances/75 items per cycle, 20-80 demand/450-15_inst0009.txt",1959.0,42692,447,0,26,4008,4500,325.0,750
+309,"Large instances/75 items per cycle, 20-80 demand/450-15_inst0010.txt",1941.0,47509,449,0,24,4413,4500,237.0,750
+310,"Large instances/75 items per cycle, uniform demand/450-15_inst0001.txt",2710.0,38020,434,0,37,4400,4500,280.0,750
+311,"Large instances/75 items per cycle, uniform demand/450-15_inst0002.txt",2581.0,40276,446,0,50,4432,4500,344.0,750
+312,"Large instances/75 items per cycle, uniform demand/450-15_inst0003.txt",2646.0,36139,424,0,48,4164,4500,388.0,750
+313,"Large instances/75 items per cycle, uniform demand/450-15_inst0004.txt",2386.0,35630,404,0,55,4470,4500,317.0,750
+314,"Large instances/75 items per cycle, uniform demand/450-15_inst0005.txt",2587.0,38075,424,0,50,4497,4500,375.0,750
+315,"Large instances/75 items per cycle, uniform demand/450-15_inst0006.txt",2646.0,37028,428,0,50,4468,4500,375.0,750
+316,"Large instances/75 items per cycle, uniform demand/450-15_inst0007.txt",2709.0,39166,436,0,43,4390,4500,358.0,750
+317,"Large instances/75 items per cycle, uniform demand/450-15_inst0008.txt",2659.0,34652,398,0,50,4423,4500,398.0,750
+318,"Large instances/75 items per cycle, uniform demand/450-15_inst0009.txt",2487.0,35216,426,0,41,4401,4500,347.0,750
+319,"Large instances/75 items per cycle, uniform demand/450-15_inst0010.txt",2712.0,41326,471,0,60,4156,4500,351.0,750
+320,Small instances/i100-t03-01.dat,1460.0,12477,137,0,33,5974,6000,634.0,750
+321,Small instances/i100-t03-02.dat,1534.0,14315,141,0,60,5994,6000,654.0,750
+322,Small instances/i100-t03-03.dat,1561.0,13597,138,0,36,5993,6000,716.0,750
+323,Small instances/i100-t03-04.dat,1420.0,13160,132,0,52,5997,6000,676.0,750
+324,Small instances/i100-t03-05.dat,1400.0,11922,128,0,38,5990,6000,750.0,750
+325,Small instances/i100-t03-06.dat,1469.0,12787,140,0,33,6000,6000,683.0,750
+326,Small instances/i100-t03-07.dat,1607.0,13486,149,0,32,5986,6000,712.0,750
+327,Small instances/i100-t03-08.dat,1605.0,13841,147,0,31,5998,6000,688.0,750
+328,Small instances/i100-t03-09.dat,1538.0,12892,127,0,43,5974,6000,655.0,750
+329,Small instances/i100-t03-10.dat,1504.0,13889,143,0,33,5983,6000,653.0,750
+330,Small instances/i100-t06-01.dat,2886.0,26374,235,0,40,5986,6000,659.0,750
+331,Small instances/i100-t06-02.dat,2796.0,27160,243,0,44,5990,6000,609.0,750
+332,Small instances/i100-t06-03.dat,3170.0,27624,263,0,33,5996,6000,681.0,750
+333,Small instances/i100-t06-04.dat,3128.0,29856,270,0,32,5998,6000,717.0,750
+334,Small instances/i100-t06-05.dat,3079.0,27365,261,0,29,5999,6000,659.0,750
+335,Small instances/i100-t06-06.dat,2880.0,27157,248,0,29,5998,6000,648.0,750
+336,Small instances/i100-t06-07.dat,3076.0,28669,262,0,24,5991,6000,659.0,750
+337,Small instances/i100-t06-08.dat,3054.0,26941,245,0,28,6000,6000,694.0,750
+338,Small instances/i100-t06-09.dat,2847.0,26600,226,0,26,5981,6000,672.0,750
+339,Small instances/i100-t06-10.dat,3341.0,25986,272,0,37,5993,6000,748.0,750
+340,Small instances/i100-t09-01.dat,5219.0,43610,419,0,30,5993,6000,712.0,750
+341,Small instances/i100-t09-02.dat,4704.0,45281,403,0,25,5995,6000,661.0,750
+342,Small instances/i100-t09-03.dat,4466.0,39824,375,0,26,5997,6000,708.0,750
+343,Small instances/i100-t09-04.dat,4740.0,43147,400,0,30,5981,6000,671.0,750
+344,Small instances/i100-t09-05.dat,4950.0,43834,416,0,27,5991,6000,709.0,750
+345,Small instances/i100-t09-06.dat,4363.0,40879,382,0,32,5964,6000,624.0,750
+346,Small instances/i100-t09-07.dat,4997.0,44706,400,0,31,5987,6000,679.0,750
+347,Small instances/i100-t09-08.dat,4454.0,42048,364,0,40,5988,6000,639.0,750
+348,Small instances/i100-t09-09.dat,4728.0,41076,391,0,23,5962,6000,666.0,750
+349,Small instances/i100-t09-10.dat,5295.0,44646,433,0,36,5992,6000,721.0,750
+350,Small instances/i100-t12-01.dat,6779.0,56645,561,0,27,5988,6000,738.0,750
+351,Small instances/i100-t12-02.dat,6411.0,60250,558,0,27,5994,6000,641.0,750
+352,Small instances/i100-t12-03.dat,6264.0,57367,527,0,28,6000,6000,675.0,750
+353,Small instances/i100-t12-04.dat,6424.0,60801,559,0,40,5994,6000,687.0,750
+354,Small instances/i100-t12-05.dat,5935.0,58536,500,0,27,5988,6000,618.0,750
+355,Small instances/i100-t12-06.dat,6296.0,61879,548,0,39,5999,6000,639.0,750
+356,Small instances/i100-t12-07.dat,6071.0,59723,526,0,43,5999,6000,621.0,750
+357,Small instances/i100-t12-08.dat,5990.0,56034,522,0,25,5982,6000,616.0,750
+358,Small instances/i100-t12-09.dat,6828.0,60872,568,0,30,6000,6000,733.0,750
+359,Small instances/i100-t12-10.dat,6169.0,54675,506,0,39,5986,6000,651.0,750
+360,Small instances/i100-t15-01.dat,7604.0,77364,643,0,26,5981,6000,645.0,750
+361,Small instances/i100-t15-02.dat,7316.0,75425,675,0,23,5996,6000,653.0,750
+362,Small instances/i100-t15-03.dat,7455.0,81536,663,0,31,6000,6000,605.0,750
+363,Small instances/i100-t15-04.dat,7467.0,80246,641,0,22,5994,6000,629.0,750
+364,Small instances/i100-t15-05.dat,8866.0,80897,718,0,27,6000,6000,689.0,750
+365,Small instances/i100-t15-06.dat,8569.0,80091,691,0,27,5996,6000,684.0,750
+366,Small instances/i100-t15-07.dat,8688.0,74845,700,0,24,5985,6000,691.0,750
+367,Small instances/i100-t15-08.dat,7669.0,75394,684,0,26,5998,6000,632.0,750
+368,Small instances/i100-t15-09.dat,7449.0,75476,683,0,23,5992,6000,630.0,750
+369,Small instances/i100-t15-10.dat,8627.0,74917,644,0,34,5966,6000,708.0,750
+370,Small instances/i125-t03-01.dat,1671.0,18056,189,0,52,7444,7500,711.0,1000
+371,Small instances/i125-t03-02.dat,1735.0,17320,173,0,36,7498,7500,759.0,1000
+372,Small instances/i125-t03-03.dat,1643.0,17157,177,0,33,7495,7500,753.0,1000
+373,Small instances/i125-t03-04.dat,1608.0,15252,168,0,23,7476,7500,809.0,1000
+374,Small instances/i125-t03-05.dat,1706.0,17021,179,0,33,7490,7500,832.0,1000
+375,Small instances/i125-t03-06.dat,1773.0,15998,178,0,32,7475,7500,805.0,1000
+376,Small instances/i125-t03-07.dat,1753.0,17435,183,0,31,7486,7500,750.0,1000
+377,Small instances/i125-t03-08.dat,1682.0,16455,166,0,43,7484,7500,745.0,1000
+378,Small instances/i125-t03-09.dat,1628.0,16303,169,0,33,7490,7500,727.0,1000
+379,Small instances/i125-t03-10.dat,1666.0,16866,185,0,24,7496,7500,774.0,1000
+380,Small instances/i125-t06-01.dat,2998.0,32041,305,0,27,7494,7500,737.0,1000
+381,Small instances/i125-t06-02.dat,3211.0,34973,305,0,29,7498,7500,711.0,1000
+382,Small instances/i125-t06-03.dat,3342.0,34328,340,0,26,7499,7500,735.0,1000
+383,Small instances/i125-t06-04.dat,3511.0,36926,342,0,31,7499,7500,766.0,1000
+384,Small instances/i125-t06-05.dat,3086.0,34870,313,0,27,7463,7500,666.0,1000
+385,Small instances/i125-t06-06.dat,3297.0,34749,339,0,29,7497,7500,719.0,1000
+386,Small instances/i125-t06-07.dat,3309.0,34729,320,0,24,7500,7500,717.0,1000
+387,Small instances/i125-t06-08.dat,3035.0,36222,323,0,38,7500,7500,665.0,1000
+388,Small instances/i125-t06-09.dat,3635.0,32862,337,0,26,7497,7500,803.0,1000
+389,Small instances/i125-t06-10.dat,3341.0,36842,333,0,28,7496,7500,697.0,1000
+390,Small instances/i125-t09-01.dat,5013.0,54795,521,0,25,7475,7500,725.0,1000
+391,Small instances/i125-t09-02.dat,5002.0,54015,485,0,34,7495,7500,727.0,1000
+392,Small instances/i125-t09-03.dat,4976.0,49663,463,0,26,7424,7500,810.0,1000
+393,Small instances/i125-t09-04.dat,5132.0,52539,501,0,30,7499,7500,721.0,1000
+394,Small instances/i125-t09-05.dat,4757.0,48442,474,0,29,7289,7500,725.0,1000
+395,Small instances/i125-t09-06.dat,4926.0,57060,521,0,30,7497,7500,697.0,1000
+396,Small instances/i125-t09-07.dat,4826.0,51785,467,0,40,7490,7500,667.0,1000
+397,Small instances/i125-t09-08.dat,5255.0,54212,520,0,23,7489,7500,717.0,1000
+398,Small instances/i125-t09-09.dat,5019.0,53044,541,0,37,7496,7500,755.0,1000
+399,Small instances/i125-t09-10.dat,5590.0,54172,558,0,29,7498,7500,775.0,1000
+400,Small instances/i125-t12-01.dat,7130.0,77381,681,0,37,7493,7500,773.0,1000
+401,Small instances/i125-t12-02.dat,6545.0,68198,666,0,33,7428,7500,710.0,1000
+402,Small instances/i125-t12-03.dat,7003.0,74241,695,0,40,7499,7500,769.0,1000
+403,Small instances/i125-t12-04.dat,6786.0,70623,692,0,27,7433,7500,722.0,1000
+404,Small instances/i125-t12-05.dat,6667.0,76639,684,0,38,7486,7500,697.0,1000
+405,Small instances/i125-t12-06.dat,6873.0,74320,736,0,35,7498,7500,717.0,1000
+406,Small instances/i125-t12-07.dat,7238.0,78252,748,0,35,7496,7500,734.0,1000
+407,Small instances/i125-t12-08.dat,7369.0,76715,716,0,30,7497,7500,768.0,1000
+408,Small instances/i125-t12-09.dat,6697.0,72019,629,0,34,7500,7500,733.0,1000
+409,Small instances/i125-t12-10.dat,6613.0,75316,637,0,24,7486,7500,713.0,1000
+410,Small instances/i125-t15-01.dat,8582.0,97301,867,0,26,7496,7500,731.0,1000
+411,Small instances/i125-t15-02.dat,8511.0,88768,868,0,33,7481,7500,723.0,1000
+412,Small instances/i125-t15-03.dat,8314.0,93156,915,0,23,7494,7500,710.0,1000
+413,Small instances/i125-t15-04.dat,8513.0,101516,880,0,22,7497,7500,711.0,1000
+414,Small instances/i125-t15-05.dat,9326.0,94456,883,0,27,7496,7500,824.0,1000
+415,Small instances/i125-t15-06.dat,9421.0,94855,835,0,24,7495,7500,769.0,1000
+416,Small instances/i125-t15-07.dat,8386.0,90614,865,0,26,7498,7500,722.0,1000
+417,Small instances/i125-t15-08.dat,8365.0,92810,892,0,23,7462,7500,692.0,1000
+418,Small instances/i125-t15-09.dat,9209.0,95412,868,0,27,7486,7500,713.0,1000
+419,Small instances/i125-t15-10.dat,8603.0,94448,884,0,30,7492,7500,746.0,1000
+420,Small instances/i150-t03-01.dat,1831.0,20557,203,0,21,8993,9000,765.0,1000
+421,Small instances/i150-t03-02.dat,1716.0,19696,197,0,33,8978,9000,749.0,1000
+422,Small instances/i150-t03-03.dat,1833.0,19528,212,0,32,8989,9000,881.0,1000
+423,Small instances/i150-t03-04.dat,1872.0,20442,223,0,33,9000,9000,836.0,1000
+424,Small instances/i150-t03-05.dat,1883.0,19469,217,0,32,8999,9000,817.0,1000
+425,Small instances/i150-t03-06.dat,1792.0,20775,218,0,31,8983,9000,781.0,1000
+426,Small instances/i150-t03-07.dat,1812.0,18927,191,0,40,8995,9000,765.0,1000
+427,Small instances/i150-t03-08.dat,1748.0,19284,209,0,28,8996,9000,794.0,1000
+428,Small instances/i150-t03-09.dat,1864.0,20616,236,0,30,8971,9000,791.0,1000
+429,Small instances/i150-t03-10.dat,1767.0,20074,211,0,40,8990,9000,843.0,1000
+430,Small instances/i150-t06-01.dat,3183.0,38320,351,0,30,8982,9000,793.0,1000
+431,Small instances/i150-t06-02.dat,3613.0,41700,428,0,26,8999,9000,765.0,1000
+432,Small instances/i150-t06-03.dat,3436.0,40750,358,0,27,9000,9000,765.0,1000
+433,Small instances/i150-t06-04.dat,3461.0,40473,395,0,28,8994,9000,753.0,1000
+434,Small instances/i150-t06-05.dat,3588.0,44072,421,0,24,8998,9000,771.0,1000
+435,Small instances/i150-t06-06.dat,3649.0,44004,386,0,31,8999,9000,782.0,1000
+436,Small instances/i150-t06-07.dat,3343.0,38990,367,0,29,8965,9000,787.0,1000
+437,Small instances/i150-t06-08.dat,3186.0,40902,396,0,31,8982,9000,727.0,1000
+438,Small instances/i150-t06-09.dat,3750.0,38880,408,0,34,8997,9000,880.0,1000
+439,Small instances/i150-t06-10.dat,3568.0,40970,388,0,23,9000,9000,774.0,1000
+440,Small instances/i150-t09-01.dat,5349.0,62858,619,0,26,8997,9000,803.0,1000
+441,Small instances/i150-t09-02.dat,5395.0,64941,613,0,30,8988,9000,762.0,1000
+442,Small instances/i150-t09-03.dat,5502.0,67956,642,0,27,8994,9000,777.0,1000
+443,Small instances/i150-t09-04.dat,5780.0,62729,638,0,28,8998,9000,872.0,1000
+444,Small instances/i150-t09-05.dat,5635.0,64790,610,0,31,8988,9000,904.0,1000
+445,Small instances/i150-t09-06.dat,5262.0,63929,596,0,40,8890,9000,735.0,1000
+446,Small instances/i150-t09-07.dat,5656.0,65265,614,0,37,8986,9000,800.0,1000
+447,Small instances/i150-t09-08.dat,5691.0,64732,607,0,23,8954,9000,769.0,1000
+448,Small instances/i150-t09-09.dat,5432.0,65338,645,0,29,8982,9000,790.0,1000
+449,Small instances/i150-t09-10.dat,5772.0,63871,640,0,33,8995,9000,819.0,1000
+450,Small instances/i150-t12-01.dat,7660.0,88975,870,0,28,8993,9000,831.0,1000
+451,Small instances/i150-t12-02.dat,6748.0,81666,806,0,29,8922,9000,761.0,1000
+452,Small instances/i150-t12-03.dat,7570.0,91409,857,0,40,9000,9000,818.0,1000
+453,Small instances/i150-t12-04.dat,7165.0,91371,825,0,39,8972,9000,701.0,1000
+454,Small instances/i150-t12-05.dat,7455.0,89683,897,0,30,8988,9000,757.0,1000
+455,Small instances/i150-t12-06.dat,7658.0,86850,847,0,32,8999,9000,826.0,1000
+456,Small instances/i150-t12-07.dat,7119.0,81959,837,0,32,8994,9000,731.0,1000
+457,Small instances/i150-t12-08.dat,7094.0,88208,754,0,34,8888,9000,757.0,1000
+458,Small instances/i150-t12-09.dat,6943.0,91977,802,0,28,8995,9000,747.0,1000
+459,Small instances/i150-t12-10.dat,6797.0,86649,797,0,31,8984,9000,743.0,1000
+460,Small instances/i150-t15-01.dat,9196.0,115686,1034,0,26,8996,9000,741.0,1000
+461,Small instances/i150-t15-02.dat,10107.0,110387,1102,0,33,8880,9000,792.0,1000
+462,Small instances/i150-t15-03.dat,9781.0,112961,982,0,26,8987,9000,795.0,1000
+463,Small instances/i150-t15-04.dat,9216.0,122698,1101,0,22,8996,9000,771.0,1000
+464,Small instances/i150-t15-05.dat,9779.0,112805,1087,0,27,8998,9000,853.0,1000
+465,Small instances/i150-t15-06.dat,9814.0,112888,1065,0,24,8999,9000,809.0,1000
+466,Small instances/i150-t15-07.dat,9625.0,109426,1111,0,28,8995,9000,841.0,1000
+467,Small instances/i150-t15-08.dat,9013.0,111001,1028,0,23,8995,9000,761.0,1000
+468,Small instances/i150-t15-09.dat,9684.0,114424,1049,0,27,8998,9000,805.0,1000
+469,Small instances/i150-t15-10.dat,9126.0,113505,1015,0,30,8993,9000,754.0,1000
+470,Small instances/i25-t03-01.dat,823.0,3283,36,0,41,1493,1500,407.0,500
+471,Small instances/i25-t03-02.dat,920.0,2960,34,0,44,1448,1500,407.0,500
+472,Small instances/i25-t03-03.dat,756.0,3323,33,0,72,1473,1500,356.0,500
+473,Small instances/i25-t03-04.dat,799.0,3255,33,0,52,1497,1500,330.0,500
+474,Small instances/i25-t03-05.dat,694.0,3564,37,0,84,1472,1500,289.0,500
+475,Small instances/i25-t03-06.dat,894.0,3273,37,0,51,1482,1500,419.0,500
+476,Small instances/i25-t03-07.dat,695.0,3449,30,0,56,1500,1500,306.0,500
+477,Small instances/i25-t03-08.dat,641.0,2208,24,0,48,1412,1500,397.0,500
+478,Small instances/i25-t03-09.dat,789.0,2753,32,0,35,1488,1500,403.0,500
+479,Small instances/i25-t03-10.dat,729.0,3276,34,0,64,1467,1500,318.0,500
+480,Small instances/i25-t06-01.dat,1808.0,7624,79,0,33,1495,1500,355.0,500
+481,Small instances/i25-t06-02.dat,1604.0,6311,70,0,55,1473,1500,367.0,500
+482,Small instances/i25-t06-03.dat,1527.0,5510,70,0,40,1468,1500,380.0,500
+483,Small instances/i25-t06-04.dat,1868.0,7491,71,0,76,1496,1500,387.0,500
+484,Small instances/i25-t06-05.dat,1925.0,7858,82,0,37,1497,1500,372.0,500
+485,Small instances/i25-t06-06.dat,1610.0,8288,76,0,33,1498,1500,297.0,500
+486,Small instances/i25-t06-07.dat,1333.0,6188,65,0,60,1499,1500,354.0,500
+487,Small instances/i25-t06-08.dat,1846.0,7920,89,0,40,1499,1500,378.0,500
+488,Small instances/i25-t06-09.dat,1881.0,7777,84,0,62,1497,1500,371.0,500
+489,Small instances/i25-t06-10.dat,1551.0,7045,73,0,31,1490,1500,326.0,500
+490,Small instances/i25-t09-01.dat,2665.0,10563,118,0,66,1496,1500,381.0,500
+491,Small instances/i25-t09-02.dat,2784.0,10850,108,0,49,1485,1500,393.0,500
+492,Small instances/i25-t09-03.dat,2150.0,11302,91,0,38,1498,1500,338.0,500
+493,Small instances/i25-t09-04.dat,2689.0,10792,114,0,41,1498,1500,363.0,500
+494,Small instances/i25-t09-05.dat,2388.0,9889,100,0,26,1493,1500,343.0,500
+495,Small instances/i25-t09-06.dat,2363.0,10010,90,0,60,1487,1500,371.0,500
+496,Small instances/i25-t09-07.dat,2273.0,10653,86,0,40,1498,1500,361.0,500
+497,Small instances/i25-t09-08.dat,2320.0,10395,102,0,40,1495,1500,337.0,500
+498,Small instances/i25-t09-09.dat,2006.0,10108,95,0,29,1494,1500,325.0,500
+499,Small instances/i25-t09-10.dat,2574.0,10083,94,0,44,1491,1500,433.0,500
+500,Small instances/i25-t12-01.dat,3278.0,15298,144,0,64,1497,1500,324.0,500
+501,Small instances/i25-t12-02.dat,3543.0,15340,144,0,60,1495,1500,413.0,500
+502,Small instances/i25-t12-03.dat,3649.0,15489,137,0,44,1498,1500,369.0,500
+503,Small instances/i25-t12-04.dat,3747.0,14841,143,0,40,1499,1500,401.0,500
+504,Small instances/i25-t12-05.dat,3082.0,13867,139,0,28,1498,1500,355.0,500
+505,Small instances/i25-t12-06.dat,2937.0,13332,126,0,36,1496,1500,357.0,500
+506,Small instances/i25-t12-07.dat,3008.0,15622,154,0,29,1496,1500,290.0,500
+507,Small instances/i25-t12-08.dat,2861.0,15476,125,0,44,1493,1500,295.0,500
+508,Small instances/i25-t12-09.dat,3223.0,14494,133,0,39,1494,1500,352.0,500
+509,Small instances/i25-t12-10.dat,3370.0,13438,131,0,52,1464,1500,404.0,500
+510,Small instances/i25-t15-01.dat,3919.0,20492,163,0,51,1491,1500,349.0,500
+511,Small instances/i25-t15-02.dat,4001.0,15748,161,0,31,1443,1500,381.0,500
+512,Small instances/i25-t15-03.dat,3409.0,18805,165,0,56,1500,1500,330.0,500
+513,Small instances/i25-t15-04.dat,4282.0,20166,177,0,38,1497,1500,333.0,500
+514,Small instances/i25-t15-05.dat,3813.0,20128,188,0,46,1497,1500,330.0,500
+515,Small instances/i25-t15-06.dat,3660.0,17736,171,0,36,1499,1500,321.0,500
+516,Small instances/i25-t15-07.dat,4735.0,18801,198,0,76,1489,1500,392.0,500
+517,Small instances/i25-t15-08.dat,4486.0,18608,175,0,44,1500,1500,375.0,500
+518,Small instances/i25-t15-09.dat,3693.0,17236,158,0,55,1500,1500,295.0,500
+519,Small instances/i25-t15-10.dat,3655.0,17600,159,0,22,1499,1500,346.0,500
+520,Small instances/i50-t03-01.dat,1120.0,6113,64,0,40,2974,3000,441.0,500
+521,Small instances/i50-t03-02.dat,1152.0,6211,67,0,24,2975,3000,467.0,500
+522,Small instances/i50-t03-03.dat,1060.0,6324,64,0,39,2998,3000,473.0,500
+523,Small instances/i50-t03-04.dat,980.0,6216,67,0,64,2999,3000,466.0,500
+524,Small instances/i50-t03-05.dat,1214.0,6629,69,0,47,2989,3000,493.0,500
+525,Small instances/i50-t03-06.dat,1046.0,6744,59,0,36,3000,3000,462.0,500
+526,Small instances/i50-t03-07.dat,967.0,5129,57,0,40,2969,3000,498.0,500
+527,Small instances/i50-t03-08.dat,1080.0,6126,69,0,35,3000,3000,498.0,500
+528,Small instances/i50-t03-09.dat,1166.0,6835,76,0,32,2985,3000,457.0,500
+529,Small instances/i50-t03-10.dat,1106.0,6296,65,0,38,2988,3000,495.0,500
+530,Small instances/i50-t06-01.dat,2384.0,14556,152,0,37,2977,3000,500.0,500
+531,Small instances/i50-t06-02.dat,2572.0,13920,150,0,29,2998,3000,495.0,500
+532,Small instances/i50-t06-03.dat,2390.0,14360,151,0,31,2990,3000,487.0,500
+533,Small instances/i50-t06-04.dat,2269.0,13118,153,0,27,2995,3000,466.0,500
+534,Small instances/i50-t06-05.dat,2352.0,14317,146,0,39,2998,3000,480.0,500
+535,Small instances/i50-t06-06.dat,2596.0,16138,156,0,33,2999,3000,491.0,500
+536,Small instances/i50-t06-07.dat,2628.0,14799,150,0,38,2962,3000,497.0,500
+537,Small instances/i50-t06-08.dat,2182.0,14474,153,0,25,2988,3000,451.0,500
+538,Small instances/i50-t06-09.dat,2576.0,15709,172,0,29,2998,3000,491.0,500
+539,Small instances/i50-t06-10.dat,2633.0,14385,158,0,31,2988,3000,494.0,500
+540,Small instances/i50-t09-01.dat,3325.0,22808,208,0,33,3000,3000,475.0,500
+541,Small instances/i50-t09-02.dat,3427.0,20108,205,0,29,2942,3000,492.0,500
+542,Small instances/i50-t09-03.dat,3638.0,22418,199,0,49,2996,3000,486.0,500
+543,Small instances/i50-t09-04.dat,3506.0,22838,199,0,25,2979,3000,487.0,500
+544,Small instances/i50-t09-05.dat,3285.0,21648,196,0,30,2998,3000,473.0,500
+545,Small instances/i50-t09-06.dat,3557.0,22473,208,0,52,2996,3000,495.0,500
+546,Small instances/i50-t09-07.dat,3708.0,21534,210,0,34,2940,3000,495.0,500
+547,Small instances/i50-t09-08.dat,3649.0,21171,206,0,44,2999,3000,499.0,500
+548,Small instances/i50-t09-09.dat,3307.0,20048,184,0,46,2996,3000,473.0,500
+549,Small instances/i50-t09-10.dat,3631.0,20485,207,0,23,2955,3000,499.0,500
+550,Small instances/i50-t12-01.dat,4723.0,26629,277,0,26,2967,3000,498.0,500
+551,Small instances/i50-t12-02.dat,4523.0,29370,287,0,39,2992,3000,474.0,500
+552,Small instances/i50-t12-03.dat,4878.0,30438,281,0,60,3000,3000,487.0,500
+553,Small instances/i50-t12-04.dat,5065.0,32132,289,0,48,2998,3000,478.0,500
+554,Small instances/i50-t12-05.dat,5149.0,29732,306,0,31,2998,3000,500.0,500
+555,Small instances/i50-t12-06.dat,4301.0,30529,259,0,36,2996,3000,450.0,500
+556,Small instances/i50-t12-07.dat,4430.0,30701,282,0,40,3000,3000,448.0,500
+557,Small instances/i50-t12-08.dat,4853.0,29885,267,0,43,2997,3000,488.0,500
+558,Small instances/i50-t12-09.dat,4606.0,31718,274,0,39,2996,3000,456.0,500
+559,Small instances/i50-t12-10.dat,4465.0,28955,290,0,40,3000,3000,450.0,500
+560,Small instances/i50-t15-01.dat,5718.0,37664,328,0,31,3000,3000,443.0,500
+561,Small instances/i50-t15-02.dat,5761.0,38847,333,0,32,2995,3000,490.0,500
+562,Small instances/i50-t15-03.dat,6337.0,40381,385,0,40,3000,3000,495.0,500
+563,Small instances/i50-t15-04.dat,5955.0,37376,336,0,38,2992,3000,497.0,500
+564,Small instances/i50-t15-05.dat,5106.0,37598,358,0,36,2998,3000,460.0,500
+565,Small instances/i50-t15-06.dat,6436.0,37437,364,0,33,2984,3000,493.0,500
+566,Small instances/i50-t15-07.dat,5718.0,37664,328,0,31,3000,3000,443.0,500
+567,Small instances/i50-t15-08.dat,6337.0,40381,385,0,40,3000,3000,495.0,500
+568,Small instances/i50-t15-09.dat,5955.0,37376,336,0,38,2992,3000,497.0,500
+569,Small instances/i50-t15-10.dat,5106.0,37598,358,0,36,2998,3000,460.0,500
+570,Small instances/i75-t03-01.dat,1314.0,10029,98,0,24,4499,4500,604.0,750
+571,Small instances/i75-t03-02.dat,1310.0,9701,100,0,33,4493,4500,630.0,750
+572,Small instances/i75-t03-03.dat,1159.0,9402,98,0,64,4495,4500,586.0,750
+573,Small instances/i75-t03-04.dat,1383.0,9962,103,0,47,4475,4500,627.0,750
+574,Small instances/i75-t03-05.dat,1350.0,10490,99,0,36,4496,4500,600.0,750
+575,Small instances/i75-t03-06.dat,1156.0,8764,95,0,38,4462,4500,651.0,750
+576,Small instances/i75-t03-07.dat,1304.0,9132,104,0,35,4498,4500,626.0,750
+577,Small instances/i75-t03-08.dat,1390.0,10536,110,0,32,4497,4500,534.0,750
+578,Small instances/i75-t03-09.dat,1399.0,10091,106,0,31,4477,4500,603.0,750
+579,Small instances/i75-t03-10.dat,1396.0,10250,109,0,40,4496,4500,637.0,750
+580,Small instances/i75-t06-01.dat,2492.0,18598,169,0,33,4416,4500,657.0,750
+581,Small instances/i75-t06-02.dat,2588.0,20421,181,0,40,4492,4500,596.0,750
+582,Small instances/i75-t06-03.dat,2355.0,19831,183,0,44,4457,4500,565.0,750
+583,Small instances/i75-t06-04.dat,3046.0,20934,205,0,40,4496,4500,624.0,750
+584,Small instances/i75-t06-05.dat,2697.0,22614,193,0,33,4500,4500,567.0,750
+585,Small instances/i75-t06-06.dat,2319.0,20855,181,0,27,4472,4500,530.0,750
+586,Small instances/i75-t06-07.dat,2302.0,20382,185,0,25,4484,4500,543.0,750
+587,Small instances/i75-t06-08.dat,2667.0,21284,202,0,29,4496,4500,561.0,750
+588,Small instances/i75-t06-09.dat,2706.0,21423,199,0,24,4500,4500,605.0,750
+589,Small instances/i75-t06-10.dat,2743.0,19985,193,0,28,4474,4500,616.0,750
+590,Small instances/i75-t09-01.dat,4098.0,29899,328,0,29,4496,4500,587.0,750
+591,Small instances/i75-t09-02.dat,4754.0,34868,315,0,30,4487,4500,645.0,750
+592,Small instances/i75-t09-03.dat,4243.0,32523,291,0,25,4471,4500,585.0,750
+593,Small instances/i75-t09-04.dat,4099.0,32082,296,0,34,4491,4500,557.0,750
+594,Small instances/i75-t09-05.dat,3938.0,28840,286,0,26,4462,4500,625.0,750
+595,Small instances/i75-t09-06.dat,4184.0,32365,316,0,30,4495,4500,585.0,750
+596,Small instances/i75-t09-07.dat,4100.0,30838,304,0,34,4498,4500,630.0,750
+597,Small instances/i75-t09-08.dat,3852.0,30132,286,0,29,4476,4500,567.0,750
+598,Small instances/i75-t09-09.dat,3830.0,32228,281,0,46,4480,4500,569.0,750
+599,Small instances/i75-t09-10.dat,3978.0,31103,309,0,23,4493,4500,583.0,750
+600,Small instances/i75-t12-01.dat,5750.0,43362,421,0,29,4498,4500,616.0,750
+601,Small instances/i75-t12-02.dat,5532.0,44943,411,0,27,4498,4500,604.0,750
+602,Small instances/i75-t12-03.dat,5584.0,45667,403,0,37,4497,4500,595.0,750
+603,Small instances/i75-t12-04.dat,5553.0,45378,420,0,28,4478,4500,571.0,750
+604,Small instances/i75-t12-05.dat,5400.0,44502,429,0,40,4500,4500,593.0,750
+605,Small instances/i75-t12-06.dat,5476.0,45270,398,0,27,4491,4500,562.0,750
+606,Small instances/i75-t12-07.dat,5678.0,37569,381,0,32,4500,4500,676.0,750
+607,Small instances/i75-t12-08.dat,5184.0,41640,401,0,25,4500,4500,542.0,750
+608,Small instances/i75-t12-09.dat,6147.0,46851,429,0,30,4497,4500,645.0,750
+609,Small instances/i75-t12-10.dat,5430.0,40704,410,0,39,4498,4500,593.0,750
+610,Small instances/i75-t15-01.dat,6623.0,59868,509,0,33,4499,4500,562.0,750
+611,Small instances/i75-t15-02.dat,7794.0,60395,564,0,40,4497,4500,649.0,750
+612,Small instances/i75-t15-03.dat,7794.0,60395,564,0,40,4497,4500,649.0,750
+613,Small instances/i75-t15-04.dat,6735.0,56707,511,0,38,4496,4500,605.0,750
+614,Small instances/i75-t15-05.dat,6330.0,50953,537,0,34,4489,4500,557.0,750
+615,Small instances/i75-t15-06.dat,6745.0,53864,521,0,28,4489,4500,569.0,750
+616,Small instances/i75-t15-07.dat,8128.0,56821,594,0,33,4453,4500,641.0,750
+617,Small instances/i75-t15-08.dat,6203.0,56390,525,0,23,4500,4500,495.0,750
+618,Small instances/i75-t15-09.dat,6418.0,60312,514,0,31,4496,4500,501.0,750
+619,Small instances/i75-t15-10.dat,6523.0,60833,501,0,22,4500,4500,553.0,750

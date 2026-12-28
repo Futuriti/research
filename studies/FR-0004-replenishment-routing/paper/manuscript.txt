@@ -1,0 +1,177 @@
+Introduction
+! <b>Abstract.</b> We couple replenishment dates and warehouse tours through shared visit decisions. On the 40 large Bath instances with a nominal 25 items per cycle, mixed-integer optimization gives a total of 34,254 distance units, with matching numerical bounds in every case. We compare four two-stage policies that order slots before scheduling. Using one optimal schedule per order, joint optimization reduces aggregate travel by 2.34% to 3.32% and improves every file for each policy. For one order, choosing the most favorable optimal schedule lowers the reduction from 2.71% to 1.96%. Joint optimization still improves all 40 files. We use the archived distance matrices and file-specific limits.
+~ <b>Keywords</b>   Inventory routing, warehouse replenishment, dynamic programming, mixed-integer optimization, computational reproducibility
++ 3
+# 1   Introduction
+A replenishment worker can defer a delivery until a slot is about to run out. Delivering earlier may avoid a later detour, but it also consumes vehicle capacity in a different cycle. The decision concerns both the dates of the visits and the cost of the tours that connect them.
+Çelik, Archetti and Süral [1] formulate the storage replenishment routing problem as an integrated integer program. Their heuristic fixes a visit order, schedules the deliveries and then improves each tour. Once dates have been fixed, even an exact router cannot move a visit to another cycle. We compare their approach under four explicit ordering rules with a model that keeps the dates and routes linked.
+Çelik et al. [1] adapt the a priori heuristic of Solyalı and Süral [5] and credit Pınar and Süral [10] with the strong inventory-routing formulation. Ratliff and Rosenthal [3] optimize travel for a fixed set of stops. Heßler and Irnich [6] add coverage constraints to a routing state graph for scattered picking. We link a date network for each slot to a spatial network for each cycle and test the resulting formulation on the Bath archive [4].
+Related exact routing models address multi-block picking [7], single-picker routing [8] and replenishment in scattered storage [9]. Our experiment concerns full refills in a single block. Section 5 compares the four orders and examines schedule ties. Sections 6 and 7 examine fidelity to published results and sensitivity to tie breaking.
+@@@
+Model and data
+# 2   The matrix-cost problem
+% 2.1   Timing, inventories and travel
+Let <i>i</i> index forward slots, one per item, and <i>t</i> index cycles 1 through <i>T</i>. Slot <i>i</i> has capacity <i>U</i><sub>i</sub> and starts with <i>s</i><sub>i0</sub> units. The reserve receives <i>a</i><sub>it</sub> before replenishment. Demand <i>d</i><sub>it</sub> is picked after the tour. Write <i>z</i><sub>it</sub> for a binary visit decision and <i>q</i><sub>it</sub> for the delivered quantity. The balances are
+= <i>q</i><sub>it</sub> = <i>z</i><sub>it</sub> (<i>U</i><sub>i</sub> − <i>s</i><sub>i,t−1</sub>),      <i>s</i><sub>it</sub> = <i>s</i><sub>i,t−1</sub> + <i>q</i><sub>it</sub> − <i>d</i><sub>it</sub>,                   (1)
+= <i>r</i><sub>it</sub> = <i>r</i><sub>i,t−1</sub> + <i>a</i><sub>it</sub> − <i>q</i><sub>it</sub>,      <i>r</i><sub>i0</sub> = 0.                                         (2)
+Both stocks must remain nonnegative. A visit fills the slot. There is no terminal stock target. A cycle has one closed depot tour, possibly empty, and each selected slot receives at most one delivery. Passing a slot without serving it is allowed. The sum of delivered quantities cannot exceed the file limit <i>Q</i>. Tour cost <i>D</i><sub>t</sub> is the sum of consecutive entries of the archived distance matrix, including the return to the depot.
+= minimize   Σ<sub>t</sub> <i>D</i><sub>t</sub>       subject to    <i>D</i><sub>t</sub> ≤ <i>L</i>,    Σ<sub>i</sub> <i>q</i><sub>it</sub> ≤ <i>Q</i>    for each <i>t</i>.                  (3)
+We use the numerical limit <i>L</i> in the file and no separate service charge. We call this the <i>matrix-cost model</i>. Its units are not interpreted as seconds or minutes. Appendix A examines a physical-time interpretation separately.
+% 2.2   A check on the reserve convention
+<b>Proposition 1.</b> <i>Put b</i><sub>i</sub> = <i>U</i><sub>i</sub> − <i>s</i><sub>i0</sub>. <i>If each demand is at most 2b</i><sub>i</sub> <i>and receipts of 6b</i><sub>i</sub> <i>arrive before cycles 1, 4, 7, …, reserve stock cannot bind.</i>
+<i>Proof.</i> Cumulative deliveries through cycle <i>t</i> cannot exceed the initial shortfall plus demand through <i>t</i> − 1. In the <i>k</i>th three-cycle block, <i>t</i> ≤ 3<i>k</i>. The bound is at most (6<i>k</i> − 1)<i>b</i><sub>i</sub>, strictly below receipts of 6<i>k b</i><sub>i</sub> for positive <i>b</i><sub>i</sub>. The zero case is immediate.  □
+Every one of the 170,250 item records satisfies these hypotheses. The data also pass the prefix test with fivefold receipts every third cycle, as described in [1, Section 5.1]. The per-cycle interpretation of [2, Appendix B] is more generous. Neither change, nor an additional initial receipt, affects feasibility through reserve scarcity under this event order. Delayed receipts would require a new check.
+% 2.3   Warehouse geometry and replication units
+The archive [4] contains 300 small files with 25 to 150 slots and 3 to 15 cycles. The remaining 320 have 450 slots and 15 cycles. We retain all named files to match the published group weights. There are 615 distinct file contents by SHA-256. All repeated contents occur among the small files.
+The large warehouse has 30 aisles of 15 slots each. The depot is on the front cross aisle at aisle 15, counting from one. In doubled matrix units the aisle spacing is 5, consecutive slots are 2 apart, and the two cross aisles are 30 apart. Small files use a height of 60 and a corner depot. Every pairwise distance is checked against the reconstructed grid before using the spatial formulation.
+@@@
+Exact formulation
+# 3   Coupled path formulation
+% 3.1   A time network for each item
+Following [10] as adapted in [1, Section 4], use source 0, nodes for visits in cycles 1 through <i>T</i>, and sink <i>T</i> + 1. Write <i>F</i><sub>i</sub>(<i>u</i>) for demand through cycle <i>u</i>, with <i>F</i><sub>i</sub>(0) = 0. A transition from a previous visit <i>k</i> to a later node <i>t</i> has shortfall
+= <i>w</i><sub>i</sub>(0,<i>t</i>) = <i>b</i><sub>i</sub> + <i>F</i><sub>i</sub>(<i>t</i> − 1),     <i>w</i><sub>i</sub>(<i>k</i>,<i>t</i>) = <i>F</i><sub>i</sub>(<i>t</i> − 1) − <i>F</i><sub>i</sub>(<i>k</i> − 1)   for <i>k</i> &gt; 0.      (4)
+Keep the transition if the shortfall is at most capacity. At a real visit the shortfall is the quantity delivered. At the sink the test only checks whether stock lasts to the end. For a real visit, cumulative receipts through <i>t</i> must cover <i>b</i><sub>i</sub> + <i>F</i><sub>i</sub>(<i>t</i> − 1). One unit of flow traverses this network, with inflow and outflow at each visit node equal to <i>z</i><sub>it</sub>. The load in (3) is a weighted sum of incoming arc flows.
+% 3.2   A spatial network for each cycle
+We adapt the coverage idea of [6] to each cycle. We sweep successive aisle segments and horizontal links. At the frontier we record the active vertices, the parity of their degrees and the partition into connected components. Each transition inserts zero, one or two copies of the next edge. A vertex leaving the frontier must have even degree. A component may close only if it is the entire tour and all subsequent edge multiplicities are zero. The depot must be included. An isolated depot represents the empty tour.
+Let <i>y</i><sub>et</sub> be a unit path flow on the resulting layered graph. Transition <i>e</i> has travel cost <i>c</i><sub>e</sub> and marks <i>h</i><sub>ie</sub> = 1 if slot <i>i</i> leaves the frontier incident to a used edge. The linking and cost constraints are
+= <i>z</i><sub>it</sub> ≤ Σ<sub>e</sub> <i>h</i><sub>ie</sub> <i>y</i><sub>et</sub>,                       <i>D</i><sub>t</sub> = Σ<sub>e</sub> <i>c</i><sub>e</sub> <i>y</i><sub>et</sub>.                                    (5)
+% 3.3   Why continuous path flows suffice
+<b>Proposition 2.</b> <i>Under the verified grid metric, the coupled formulation with binary visits and continuous path flows has the optimum of (1)–(3).</i>
+<i>Proof.</i> An inventory flow decomposes into paths. A binary visit with unit inflow lies on every positive-weight path. Hence all paths use the same ordered dates and amounts. Each slot leaves the frontier once, so a path marks it at most once. By (5), every positive-weight spatial path therefore covers every required slot. The cheapest such path respects the length limit because it costs at most the flow average. Its connected even multigraph admits an Euler tour. Shortcuts between required slots cannot raise cost. Conversely, expand any matrix tour into shortest grid paths. If an edge occurs at least three times, remove two copies, preserving connectivity and parity. The sweep can encode the remaining walk. A feasible schedule supplies the time paths by (4). Both transformations are cost nonincreasing.  □
+% 3.4   Computational scope
+Each item has O(<i>T</i>²) time arcs. Two cross aisles suffice to bound the frontier size independently of warehouse width. Çelik et al. [1, Theorem 4] prove strong NP-hardness for the general family with at least three cycles, even without the load limit. Their reduction varies the number of cycles.
+@@@
+Sparse instances
+# 4   Optimal costs for forty large instances
+The large files have 450 slots and 15 cycles. The nominal 25-item subset contains four demand patterns and ten files per pattern. This is the entire large subset for which the headers give both <i>L</i> = 500 and <i>Q</i> = 1,500, the limits specified in [1, Section 5.2]. We selected this subset after inspecting the headers. Its sparse demand makes it especially amenable to exact optimization.
+% 4.1   Reducing the model
+If an item’s initial stock covers its demand over the horizon, omit it from the decision set. Deleting its visits leaves enough stock, frees vehicle capacity and cannot increase travel by the triangle inequality. Physical paths may still pass its slot. For a smaller formulation we may also discard zero-quantity visits and all future visits from any inventory node that can already reach the sink. These restrictions preserve at least one optimum.
+~ <b>Table 1.</b> Optimal matrix costs. Columns give the demand patterns used in the archive. Rows give the four-digit suffix of each file within the corresponding folder. All entries use the full 15-cycle horizon.
+@ sparse
+% 4.2   Closing the remaining gaps
+HiGHS reported optimality for 37 files under an initial 120-second limit per file. We then constrained three unresolved models to improve their incumbent by at least one matrix unit. On the doubled grid the length of an edge modulo two equals the change in the sum of its endpoint coordinates modulo two. These changes cancel on a closed walk. A strict improvement thus saves at least one matrix unit.
+For ID 124 the cutoff excluded all costs below 714. For ID 149 the solver improved 905 to 903 and closed the gap. For ID 123, the 20–40 file ending in 0004, a further solve of the reduced model without a cutoff closed at 736 in 119.24 seconds under a 900-second budget. SCIP also found the constraint cost ≤ 735 infeasible on the same formulation in 108 seconds. The route replay uses the original matrix.
+The four columns sum to <b>34,254</b>. Section 5 compares these costs with individually replayed plans using identical file limits. All optimality claims are numerical and subject to solver tolerances. The archived plans supply upper bounds that can be checked without an optimizer.
+@@@
+Comparison of ordering rules
+# 5   Four two-stage replenishment policies
+% 5.1   Constructing the initial order
+Each policy starts with a single tour. It then minimizes total travel by choosing replenishment dates while preserving that order in each cycle. Finally it reroutes each selected set optimally. The inventories, depot and limits are identical to those of the joint model. We vary both the construction rule and the set of slots used to construct the tour.
+<b>Demand</b> includes every slot with a positive pick over the horizon, following [1, Section 4]. <b>Active</b> includes only slots whose total demand exceeds initial stock. For Demand we first form the complete order and only then project it onto the active slots. Section 4.1 justifies omitting inactive deliveries. Removing a slot before forming an order can change the relative positions of other slots.
+<b>Largest gap (LG).</b> Traverse the outermost occupied aisles fully. In intermediate aisles omit the first maximum gap measured from the front, counting end gaps. Follow the rear branches left to right and the front branches right to left. Start the sequence at the depot on the front return leg. <b>Exact tour (RR).</b> Use the spatial dynamic program of Section 3 in the tradition of [3]. When several shortest tours exist, the stored traversal fixes one order.
+% 5.2   Paired results using one first-stage optimum
+~ <b>Table 2.</b> Totals over 40 files. Saving is the difference from 34,254 divided by the rerouted total. The range gives absolute differences per file. Wins count strictly lower joint costs.
+@ alternatives
+For each order we use the optimal schedule returned by HiGHS with one thread, seed zero and a 900-second limit per file. The joint plan improves every comparison. The four totals imply reductions of 2.34% to 3.32%. RR on active slots is strongest in aggregate. Even choosing the cheapest of the four returned plans separately for each file gives 34,872, a reduction of 1.77% for the joint model.
+These results compare specified implementations. They do not measure an intrinsic cost of imposing an order. In [1, Section 5.1], RR was stronger before rerouting on the small instances, whereas improved LG outperformed improved RR by 0.52% on average. Figure 8 of [1] uses improved LG. The historical comparison is confined to Supplement S1.
+@@@
+Ties in replenishment dates
+# 5.3   When first-stage schedules tie
+Two schedules can attain the same minimum under an order yet have different costs after rerouting. Fix the active-slot LG order in Table 2, including the first maximum gap. Denote the minimum ordered cost by <i>P</i>. Add the ordered subsequence constraints to the joint model, impose both tour limits in every cycle and cap total ordered travel at <i>P</i>. Minimizing unrestricted travel over this set gives the most favorable rerouted cost among all first-stage minimizers for this order.
+The deletions in Section 4.1 preserve feasibility and cannot increase either cost. Applied to a first-stage minimizer, they leave its ordered cost at <i>P</i> by optimality. Hence the reduced model retains a minimizer with the best rerouted cost.
+% Feasible schedules and numerical bounds
+Starting from the returned schedule, we try adding, deleting or moving one visit. If none helps, we try moving two visits together or exchanging dates across cycles. Each move must preserve <i>P</i>, stock feasibility, loads and ordered length limits. We reroute changed cycles and choose a largest strict improvement in the current neighborhood until no move helps.
+For seven computationally difficult files we add two bounds on the rerouted objective. The unrestricted joint optimum is a lower bound because we have imposed additional constraints. The locally improved schedule attains <i>P</i>, so its rerouted cost is a feasible upper bound. These rows preserve the optimal value. Supplement S3 marks the seven files.
+~ <b>Table 3.</b> Active-slot LG, ten files per demand pattern. Returned, Local edits and Favorable give rerouted costs at the same minimum ordered cost. Saving equals Favorable less Joint. Wins count positive differences.
+@ ties
+% Comparison across files
+The tie model closed on all 40 files within solver tolerances. Choosing the most favorable schedule reduced total travel by 269 units to <b>34,939</b>. Joint optimization still saved 685 units (1.96%), with paired differences from 1 to 38.
+Choosing the cheapest available plan separately for each file gives 34,780 units. This comparison combines favorable active LG with the three other returned schedules in Table 2. The joint plan saves 526 units (1.51%) and improves every file. This selection uses hindsight. We did not optimize schedule ties for the other three orders.
+@@@
+Calibration on small files
+# 6   How closely does LG+ reproduce the literature?
+Table 3 of [1] gives gaps to the study’s own optimum. We compare every shared file with our earlier three-cycle experiment. It used the first largest gap, the original corner depot and all slots. We compare percentages to avoid treating inferred costs as published observations. Each local gap is 100 times the excess of LG+ over the local optimum, divided by that optimum.
+~ <b>Table 4.</b> All 17 shared files. The last column compares gaps at the precision of [1]. “Lower” and “higher” describe the reconstructed percentage. Costs in columns two and three use the archived matrix.
+@ overlap
+Twelve gaps agree at printed precision. Four are lower here and one is higher. On i25-t03-09 our cost is 797 against an implied 793 if both optima coincide. This mixed result precludes treating our LG+ as an exact copy of the historical implementation. Appendix B examines the published diagrams for one of the twelve matches.
+% 6.1   All forty rows with reported optima
+The 40 files solved by CPLEX in Table 3 of [1] also have numerical optima here. Across all six heuristic columns, every one of the 238 printed gaps is compatible with our optimum and an integer heuristic cost. We test every positive integer optimum <i>z</i> under the file limit of 500 times the horizon. For each gap <i>g</i> in hundredths of a percentage point we require a nonnegative integer excess <i>m</i> with 2 |10,000<i>m</i> − <i>gz</i>| ≤ <i>z</i> and the same cap on <i>z</i> + <i>m</i>.
+Twenty rows identify a unique denominator under these assumptions. The other twenty admit several. For i25-t03-08, costs 641, 962 and 1,282 fit. This checks arithmetic consistency. Only a matching objective and protocol would establish equivalence.
+@@@
+A matched comparison
+# 7   Sensitivity to favorable tie breaking
+Section 5.3 fixes one ordering and explores schedule ties. For the ten smaller i75-t03 files, we can additionally enumerate ties in the largest gaps. We include all slots. These files lie outside Table 3 of [1].
+% 7.1   Giving the two-stage procedure favorable ties
+Traverse the first and last occupied aisles fully. In each intermediate occupied aisle omit a largest gap between successive slots or an end and its nearest slot. Enumerate tied gap choices. For each resulting order, minimize the total distance of its period subsequences subject to the same inventories and limits. Retain the optimal first-stage cost as a ceiling in the joint model. Keeping both sets of length constraints, minimize the cost after unconstrained reordering within each period. Finally take the minimum over orders.
+This gives the most favorable rerouted cost among all first-stage minimizers in the enumerated ordering family. It avoids attributing a poor tie choice to the method. It does not cover every possible implementation of largest gap.
+~ <b>Table 5.</b> A paired comparison on i75-t03. “Default” uses the first maximum gap. “Best tie” minimizes over tied orders and first-stage solutions. Difference equals best tie less joint cost.
+@ local
+The joint solution improves all ten pairs by 2 to 24 units. The reduction from the favorable total is 121/13,282 = 0.911%. The mean paired difference is 12.1 units, with sample standard deviation 7.67. These descriptive results refer to the ten fixed files. No claim about a new warehouse population follows from the sample.
+% 7.2   What changes in a warehouse?
+In file 09, slot 1 starts with 26 units, holds 39 and faces demand 13, 11 and 15. The reconstructed procedure refills 37 units in cycle 3. The joint plan delivers 26 in cycle 2. Stock after the last pick is 13 rather than 24. Across the complete schedule the tour total falls from 1,423 to 1,399. Other slots change too. A single shifted visit cannot be credited with the full saving.
+@@@
+Inference and verification
+# 8   Scope of the evidence
+% 8.1   Numerical evidence
+We ran up to two single-threaded jobs on an Intel Core i7-13700H with Python 3.14.3 and SciPy 1.18.1 (HiGHS). The joint solves and cutoff tests took 1,667 + 330 = 1,997 seconds summed over files, 3.66 times the 544.9 seconds for active LG scheduling. Including the 119.24-second joint recheck raises the ratio to 3.88. Both ratios exclude rerouting, SCIP and tie analysis. The 40 tie models took a further 9,035 seconds summed over files.
+We replay 620 plans over 7,500 cycles against the raw matrices, checking stocks, receipts, loads and travel. We also check both stages of 160 ordered comparisons, the local edits, 40 favorable schedules and 17 calibration cases.
+We have matching numerical bounds for 94 files. These include the 40 in Table 1, the 40 in [1, Table 3] and 14 further small files (i25-t12-09, i50-t03-01, 02 and 05, and all ten i75-t03 files). SCIP 10.1.1 excluded cheaper plans for 30 small files and ID 123 using the same model generator. Solver agreement cannot detect a shared modelling error.
+~ <b>Table 6.</b> The 526 open files. The pooled gap is 100 times one minus the ratio of summed archived lower estimates to summed plan costs. The last column maximizes the corresponding per-file percentage.
+@ open
+Replay verifies the plans. It does not certify the archived lower estimates for open cases. Supplement S1 reports these plans without ranking algorithms.
+% 8.2   Interpretation
+The joint solution improves all 40 files for each tested policy. The 1.96% reduction holds for one fixed order with favorable schedule ties. The 1.51% comparison uses a different selection rule and leaves three sets of ties unexplored.
+Comparisons with historical aggregates remain conditional. Appendix A shows how a first-cycle rule can nearly reproduce one control curve while causing stockouts. Appendix C examines a published lower bound. Deployment would require travel speeds, handling times and stock availability.
+% Data and disclosure
+* The unchanged Bath archive [4] is distributed under CC BY 4.0. All cases are generated. No production savings were measured. OpenAI Codex assisted with implementation, computation, verification and writing. Claude (Anthropic) reviewed successive versions, ran computations with the same model generator and proposed the first-cycle hypothesis in Appendix A, the matched 40-file comparison, the ordering variants and the tie analysis.
+@@@
+References and reproducibility
+# References
+* [1] Çelik, M., Archetti, C. and Süral, H. (2022). Inventory routing in a warehouse: The storage replenishment routing problem. <i>European Journal of Operational Research</i>, 301(3), 1117–1132. <a href="https://doi.org/10.1016/j.ejor.2021.11.056" color="black">doi:10.1016/j.ejor.2021.11.056</a>.
+* [2] Çelik, M., Archetti, C. and Süral, H. Online supplement to [1], Appendices B, D, E and G. <a href="https://ars.els-cdn.com/content/image/1-s2.0-S0377221721010079-mmc1.pdf" color="black">Supplementary material, pp. 7–19</a>.
+* [3] Ratliff, H. D. and Rosenthal, A. S. (1983). Order-picking in a rectangular warehouse: A solvable case of the traveling salesman problem. <i>Operations Research</i>, 31(3), 507–521. <a href="https://doi.org/10.1287/opre.31.3.507" color="black">doi:10.1287/opre.31.3.507</a>.
+* [4] Çelik, M., Archetti, C. and Süral, H. (2021). Dataset for “Inventory Routing in a Warehouse: The Storage Replenishment Routing Problem”. University of Bath, v1. <a href="https://doi.org/10.15125/BATH-00976" color="black">doi:10.15125/BATH-00976</a>.
+* [5] Solyalı, O. and Süral, H. (2011). A branch-and-cut algorithm using a strong formulation and an a priori tour-based heuristic for an inventory-routing problem. <i>Transportation Science</i>, 45(3), 335–345. <a href="https://doi.org/10.1287/trsc.1100.0354" color="black">doi:10.1287/trsc.1100.0354</a>.
+* [6] Heßler, K. and Irnich, S. (2024). Exact solution of the single-picker routing problem with scattered storage. <i>INFORMS Journal on Computing</i>, 36(6), 1417–1435. <a href="https://doi.org/10.1287/ijoc.2023.0075" color="black">doi:10.1287/ijoc.2023.0075</a>.
+* [7] Pansart, L., Catusse, N. and Cambazard, H. (2018). Exact algorithms for the order picking problem. <i>Computers &amp; Operations Research</i>, 100, 117–127. <a href="https://doi.org/10.1016/j.cor.2018.07.002" color="black">doi:10.1016/j.cor.2018.07.002</a>.
+* [8] Goeke, D. and Schneider, M. (2021). Modeling single-picker routing problems in classical and modern warehouses. <i>INFORMS Journal on Computing</i>, 33(2), 436–451. <a href="https://doi.org/10.1287/ijoc.2020.1040" color="black">doi:10.1287/ijoc.2020.1040</a>.
+* [9] Bock, S. and Boysen, N. (2024). Routing replenishment workers: The prize collecting traveling salesman problem in scattered storage warehouses. <i>INFORMS Journal on Computing</i>, 36(1), 3–20. <a href="https://doi.org/10.1287/ijoc.2022.0173" color="black">doi:10.1287/ijoc.2022.0173</a>.
+* [10] Pınar, Ö. and Süral, H. (2006). Coordinating inventory and transportation in vendor managed systems. In R. Meller, M. K. Ogle, B. A. Peters, G. D. Taylor and J. Usher (eds.), <i>Progress in Material Handling Research: 2006</i>, 9th International Material Handling Research Colloquium, 459–474. Material Handling Institute of America, Charlotte, NC.
+% Reproduction guide
+Run check.py, example.py, public_audit.py, revision.py, sensitivity.py and audit_ties.py from the package root with the code/ prefix. These checks replay plans, compare numerical bounds with costs and rebuild the tables. The README gives separate instructions for solving the models again with exact_batch.py.
+Table 2 divides savings by rerouted cost, as do the percentages in Section 5.3. Table 4 uses the optimum as denominator. Table 6 uses feasible plan cost.
+* <a href="https://github.com/Futuriti/research/tree/FR-0004-v1.0.0/studies/FR-0004-replenishment-routing" color="black">FR-0004-v1.0.0 · Source code, data and results at GitHub</a>    ·    <a href="https://doi.org/10.5281/zenodo.25719181" color="black">doi:10.5281/zenodo.25719181</a>
+% Supplementary material
+The supplement examines Figure 8 of [1] and Table G.5 of [2] under explicit assumptions. Table S3 lists all 40 pairs from the tie experiment.
+@@@
+Benchmark diagnostics
+# Appendix A   Testing the control policies
+% A.1   Physical units and feasibility
+The matrix matches the 1 m and 2.5 m spacings in [1, 2]. At 2 m/s, 500 matrix units correspond to 250 seconds of travel before handling. A 500-second limit has a different meaning. We retain the numerical headers as distance limits. At 30 seconds per service [2, Appendix B], even the minimum refill counts alone exceed the nominal time budgets in 515 files.
+~ <b>Table 7.</b> Large-file limits. Each column covers forty files. In each starred column ten files use 1,000.
+@ control
+The text of [1, Section 5.2] gives common limits of 500 and 1,500. In 280 files the headers differ. In 236, total demand net of available initial stock by item exceeds 15 loads of 1,500.
+% A.2   Reconstructing Figure 8
+For Demand we tour all slots with positive demand. The other rules refill when projected stock after the pick would be strictly below a threshold. We round fractional thresholds down. Start 2 means no first-cycle refill, subtracting demand and carrying any deficit forward. We route the sets optimally before testing feasibility. We fit these conventions retrospectively.
+~ <b>Table 8.</b> Comparison with 32 plotted means per series, rounded to tenths. The total difference sums ten times each signed mean residual. The maximum is in units per file.
+@ threshold
+For Triggered-0, starting in cycle 2 reduces the net discrepancy by 99.60%. In the 20–60 group of size 250 and uniform group of size 200, reconstructed means become 7,099.4 and 7,101.9. Their order agrees with the plot. This convention leaves 7,135 negative balances in 317 large files after the first pick, including 137 in 37 sparse files. No small file has this deficit.
+The fractional rules fit better starting in cycle 1. Rounding up instead raises the net discrepancies to 5,522 for one quarter and 1,582 for one half. Skipping the first refill cycle with rounded-down thresholds undershoots by 109,850 and 140,738. Matrix travel closely tracks the figure, but the control fits do not identify the original code or show that LG(H+) allowed a shortage.
+@@@
+Evidence from the small instances
+# Appendix B   Recovering published visit sets
+% B.1   A check against eighteen diagrams
+Appendix E of [2] illustrates six policies over three cycles of i50-t03-07. The diagrams allow a check that a comparison of printed totals alone cannot supply. We identify the replenished cells, test whether the resulting visits admit a feasible inventory history and route those visits on the archived distance matrix.
+We sample the centre of each shelf cell in the embedded rasters. Black cells indicate visits. Black and grey cells together give 49 marked positions for 50 items. For each of the three base policies the black cells coincide with those of its improved version, cycle by cycle. We therefore evaluate the three improved versions, which permit rerouting after visits have been fixed.
+The registration requires two explicit assumptions. At aisle 10 the two marked rows, counted from the front, are 22 and 26. The matrix places the two items at 21 and 25. We shift both marks down one row. At aisle 2, row 26, a single marked cell corresponds to two items at the same distance coordinates. We assign the mark to one item and leave the other unmarked.
+Three pairs of items share coordinates. We test both assignments for each pair, keeping each assignment fixed across all diagrams. Of eight assignments, two pass the stock, reserve, load and travel checks for all three policies. They yield identical visit sets by item. We recompute shortest tours for these sets. We make no inference about the precise order of travel along the dashed lines.
+~ <b>Table 9.</b> Reconstructed matrix costs by cycle. The last column gives the values printed in Appendix E of [2]. The entry for each policy uses its three improved-route panels.
+@ panels
+% B.2   Interpretation of the comparison
+For LG+ the three tours visit 8, 32 and 20 items. They carry 525, 2,995 and 1,818 units against a limit of 3,000. The minimum stock after picking is zero in every cycle. Each tour costs at most 500. The second cycle leaves only five units of vehicle capacity unused.
+The joint plan costs 967, a reduction of 26 units or 2.62% relative to 993. The published optimum is also 967. This reproduces the reported separation between the heuristic and the optimum for one file under the stated registration. It establishes neither time units nor the conventions used for the large warehouse. The accompanying data contain the reconstructed tours and the cell registration code.
+@@@
+A counterexample
+# Appendix C   A limitation of nested tour bounds
+Appendix D of [2] counts necessary visits and then routes the sets of slots with at least one, at least two, and so on. The following example concerns this nesting step. It does not imply that any particular numerical entry reported by the authors is incorrect.
+<b>Proposition 3.</b> <i>Even with exact minimum visit counts and optimal tours for every layer, the sum of the nested tour costs need not be a lower bound on the joint optimum.</i>
+<i>Proof.</i> Cross aisles lie at heights 0 and 10. The depot is at the origin. Put A at (0, 4), B at (5, 8), C at (5, 2) and D at (10, 4). Each slot has capacity two, initial stock one and six units available in reserve. Demand is (2, 2, 0) for A and B, (2, 0, 0) for C and (0, 2, 0) for D. Vehicle capacity is five and the cycle limit is 500. The last cycle has no demand.
+@ demo
+~ <b>Figure 1.</b> Each panel shows one service set on the same aisle network. A square denotes the depot, solid points indicate service and open points indicate omitted slots. Parentheses give exact travel distances from enumeration of all visit orders, including the return to the depot.
+A and B require two visits each. C and D require one each. Let <i>f</i>(<i>S</i>) be the shortest closed tour serving set <i>S</i>. The nesting step gives
+= <i>f</i>(ABCD) + <i>f</i>(AB) = 48 + 30 = 78.                                          (6)
+Serve C in the first cycle and D in the second, while serving A and B in both. This schedule meets every demand, uses loads of three and five, and gives
+= <i>f</i>(ABC) + <i>f</i>(ABD) = 30 + 44 = 74.                                         (7)
+Enumeration of all 4,096 service schedules and the visit orders for each set gives an optimum of 74. Both schedules make six visits. A fixed service cost adds the same amount to each. In particular at two distance units per second and 30 seconds per service, the totals are 219 and 217 seconds.  □
+% Why this matters for an optimality claim
+Table G.5 of [2] reports group means relative to the bounding procedure in Appendix D of [2]. The maximum is 9.02% for 300 items and 20–60 demand. The example rules out a general guarantee for the nesting step. Our solver conclusions do not rely on it. Supplement S2 separates the two contributions under explicit additional assumptions.

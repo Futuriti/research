@@ -1,0 +1,30 @@
+Supplementary material
+# S1   Conditional comparison with Figure 8
+* Supplement to <i>Exact replenishment routing on a sparse warehouse benchmark</i>. Przemysław Lepiarz, Futuriti Research. References follow the main text.
+The archive combines the best feasible plans retained from exploratory searches. Moves altered refill dates and rerouted the affected cycles. These solutions can be replayed from their ordered visits. The kit does not reproduce the search history, parameter selection or runtime for the open files. We report verified plan costs without ranking search algorithms.
+For the 40 sparse files, the plotted estimate of 35,458 exceeds 34,254 by 1,204 units (3.40%). This comparison uses published group means. The LG order over demanded slots yields 35,430 after rerouting. The largest relative discrepancy between corresponding group means is 1.15%. A close sum cannot establish identical per-file decisions.
+~ <b>Table S1.</b> Costs summed over ten files per demand pattern. The last three columns use all forty files in the row. The comparator is reconstructed from Figure 8 of [1]. Diff. divides the difference by that comparator.
+@ full
+The matrix total is <b>1,135,626</b>. The plotted replenishment times imply approximately <b>1,179,732</b>. The difference is 44,106 (3.74%). All 32 matrix means lie below the plotted values. Reading the vector coordinates on the vertical scale and rounding to tenths is consistent with averages of ten integer tour totals. Decreasing each unrounded reference mean by 0.05 leaves a minimum separation of approximately 1.43%. This sensitivity check addresses graph reading alone.
+@ gaps
+~ <b>Figure S1.</b> Conditional differences from the plotted LG(H+) means, by demand pattern. Each row has eight markers, one per demand size. Filled markers denote the nominal 25-item group. The segments show the observed range, not confidence intervals.
+@@@
+Interpreting the reported gaps
+# S2   How much of the gap could be due to the heuristic?
+The numerical comparison in S1 is conditional. In particular, dividing the 3.40% pooled saving by an average of published percentages would mix different denominators and weights. Here we derive a conditional lower estimate without assuming that each file contributes the same amount.
+% Assumptions
+Suppose each plotted group refers to our ten files and uses our objective and constraints. For file <i>i</i>, let <i>H</i><sub>i</sub> be the historical heuristic cost, <i>C</i><sub>i</sub> the joint optimum from Table 1, and <i>L</i><sub>i</sub> the value used as a lower bound. Assume 0 &lt; <i>L</i><sub>i</sub> ≤ <i>C</i><sub>i</sub> ≤ <i>H</i><sub>i</sub>. Assume further that Table G.5 of [2] averages 100(<i>H</i><sub>i</sub> − <i>L</i><sub>i</sub>)/<i>L</i><sub>i</sub> within each group. We explicitly condition on this normalization.
+% Decomposition
+Split the numerator into the loss of the heuristic, <i>H</i><sub>i</sub> − <i>C</i><sub>i</sub>, and the slack of the bound, <i>C</i><sub>i</sub> − <i>L</i><sub>i</sub>. In each group <i>g</i>, the first contribution to the mean in percentage points satisfies
+= 10 Σ<sub>i in g</sub> (<i>H</i><sub>i</sub> − <i>C</i><sub>i</sub>)/<i>L</i><sub>i</sub> ≥ 10 (H − C − 0.5) / max<sub>i in g</sub> <i>C</i><sub>i</sub>.     (S1)
+Here H is ten times the plotted mean rounded to tenths, and C is the sum of ten joint costs. The inequality follows by replacing every denominator by the largest joint optimum in its group. The subtraction allows a reading error of 0.05 in the plotted mean.
+~ <b>Table S2.</b> The four 25-item groups. LG+ here uses the order formed on all demanded slots. Floor is the lower estimate in (S1), in percentage points. G.5 is the reported group gap in percent.
+@ scenario
+The four contributions average at least 2.6855 percentage points before display rounding. The reported gaps average 5.05%, or at most 5.055% with a 0.005-point rounding allowance. Under the assumptions above, at least 53.1% of the mean reported gap is attributable to heuristic loss.
+The archive does not establish those assumptions. In particular, Appendix C of the main text shows that the nesting procedure need not produce a valid bound. If a different denominator was used or the costs are not comparable, this calculation cannot identify the share of the historical gap.
+@@@
+Scheduling ties by file
+# S3   Favorable schedules for active-slot LG
+~ <b>Table S3.</b> Returned, Local and Tied LG+ use the same optimal ordered cost. They show travel after rerouting the returned schedule, the local improvement and the best tied schedule. Δ equals Tied LG+ less Joint. Best of 4 takes the minimum of Tied LG+ and the three other returned policies in Table 2.
+@ edits
+~ * The model includes the two objective bounds of Section 5.3. File gives the suffix within each demand folder. The source table, results/ties.csv, includes first-stage costs, solver bounds and times. The corresponding plans and logs are in results/tie_runs/.
