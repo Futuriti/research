@@ -65,7 +65,7 @@ In the [table of 40 comparisons](results/ties.csv), sum the `best_four` and `joi
 
 **FR-0004** · **Futuriti Research** · [Przemysław Lepiarz](https://orcid.org/0009-0005-2458-2994) · research@futuriti.pl · 2026-12-28 · Preprint 1.0.0
 
-Hexagon 2612.10386 · Awaiting moderator review
+[Hexagon 2612.10386v1](https://hexagonmath.org/2612.10386v1) · Published
 
 ## AI assistance
 

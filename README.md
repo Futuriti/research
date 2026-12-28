@@ -27,7 +27,7 @@ We conducted this independent study using synthetic data.
 - [Code and reproduction instructions](studies/FR-0004-replenishment-routing/code/)
 - [Results and verification](studies/FR-0004-replenishment-routing/results/)
 - [Zenodo · DOI 10.5281/zenodo.25719181](https://doi.org/10.5281/zenodo.25719181)
-- Hexagon 2612.10386 · Awaiting moderator review
+- [Hexagon 2612.10386v1](https://hexagonmath.org/2612.10386v1) · Published
 
 ---
 

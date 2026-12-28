@@ -65,7 +65,7 @@ W [tabeli 40 porównań](results/ties.csv) zsumuj kolumny `best_four` i `joint`.
 
 **FR-0004** · **Futuriti Research** · [Przemysław Lepiarz](https://orcid.org/0009-0005-2458-2994) · research@futuriti.pl · 2026-12-28 · Preprint 1.0.0
 
-Hexagon 2612.10386 · Oczekuje na decyzję moderatora
+[Hexagon 2612.10386v1](https://hexagonmath.org/2612.10386v1) · Opublikowano
 
 ## Udział AI
 
