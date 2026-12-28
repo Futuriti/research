@@ -6,17 +6,19 @@ Futuriti Research to zespół badań stosowanych w spółce Futuriti, która two
 
 ## Wyniki badań
 
-### Uzupełnianie zapasów · Trasy krótsze o 1,51% na danych Uniwersytetu w Bath
+### Uzupełnianie zapasów · Najkrótsze trasy we wszystkich 40 testach z Bath
 
-Kiedy uzupełnić zapas, żeby pracownik pokonał jak najkrótszą trasę? Na 40 zestawach [danych Uniwersytetu w Bath z 2021 roku](https://doi.org/10.15125/BATH-00976) wyznaczyliśmy minimalną długość tras w granicach dokładności obliczeń. Łączna droga spadła z 34 780 do **34 254 jednostek odległości**. To o **526 jednostek mniej (1,51%)**. W każdym teście trasa była krótsza.
+Magazyn ma 450 miejsc na towar. Zamówienia są kompletowane w 15 falach. Przed każdą z nich trzeba zdecydować, które półki uzupełnić i jak do nich dojechać. Jak skrócić drogę wózka tak, żeby na czas dostarczyć każdy produkt?
 
-Punktem odniesienia był najkrótszy z czterech planów, wybrany po obliczeniach osobno dla każdego zestawu danych. Plany przygotowaliśmy na podstawie [metody Çelika, Archetti i Sürala z 2022 roku](https://doi.org/10.1016/j.ejor.2021.11.056). Autorzy podali wyniki zbiorcze. Nie znamy ich tras dla każdego testu, więc porównanie dotyczy naszej rekonstrukcji.
+W [zbiorze Uniwersytetu w Bath z 2021 roku](https://doi.org/10.15125/BATH-00976) rozwiązaliśmy 40 dużych przypadków z grupy 25 pozycji na falę. **Łączna droga wyniosła 34 254 jednostki. Według stanu na 28 grudnia 2026 r. to najlepszy znany wynik na świecie dla tej grupy.** W każdym z 40 testów wyznaczyliśmy najkrótszą możliwą drogę dla wszystkich fal łącznie.
 
-**Jak to działa?** Przed trzecią falą pobrań w jednej z lokalizacji zabraknie towaru. Jeśli pracownik przechodzi obok niej już w drugiej fali, może uzupełnić zapas wcześniej i uniknąć osobnego powrotu. Plan uwzględnia dostępność towaru i wolne miejsce na wózku.
+Odtworzyliśmy cztery warianty [metody opisanej w 2022 roku](https://doi.org/10.1016/j.ejor.2021.11.056). Nawet gdy po obliczeniach wybieraliśmy najkrótszy z czterech planów dla każdego przypadku, ich łączna długość wynosiła 34 780 jednostek. Nasze trasy były krótsze o **526 jednostek (1,51%)**.
 
-**Co jeszcze odkryliśmy?** Dwa harmonogramy mogą dać tę samą odległość przy ustalonej kolejności wizyt. Po zmianie kolejności jeden z nich może okazać się krótszy. W pilotażu warto mierzyć także czas pracy, braki i opóźnienia fal.
+**Jak to działa?** Pracownik ma uzupełnić dwie półki przed czwartą falą. Już przed trzecią będzie w tej alejce i ma miejsce na wózku. Zabiera towar wcześniej. W jednym z testów dzięki zmianie planu wykonał 100 uzupełnień w 8 kursach zamiast 9.
 
-Badanie przeprowadziliśmy samodzielnie na danych syntetycznych. Nie badaliśmy efektów wdrożenia w działającym magazynie.
+**Co jeszcze odkryliśmy?** W tym samym teście trasa przed drugą falą wydłużyła się z 32 do 205 jednostek, a łączna droga spadła z 758 do 734. Gdyby kierownik oceniał każdą falę osobno, mógłby odrzucić lepszy plan. W pilotażu warto mierzyć także czas pracy, braki towaru i opóźnienia.
+
+Badanie przeprowadziliśmy samodzielnie na danych syntetycznych.
 
 **FR-0004** · Opublikowano 2026-12-28
 

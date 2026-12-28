@@ -1,113 +1,71 @@
 [English](README.md) · **Polski**
 
-# Optymalne trasy uzupełnień przy rzadkim popycie w magazynie
+# Czy warto uzupełnić półkę, jeśli towaru wystarczy na kolejną falę zamówień?
 
-Czy warto planować terminy dostaw i trasy razem? Na 40 plikach z magazynem o 450 lokalizacjach wspólna optymalizacja daje najniższy koszt 34 254 w granicach tolerancji solvera. Porównujemy cztery reguły tworzenia kolejności. Każda z nich optymalizuje terminy, a potem ponownie wyznacza najkrótszą trasę dla wybranych wizyt.
+Czasem tak. Jeśli wózek i tak przejedzie obok tej półki, kilka dodatkowych kartonów może oszczędzić pracownikowi całego kursu. Ale miejsce na wózku jest ograniczone. Którą dostawę warto przyspieszyć, a która może poczekać?
 
-| Sposób układania lokalizacji | Koszt po ponownym trasowaniu → model wspólny |
-|---|---|
-| LG, aktywne | 35 208 → 34 254 (−2,71%) |
-| LG, z popytem | 35 430 → 34 254 (−3,32%) |
-| RR, aktywne | 35 075 → 34 254 (−2,34%) |
-| RR, z popytem | 35 309 → 34 254 (−2,99%) |
+Sprawdziliśmy to w 40 symulacjach magazynu z 450 miejscami na towar. W każdej z nich udało się skrócić łączną drogę i zapewnić towar do wszystkich zaplanowanych pobrań.
 
-LG oznacza metodę największej przerwy. RR oznacza dokładną trasę w układzie alejek według podejścia Ratliffa i Rosenthala. Lokalizacje aktywne wymagają uzupełnienia w horyzoncie planu. Zbiór z popytem obejmuje każdą lokalizację z pobraniem. Ten drugi wariant odpowiada opisowi z sekcji 4 pracy źródłowej.
+| Co porównaliśmy | Łączna droga w 40 symulacjach |
+|---|---:|
+| Najkrótszy z czterech planów porównawczych w każdej symulacji | 34 780 |
+| Terminy dostaw i trasy zaplanowane razem | **34 254** |
+| O ile krótsza była droga | **526 jednostek (1,51%)** |
 
-**Rozstrzyganie remisów zmienia wynik.** Tabela obejmuje po jednym rozwiązaniu optymalnym pierwszego etapu. Model wspólny wygrywa na 40 z 40 plików dla każdej reguły. Dla LG na aktywnych lokalizacjach wybór najkorzystniejszego harmonogramu obniża koszt z 35 208 do **34 939**. Przewaga modelu wspólnego wynosi 685 jednostek (1,96%), od 1 do 38 na plik.
+Odległość liczymy w jednostkach z [danych Uniwersytetu w Bath](https://doi.org/10.15125/BATH-00976). Dopiero po obliczeniach wybieraliśmy najkrótszy z czterech planów, osobno dla każdego przypadku. Wszystkie cztery przygotowaliśmy według metody opisanej w literaturze. Nie mierzyliśmy czasu pracy w działającym magazynie.
 
-Gdy dla każdego pliku wybierzemy po fakcie najtańszy z czterech planów, uzyskamy 34 780. Model wspólny oszczędza 526 jednostek (1,51%). Tylko dla LG na aktywnych lokalizacjach wyznaczyliśmy najlepszy remis. W pozostałych trzech wariantach użyliśmy po jednym harmonogramie zwróconym przez solver.
+**Czy dało się pojechać jeszcze krócej?** Dla wszystkich 40 przypadków program wyznaczył też dolną granicę drogi. To odległość, poniżej której według modelu nie da się wykonać wszystkich wymaganych dostaw. W każdym przypadku znaleźliśmy plan, który osiąga tę granicę z dokładnością obliczeń.
 
-[Preprint](paper/SRRP-preprint.pdf) · [Suplement](paper/SRRP-supplement.pdf) · [Tekst](paper/manuscript.txt) · [Wszystkie pary](results/sensitivity.csv) · [Remisy](results/ties.csv) · [Koszty](results/instances.csv) · [Optima numeryczne](results/optimal.csv)
+## Sto uzupełnień, jeden kurs mniej
+
+Przyjrzyjmy się [symulacji nr 125](results/ties.csv). Zamówienia trafiają do kompletacji w 15 grupach, zwanych falami. Przed każdą falą pracownik może wyjechać z zapasem. Gdy uzupełnia wybrane miejsce, wypełnia je do pełna.
+
+1. **W pierwszym planie** przed czwartą falą pracownik wyjeżdża tylko do dwóch miejsc, 212 i 213. Dostarcza tam odpowiednio 140 i 35 sztuk, po czym wraca. Ten kurs ma długość 6 jednostek.
+2. **W drugim planie** pracownik odwiedza oba miejsca już przed trzecią falą. Półka 212 mieści 344 sztuki. Przed trzecią falą jest tam jeszcze 258 sztuk, więc wystarczy dołożyć 86. Gdyby pracownik poczekał do końca fali, po pobraniu 54 sztuk musiałby dostarczyć 140. Do drugiego miejsca nadal trafia 35 sztuk. Przed czwartą falą wózek może zostać w bazie.
+3. **Po wszystkich 15 falach** oba plany mają po 100 uzupełnień. Pierwszy wymaga 9 kursów, drugi 8. Łączna droga spada z 758 do 734 jednostek. Z tych 24 jednostek tylko 6 przypada na pominięty kurs. Reszta wynika ze zmian na pozostałych trasach.
+
+**Największe zaskoczenie?** Przed drugą falą pracownik pokonuje aż 205 jednostek zamiast 32. Gdybyśmy oceniali tylko tę jedną falę, odrzucilibyśmy lepszy plan.
+
+## Co by to zmieniło w Twoim magazynie?
+
+Na początek wystarczy odtworzyć kilka dni bez zmieniania pracy zespołu. Zapisz stany i pojemności półek, dostępne dostawy z rezerwy, układ alejek oraz limity wózków. Przy planowaniu użyj tylko tych list pobrań, które były wtedy znane.
+
+Porównaj drogę dla tych samych zamówień. Sprawdź też, czy pracownik zdążyłby przed każdą falą, ile czasu zajęłoby odkładanie towaru i czy kompletujący musieliby czekać. W symulacji znamy przyszłe pobrania. W magazynie pilne zamówienie może zmienić sens wcześniejszej dostawy.
+
+## Z czym porównaliśmy nasze trasy?
+
+Metoda opisana przez [Çelika, Archetti i Sürala w 2022 roku](https://doi.org/10.1016/j.ejor.2021.11.056) najpierw ustala kolejność odwiedzania miejsc. Potem wybiera terminy dostaw i skraca każdą trasę. Po tym ostatnim kroku nie można już przenieść dostawy do innej fali. Nasz program może zmieniać obie decyzje razem.
+
+Autorzy podali wyniki zbiorcze dla dużego magazynu. Nie znamy ich tras dla każdego przypadku. Dlatego sprawdziliśmy cztery własne warianty na dokładnie tych samych danych, przy tych samych limitach długości trasy i ładowności.
+
+| Jak wybieraliśmy plan porównawczy | O ile krócej jechaliśmy |
+|---|---:|
+| Każdą z czterech reguł testujemy osobno | 2,34–3,32% |
+| Dla jednej reguły wybieramy najlepszy z remisujących planów | 1,96% |
+| Najlepszy dostępny plan osobno w każdej symulacji | 1,51% |
+
+Drugi test wyjaśnia, skąd bierze się część różnicy. Dwa harmonogramy mogą dać identyczną drogę przy ustalonej kolejności wizyt. Po zmianie kolejności jeden okazuje się lepszy. Wybór korzystniejszego harmonogramu zmniejszył naszą przewagę z 2,71% do 1,96%. Dla pozostałych trzech reguł zachowaliśmy po jednym harmonogramie. **Nie wiemy, ile wyniosłaby różnica po sprawdzeniu wszystkich remisów dla wszystkich reguł.**
+
+## Gdzie kończy się gwarancja?
+
+Po sprawdzeniu limitów wybraliśmy wszystkie 40 dużych przypadków z grupy opisanej jako 25 pozycji na falę. Porównania czterech reguł i remisów dodaliśmy później. W całym zbiorze sprawdziliśmy wykonalność 620 planów. Dla 94, w tym tych 40, mamy potwierdzenie najkrótszej drogi w granicach dokładności obliczeń. Dla pozostałych 526 krótszy plan może jeszcze istnieć.
+
+W dodatku C pokazujemy też pułapkę. Można dokładnie policzyć, ile razy trzeba odwiedzić każdą półkę, a mimo to zawyżyć szacunek najkrótszej drogi. W małym przykładzie pewien sposób grupowania wizyt daje 78 jednostek. Inne grupowanie pozwala przejechać 74. Samo policzenie wizyt nie przesądza, które z nich warto połączyć.
+
+## Jak sprawdzić wynik?
+
+W [tabeli 40 porównań](results/ties.csv) zsumuj kolumny `best_four` i `joint`. Odejmij drugą sumę od pierwszej i podziel różnicę przez pierwszą sumę. Otrzymasz 526 / 34 780, czyli 1,51%. [Opis wyników](results/README.pl.md) wyjaśnia pozostałe kolumny.
+
+- [Artykuł naukowy z dowodami (PDF)](paper/SRRP-preprint.pdf)
+- [Suplement z wynikami dla każdego przypadku (PDF)](paper/SRRP-supplement.pdf)
+- [Kod, czasy obliczeń i instrukcja odtworzenia](code/README.pl.md)
+- [Dane Uniwersytetu w Bath, wersja 1 z 2021 roku](https://doi.org/10.15125/BATH-00976)
+- [Wydanie 1.0.0 na GitHubie](https://github.com/Futuriti/research/tree/FR-0004-v1.0.0/studies/FR-0004-replenishment-routing)
+- [Pozostałe badania Futuriti Research](../../README.pl.md)
 
 **FR-0004** · **Futuriti Research** · [Przemysław Lepiarz](https://orcid.org/0009-0005-2458-2994) · research@futuriti.pl · 2026-12-28 · Preprint 1.0.0
 
-[DOI 10.5281/zenodo.25719181](https://doi.org/10.5281/zenodo.25719181) · [FR-0004-v1.0.0](https://github.com/Futuriti/research/tree/FR-0004-v1.0.0/studies/FR-0004-replenishment-routing) · [Kod](code/README.pl.md) · [Wyniki](results/README.pl.md) · [Wyniki badań](https://github.com/Futuriti/research/blob/main/README.pl.md)
-
 Hexagon 2612.10386 · Oczekuje na decyzję moderatora
-
-## Przykład ilustracyjny z małego pliku
-
-1. W pliku i75-t03-09 pierwsza lokalizacja mieści 39 sztuk. Początkowo jest w niej 26. W kolejnych falach klienci potrzebują 13, 11 i 15 sztuk.
-2. Po dwóch falach bez dostawy zostałyby 2 sztuki. Odtworzona metoda dostarcza 37 przed trzecią falą. Po ostatnim pobraniu zostają 24.
-3. Wspólny plan dodaje 26 sztuk przed drugą falą. Po ostatnim pobraniu zostaje 13. Łączna droga po uwzględnieniu wszystkich lokalizacji spada z 1423 do 1399. Zmieniło się kilka decyzji, więc jednej wizycie nie można przypisać całej poprawy.
-
-**Pilotaż w magazynie.** Zapisz stany, pojemności, dostępne dostawy, listy pobrań znane przed planowaniem, mapę i limity wózków. Porównaj plany dla tych samych fal. Mierz dystans, czas obsługi, braki i opóźnienia. Krótsza trasa sama nie dowodzi wzrostu wydajności.
-
-## Co dokładnie minimalizujemy?
-
-Przed każdą z 15 fal można napełnić wybrane lokalizacje do pełna. Wspólny model wybiera terminy i kolejność wizyt razem. Sprawdza zapas przed pobraniem, dostępność rezerwy, ładowność i długość każdej trasy. Odległość liczymy z macierzy w pliku bez dodatkowego czasu obsługi. Przeliczenie odległości na czas wymaga osobnego testu.
-
-Po sprawdzeniu limitów w plikach wybraliśmy wszystkie 40 dużych przypadków z nominalnie 25 pozycjami na falę. Porównanie kolejności i najlepszych remisów dodaliśmy później. Nie znamy najlepszego wyniku po rozstrzygnięciu remisów we wszystkich czterech wariantach. Granice solvera dotyczą wyłącznie określonego modelu. Dowód w dodatku C pokazuje na przykładzie, że suma tras dla zagnieżdżonych grup wizyt może przeszacować minimum. Nie przesądza, w których testach wystąpił ten błąd.
-
-Pierwsze obliczenia wspólne i trzy dodatkowe testy trwały łącznie 1997 s, a ponowne rozwiązanie jednego przypadku 119,24 s. Ustalenie terminów dla aktywnego LG zajęło 544,9 s. Są to sumy czasów wybranych etapów, bez ponownego trasowania i analizy remisów.
-
-## Zakres weryfikacji
-
-- [Wyniki wariantów](results/policy_totals.csv) obejmują pierwsze zwrócone rozwiązania i osobną lokalną poprawę remisów dla aktywnego LG. Lokalne zmiany dają sprawdzalne ograniczenie górne. Nie dowodzą, że wyczerpaliśmy remisy.
-- [Test remisów](results/ties.csv) obejmuje wszystkie 40 plików. W każdym przypadku sprawdzamy ograniczenia, zgodność wizyt, koszt pierwszego etapu i granicę solvera. W katalogu `results/tie_runs/` są plany i logi. Suma czasów modeli remisów wyniosła 9 035 s. Dwa zadania mogły działać jednocześnie, po jednym wątku każde.
-- W całym archiwum zweryfikowaliśmy 620 planów. Dla 94 plików solver potwierdza optimum numeryczne. [Luki pozostałych plików](results/open_gaps.csv) opierają się na zapisanych dolnych oszacowaniach.
-- [Kalibracja LG+](results/overlap.csv) obejmuje wszystkie 17 wspólnych małych plików. W 12 przypadkach luki zgadzają się po zaokrągleniu. [Testy progów](results/thresholds.csv) nie potwierdzają oryginalnego kodu autorów. Porównanie historyczne przenieśliśmy do suplementu. Nie mierzono czasu pracy w magazynie ani efektu wdrożenia.
-
-## Odtworzenie
-
-Pracuj w kopii katalogu badania. Skrypty odtwarzają i nadpisują tabele CSV w results/. Pierwsze wymaga tylko standardowej biblioteki Pythona 3.10+. Drugie sprawdza wszystkie kolejności w kontrprzykładzie. Przy kontroli nie włączaj optymalizacji Pythona wyłączającej asercje.
-
-```powershell
-python -B code/check.py
-python -B code/example.py
-python -B code/public_audit.py
-python -B code/revision.py
-python -B code/sensitivity.py
-python -B code/audit_ties.py
-```
-
-Kontrola odtwarza 7500 cykli na oryginalnej macierzy, sprawdza udźwig, zapasy, wrażliwość na dostawy do rezerwy, remisy z sekcji 7 i oba etapy trasowania. Odczytuje wyniki solvera bez ponownego rozwiązywania modeli. Koszty JSON i granice solvera są w połówkach jednostki. CSV stosuje jednostki macierzy z wyjątkiem jawnych pól ticks. Numeracja slotów w trasach zaczyna się od zera, w trace i appendix_e od jednego. ID 120–159 obejmują 40 rzadkich przypadków. ID 570–579 to dziesięć porównań z odtworzoną metodą.
-
-Kolejne próby wymagają SciPy 1.18.1 i NumPy. SCIP używa PySCIPOpt 6.4.0 i SCIP 10.1.1. Testowano w Pythonie 3.14.3. Ustaw po jednym wątku BLAS i OpenMP. Pliki trafiają do tmp, z wyjątkiem jawnie nazwanego tmp-123.json i odtworzenia trace przez trace.py. Dla osobnego testu na dziesięciu małych plikach użyj opcji --ties z kolejnymi ID od 570 do 579. Dla dowodów numerycznych użyj każdego ID z optimal.csv bez opcji ties. Inny komputer może nie zakończyć rozwiązywania przed limitem czasu.
-
-```powershell
-python -B code/recheck.py tmp-123.json
-python -B code/scip123.py
-python -B code/solve.py 526
-python -B code/solve.py 578 --ties
-python -B code/trace.py
-```
-
-Paczka zawiera model dokładny i kod kontroli. Dla większych prób heurystycznych odtwarza koszt z gotowych planów. Nie odtwarza całej historii przeszukiwania. Granice dla otwartych przypadków to dane pomocnicze. Paczka nie certyfikuje ich niezależnie.
-
-Opcjonalna kontrola 238 wartości źródłowych wymaga utworzenia tmp/table3.csv przez figure.py przed kolejnym uruchomieniem public_audit.py. Odczyt rysunku 8 i tabeli 3 wymaga PyMuPDF i [manuskryptu autorów](https://purehost.bath.ac.uk/ws/portalfiles/portal/227399764/Inventory_routing_in_a_warehouse_The_storage_replenishment_routing_problem.pdf). Do ponownego odczytu rysunków E.11–E.28 pobierz też [dodatek](https://ars.els-cdn.com/content/image/1-s2.0-S0377221721010079-mmc1.pdf) jako mmc1.pdf. Użyj PyMuPDF, NumPy i SciPy. Nie dołączamy źródłowych PDF. Skład artykułu wymaga ReportLab 5.2.0 i licencjonowanych fontów Times New Roman. Ustaw FONT_DIR, jeżeli są poza folderem Fonts Windows.
-
-```powershell
-python -B code/figure.py paper.pdf
-python -B code/appendix_e.py mmc1.pdf
-python -B code/public_audit.py
-python -B paper/build.py
-python -B paper/build.py --supplement
-```
-
-Do porównania przyszłych wyników code/compare.py przyjmuje CSV z kolumnami path, sha256 i lgplus_cost dla wszystkich 320 dużych plików. Sprawdza sumy kontrolne i różnice w parach. Wcześniej trzeba ustalić zgodność metryk i wykonalności.
-
-## Pełne przeliczenie porównania
-
-Pierwszy blok kontroli używa biblioteki standardowej. Do świeżych obliczeń użyj [zależności](requirements.txt) i jednego wątku na proces. Wykonaj poniższe polecenia w kopii paczki. Opcja --collect zastępuje zapis porównania, w tym czasy solvera. Inna wersja solvera może wybrać inne optimum pierwszego etapu. Skrypt thresholds.py przelicza dziesięć kombinacji reguł w każdej grupie. W kolumnie skip wartość 1 pomija pierwsze uzupełnianie, a w ceil wartość 1 oznacza zaokrąglenie w górę. Plik control_witness.csv zachowuje tylko pierwotną konwencję od cyklu 1.
-
-```powershell
-python -B code/sparse_lg.py
-python -B code/sparse_lg.py --leftmost
-python -B code/revision.py --collect
-python -B code/order_experiment.py
-python -B code/tie_search.py
-python -B code/sensitivity.py --collect
-python -B code/thresholds.py
-python -B code/revision.py
-```
-
-Aby obliczyć najlepsze remisy dla ustalonej kolejności LG, uruchom poniższe polecenia w świeżej kopii paczki z zapisanymi wynikami pierwszego etapu. Dla ID 121, 130, 136–139 i 147 dodajemy ograniczenie dolne z modelu wspólnego i górne z wykonalnego planu po poprawkach lokalnych. Limit wynosi 10 800 s na plik. Program pomija istniejące pliki JSON w tmp/tie_runs. Status 0 oznacza optimum w tolerancji solvera. Sprawdź kolumny kosztów w tmp/ties.csv względem results/ties.csv. Czasy mogą się różnić.
-
-```powershell
-python -B code/exact_batch.py
-python -B code/audit_ties.py --runs tmp/tie_runs
-```
 
 ## Udział AI
 

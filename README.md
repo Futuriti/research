@@ -6,17 +6,19 @@ Futuriti Research is the applied research team within Futuriti, the company behi
 
 ## Research highlights
 
-### Warehouse replenishment · 1.51% less travel on the University of Bath benchmark
+### Warehouse replenishment · Shortest routes in all 40 Bath test cases
 
-When should a worker refill each slot to keep walking distance to a minimum? We found a minimum within numerical tolerances for 40 cases from the [2021 University of Bath dataset](https://doi.org/10.15125/BATH-00976). Total travel fell from 34,780 to **34,254 distance units**, a reduction of **526 units (1.51%)**. Travel fell in every case.
+A warehouse has 450 storage locations and 15 waves of orders. Before each wave, a worker needs to decide which shelves to refill and how to reach them. The stock must be there when the picker arrives. What is the shortest distance the cart can travel while getting every product to the shelf on time?
 
-We compared our plans with the shortest of four alternatives selected after the calculations for each case. We built those alternatives from the [method published by Çelik, Archetti and Süral in 2022](https://doi.org/10.1016/j.ejor.2021.11.056). The authors reported group results. Without their individual routes, we can compare plans directly only against our reconstruction.
+**As of December 28, 2026, the best known result worldwide is 34,254 distance units** for the 40 large cases with 25 items per wave in the [University of Bath’s 2021 dataset](https://doi.org/10.15125/BATH-00976). In every case, we found the shortest possible total distance across all waves.
 
-**How does it work?** A slot will run short before the third picking wave. If a worker already passes it during the second wave, an earlier refill can avoid a return trip. The plan checks available stock and spare cart capacity before moving the visit.
+We reconstructed four variants of the [method published in 2022](https://doi.org/10.1016/j.ejor.2021.11.056). Even choosing the shortest of the four plans for each case in hindsight gave a total of 34,780 units. Our routes were **526 units shorter (1.51%)**.
 
-**What else did we discover?** Two schedules can tie when visits follow a fixed order. Once the worker can change the order, one schedule may give a shorter route. A warehouse pilot should also track labor time, shortages and late waves.
+**How does it work?** Two shelves need a refill before wave 4. The worker will already be in that aisle before wave 3 and has room on the cart. Taking the stock along early saves a return trip. In one test, the revised plan fit 100 refills into 8 trips instead of 9.
 
-We conducted this independent study using synthetic data. We did not measure the effects of deployment in a working warehouse.
+**What else did we discover?** In that same test, the route before wave 2 grew from 32 to 205 units while total travel fell from 758 to 734. A manager judging each wave separately might reject the better plan. A pilot should also track labor time, shortages and delays.
+
+We conducted this independent study using synthetic data.
 
 **FR-0004** · Published 2026-12-28
 

@@ -1,113 +1,71 @@
 **English** · [Polski](README.pl.md)
 
-# Exact replenishment routing on a sparse warehouse benchmark
+# Should you refill a shelf that still holds enough for the next wave of orders?
 
-Should visit dates and tours be planned jointly? Across 40 files with 450 storage slots, joint optimization gives a minimum of 34,254 within solver tolerances. We compare four rules for ordering slots. Each optimizes the dates and then computes a shortest tour for each selected set.
+Sometimes. If a worker is already heading down the aisle, taking a few extra cases along could save a return trip. But space on the cart is limited. Which delivery should go early and which can wait?
 
-| Initial order and slot set | Rerouted cost → joint model |
-|---|---|
-| LG, active | 35,208 → 34,254 (−2.71%) |
-| LG, demanded | 35,430 → 34,254 (−3.32%) |
-| RR, active | 35,075 → 34,254 (−2.34%) |
-| RR, demanded | 35,309 → 34,254 (−2.99%) |
+We tested that decision in 40 simulations of a warehouse with 450 storage locations. In every case, the worker could travel a shorter distance and still have stock in place for every scheduled pick.
 
-LG means largest gap. RR uses a shortest tour in the tradition of Ratliff and Rosenthal. Active slots require replenishment over the horizon. Demanded slots include every position with a positive pick, following Section 4 of the source article.
+| What we compared | Total distance across 40 simulations |
+|---|---:|
+| Shortest of four alternative plans for each simulation | 34,780 |
+| Refill times and routes planned together | **34,254** |
+| Distance saved | **526 units (1.51%)** |
 
-**Tie breaking affects the result.** The table uses one optimal first-stage schedule for each comparison. The joint model improves 40 of 40 files under each rule. With active LG, selecting the most favorable optimal schedule lowers the comparator cost from 35,208 to **34,939**. Joint optimization saves 685 units (1.96%), with paired differences from 1 to 38.
+Distances use the units in the [University of Bath dataset](https://doi.org/10.15125/BATH-00976). We gave the alternatives the benefit of hindsight, choosing the shortest of the four plans separately for each case after running the calculations. The comparison uses our reconstruction of a published method. We did not measure labor time in a working warehouse.
 
-Choosing the cheapest available plan per file in hindsight gives 34,780. The joint model saves 526 units (1.51%). We optimized scheduling ties for active LG only. The other three orders retain one schedule returned by the solver.
+**Could the worker have traveled even less?** For each of the 40 cases, the program also calculated a lower bound. This is a distance below which the model says the worker cannot make all the required deliveries. In every case we found a plan that reached that bound within numerical tolerances.
 
-[Preprint](paper/SRRP-preprint.pdf) · [Supplement](paper/SRRP-supplement.pdf) · [Source](paper/manuscript.txt) · [All pairs](results/sensitivity.csv) · [Ties](results/ties.csv) · [Costs](results/instances.csv) · [Numerical optima](results/optimal.csv)
+## A hundred refills, one less trip
+
+Take [simulation 125](results/ties.csv). Orders are grouped into 15 rounds of picking, called waves. Before each wave, a worker can take a cart out to restock the shelves. Every shelf selected for a refill is filled to capacity.
+
+1. **In the first plan**, the worker makes a trip just for locations 212 and 213 before wave 4. The worker delivers 140 units to the first shelf and 35 to the second, then returns to base. The round trip covers 6 distance units.
+2. **In the second plan**, the worker visits both shelves before wave 3. Shelf 212 holds 344 units. It still has 258, so it takes just 86 to fill it. If the worker waited until pickers had taken 54 units in that wave, the shelf would need 140. The second shelf still gets 35. Before wave 4, the cart can stay at base.
+3. **After all 15 waves**, both plans have made 100 refills. The first takes 9 trips, the second 8. Total distance falls from 758 to 734 units. Of the 24 units saved, only 6 come from skipping that trip. Changes to the other routes account for the rest.
+
+**The surprise?** Before wave 2, the worker travels 205 units instead of 32. Judging that wave alone would lead us to reject the better plan.
+
+## Would it work in your warehouse?
+
+Start by replaying a few days without changing anyone’s assignments. Record shelf stock and capacity, supplies available from reserve, the aisle layout and cart limits. Give the planner only the picking lists that were available at the time.
+
+Compare distance for the same orders. Check whether workers could finish before each wave, how long it would take to put stock away and whether pickers would have to wait. The simulation assumes that future picks are known. In a working warehouse, a rush order could change the value of an early refill.
+
+## Which routes did we compare?
+
+The method [Çelik, Archetti and Süral published in 2022](https://doi.org/10.1016/j.ejor.2021.11.056) starts with a fixed order for visiting shelves. It then schedules deliveries and shortens each route. By that last step, it is too late to move a delivery to another wave. Our program can change both decisions together.
+
+The authors reported group results for the large warehouse. We do not have their routes for each case. We therefore tested four versions of the method on exactly the same data, with identical limits on cart loads and route lengths.
+
+| How we chose the alternative | Reduction in travel |
+|---|---:|
+| Each of the four rules tested separately | 2.34–3.32% |
+| Best of the tied schedules for one rule | 1.96% |
+| Best available plan in each simulation | 1.51% |
+
+The second test explains part of the difference. Two schedules can give the same distance when the worker visits shelves in a fixed order. Once the worker can change that order, one schedule may be better. Choosing the more favorable schedule reduced our advantage from 2.71% to 1.96%. For the other three rules we kept one schedule each. **We do not know how far the gap would shrink if we explored every tie for all four rules.**
+
+## How far does the guarantee extend?
+
+After checking the limits in the files, we selected all 40 large cases in the group labeled 25 items per wave. We added the four rules and the tie comparisons later. Across the entire dataset we checked 620 plans for feasibility. For 94, including these 40, the calculations confirm the shortest distance within numerical tolerances. Shorter plans may still exist for the remaining 526.
+
+Appendix C illustrates a trap. Even if you know exactly how many times each shelf needs a visit, you can still overestimate the shortest distance. In a small example, one way of grouping the visits gives 78 units of travel. Another takes just 74. Counting the visits alone cannot tell you which ones belong on the same trip.
+
+## How can I check the result?
+
+In the [table of 40 comparisons](results/ties.csv), sum the `best_four` and `joint` columns. Subtract the second total from the first and divide by the first total. That gives 526 / 34,780, or 1.51%. The [results guide](results/README.md) explains the other columns.
+
+- [Research paper and proofs (PDF)](paper/SRRP-preprint.pdf)
+- [Supplement with results for each case (PDF)](paper/SRRP-supplement.pdf)
+- [Code, computation times and reproduction instructions](code/README.md)
+- [University of Bath dataset, version 1 (2021)](https://doi.org/10.15125/BATH-00976)
+- [Version 1.0.0 on GitHub](https://github.com/Futuriti/research/tree/FR-0004-v1.0.0/studies/FR-0004-replenishment-routing)
+- [More studies from Futuriti Research](../../README.md)
 
 **FR-0004** · **Futuriti Research** · [Przemysław Lepiarz](https://orcid.org/0009-0005-2458-2994) · research@futuriti.pl · 2026-12-28 · Preprint 1.0.0
 
-[DOI 10.5281/zenodo.25719181](https://doi.org/10.5281/zenodo.25719181) · [FR-0004-v1.0.0](https://github.com/Futuriti/research/tree/FR-0004-v1.0.0/studies/FR-0004-replenishment-routing) · [Code](code/) · [Results](results/) · [Research highlights](https://github.com/Futuriti/research/blob/main/README.md)
-
 Hexagon 2612.10386 · Awaiting moderator review
-
-## Illustrative example from a small file
-
-1. In i75-t03-09, slot 1 holds 39 units and starts with 26. The next three waves require 13, 11 and 15 units.
-2. After two waves without a refill, 2 units would remain. The reconstructed policy delivers 37 before wave 3 and ends with 24.
-3. The joint plan delivers 26 before wave 2 and ends with 13. Across all slots travel falls from 1,423 to 1,399. Several decisions changed, so the full reduction cannot be attributed to this visit alone.
-
-**Warehouse pilot.** Record inventory, capacity, available receipts, pick lists known before planning, layout and cart limits. Compare plans on the same waves. Track travel distance, handling time, shortages and delays. Distance alone cannot establish a productivity gain.
-
-## What do we minimize?
-
-Before each of 15 waves the worker can refill selected slots to capacity. The joint model chooses visit dates and routes together. It checks stock before picking, reserve availability, vehicle load and tour length. Travel uses the file matrix without a separate handling charge. Translating distance into time requires a separate test.
-
-After inspecting the file limits we selected all 40 large cases with a nominal 25 items per wave. We added the order and tie comparisons later. The best result over all scheduling ties for all four orders remains unknown. Solver bounds apply only to the specified model. The counterexample in Appendix C shows that summing tours of nested visit sets can overestimate the minimum. It does not identify any particular benchmark case where this occurred.
-
-Initial joint runs and three cutoff tests took a combined 1,997 s, with a further 119.24 s to recheck one case. Active LG scheduling took 544.9 s. These sums cover selected stages and exclude rerouting and tie analysis.
-
-## Verification scope
-
-- [Policy totals](results/policy_totals.csv) cover the returned schedules and a separate local improvement of scheduling ties for active LG. These edits supply verifiable upper bounds. They need not exhaust all ties.
-- [The tie experiment](results/ties.csv) covers all 40 files. We check feasibility, agreement of visited sets, first-stage cost and the solver bound in each case. The plans and logs are in `results/tie_runs/`. Tie model times sum to 9,035 s, with up to two concurrent single-threaded jobs.
-- Across the archive we verified 620 plans. Solver records show numerical optimality for 94 files. [Open-file gaps](results/open_gaps.csv) use archived lower estimates.
-- [LG+ calibration](results/overlap.csv) covers all 17 shared small files. Twelve rounded gaps match. [Threshold tests](results/thresholds.csv) do not identify the original implementation. The historical comparison is in the supplement. No warehouse labor savings or deployment effects were measured.
-
-## Reproduction
-
-Run these commands in a working copy of the study directory. Several checks regenerate and overwrite CSV tables under results/. The first uses only the Python 3.10+ standard library. The second enumerates the tours in the counterexample. Do not enable Python optimization when checking assertions.
-
-```powershell
-python -B code/check.py
-python -B code/example.py
-python -B code/public_audit.py
-python -B code/revision.py
-python -B code/sensitivity.py
-python -B code/audit_ties.py
-```
-
-The check replays all 7,500 cycles against the original matrix, verifies load and inventory, checks the reserve sensitivity, enumerates tied orders from Section 7, checks both routing stages and reads the solver evidence. It does not rerun the MILP. JSON route costs and solver bounds use half-units. CSV costs are matrix units except for explicit tick fields. IDs in routes start at zero. The trace and appendix_e files use one-based slot numbers. IDs 120–159 denote the 40 sparse cases. IDs 570–579 identify the ten matched comparisons.
-
-The following runs require SciPy 1.18.1 with NumPy. SCIP uses PySCIPOpt 6.4.0 and SCIP 10.1.1. Tests used Python 3.14.3. Set BLAS and OpenMP thread counts to one. The fresh runs write to tmp, except trace.py which rebuilds the trace. For the separate ten small cases run --ties with IDs 570 to 579. For the exact subset use each ID in optimal.csv without the ties flag. A time limit can leave a case unresolved on a different machine.
-
-```powershell
-python -B code/recheck.py tmp-123.json
-python -B code/scip123.py
-python -B code/solve.py 526
-python -B code/solve.py 578 --ties
-python -B code/trace.py
-```
-
-The exact formulation and control code are included. For the larger heuristic runs, the kit reproduces costs from the incumbent plans. It does not regenerate the full search history. The lower columns for open cases are archived diagnostics and are not independently certified by this kit.
-
-The optional check of 238 source values requires running figure.py to create tmp/table3.csv before repeating public_audit.py. To verify Figure 8 and Table 3 use PyMuPDF and the [accepted manuscript](https://purehost.bath.ac.uk/ws/portalfiles/portal/227399764/Inventory_routing_in_a_warehouse_The_storage_replenishment_routing_problem.pdf). To extract Figures E.11–E.28 also obtain the [supplement](https://ars.els-cdn.com/content/image/1-s2.0-S0377221721010079-mmc1.pdf) as mmc1.pdf. Use PyMuPDF, NumPy and SciPy. Neither source PDF is redistributed. The paper generator requires ReportLab 5.2.0 and licensed Times New Roman files. Set FONT_DIR if these are outside the Windows Fonts directory.
-
-```powershell
-python -B code/figure.py paper.pdf
-python -B code/appendix_e.py mmc1.pdf
-python -B code/public_audit.py
-python -B paper/build.py
-python -B paper/build.py --supplement
-```
-
-For future matched results, code/compare.py accepts a CSV with path, sha256 and lgplus_cost for all 320 large files. It checks hashes and computes paired differences only. Establish equal objectives and feasibility first.
-
-## Fresh paired experiment
-
-The first audit block uses the standard library. For new solves use the [dependencies](requirements.txt) and one thread per process. Run the following in a copy of the kit. The --collect option replaces paired records including solve times. Another solver version may select a different first-stage optimum. The thresholds script recomputes ten combinations per group. A skip flag of 1 suppresses first-cycle refills. A ceil flag of 1 rounds up. The control_witness.csv file retains only the original cycle-one convention.
-
-```powershell
-python -B code/sparse_lg.py
-python -B code/sparse_lg.py --leftmost
-python -B code/revision.py --collect
-python -B code/order_experiment.py
-python -B code/tie_search.py
-python -B code/sensitivity.py --collect
-python -B code/thresholds.py
-python -B code/revision.py
-```
-
-To optimize ties for the fixed active LG order, run these commands in a fresh copy with the archived first-stage records. For IDs 121, 130, 136–139 and 147 the joint optimum supplies a lower bound and a feasible local edit supplies an upper bound. The limit is 10,800 s per file. The runner skips existing JSON files in tmp/tie_runs. Status 0 indicates optimality within solver tolerances. Compare cost columns in tmp/ties.csv with results/ties.csv. Timings can vary.
-
-```powershell
-python -B code/exact_batch.py
-python -B code/audit_ties.py --runs tmp/tie_runs
-```
 
 ## AI assistance
 
